@@ -7684,20 +7684,58 @@ public class AdvisorView {
                 ContinuityHorizon.deviations(sig, run, false, indication));
         block.getChildren().add(richParagraph(
                 ContinuityElementBlocks.standardsHorizonSentence(sig, horizon)));
-        // Odkaz, ne prostý text (pokyn uživatele 6. 12. 2026). Bez obsluhy (sondy) zůstane
-        // text — mrtvý odkaz je horší než věta bez odkazu.
-        String toContinuity = "Podrobnosti a možnost prodloužení v záložce Digitální kontinuita";
-        if (continuityTabOpener != null) {
-            Hyperlink link = new Hyperlink(toContinuity);
+        // Odkaz, ne prostý text (pokyn uživatele 6. 12. 2026). U podpisu, který se jako platný
+        // ověřit nepodařilo, vede do bloku „Zjištěné důvody a doporučení“ na téže kartě: o tom,
+        // proč platnost ověřit nelze, mluví on, kdežto Digitální kontinuita takovému podpisu
+        // nemá co prodloužit (připomínka uživatele 6. 12. 2026 nad podpisem bez razítka
+        // s prošlým certifikátem). Bez obsluhy (sondy) zůstane text — mrtvý odkaz je horší
+        // než věta bez odkazu.
+        if (!valid) {
+            Hyperlink link = new Hyperlink("Podrobnosti v bloku „" + REASONS_BLOCK_TITLE + "“");
+            link.setStyle("-fx-font-size: 12px; -fx-text-fill: #0a5ca8; -fx-padding: 0;"
+                    + " -fx-border-width: 0;");
+            link.setOnAction(e -> showSiblingBlock(link, REASONS_BLOCK_TITLE));
+            block.getChildren().add(link);
+        } else if (continuityTabOpener != null) {
+            Hyperlink link = new Hyperlink(
+                    "Podrobnosti a možnost prodloužení v záložce Digitální kontinuita");
             link.setStyle("-fx-font-size: 12px; -fx-text-fill: #0a5ca8; -fx-padding: 0;"
                     + " -fx-border-width: 0;");
             Runnable opener = continuityTabOpener;
             link.setOnAction(e -> opener.run());
             block.getChildren().add(link);
         } else {
-            block.getChildren().add(richParagraph(toContinuity));
+            block.getChildren().add(richParagraph(
+                    "Podrobnosti a možnost prodloužení v záložce Digitální kontinuita"));
         }
         return block;
+    }
+
+    /**
+     * Otevře blok téže karty s daným nadpisem a odroluje k němu. Karta se hledá cestou
+     * od odkazu vzhůru — první předek, mezi jehož dětmi takový blok je.
+     */
+    private void showSiblingBlock(javafx.scene.Node from, String title) {
+        for (javafx.scene.Parent p = from.getParent(); p != null; p = p.getParent()) {
+            if (!(p instanceof javafx.scene.layout.Pane pane)) continue;
+            for (javafx.scene.Node n : pane.getChildren()) {
+                if (title.equals(n.getProperties().get(BLOCK_TITLE))) {
+                    openBlock(n);
+                    javafx.application.Platform.runLater(() -> scrollTo(n));
+                    return;
+                }
+            }
+        }
+    }
+
+    /** Odroluje Analýzu tak, aby uzel stál nahoře. Pozice přes scénu — uzel leží hluboko. */
+    private void scrollTo(javafx.scene.Node node) {
+        cardsBox.applyCss();
+        cardsBox.layout();
+        double y = cardsBox.sceneToLocal(node.localToScene(0, 0)).getY();
+        double span = cardsBox.getBoundsInLocal().getHeight()
+                - scroll.getViewportBounds().getHeight();
+        scroll.setVvalue(span > 0 ? Math.max(0, Math.min(1, y / span)) : 0);
     }
 
     /**
@@ -8363,6 +8401,7 @@ public class AdvisorView {
         // Otevření zvenčí — pro odkazy, které čtenáře posílají do jiného bloku. Jde to touž
         // cestou jako kliknutí, a ne jen nastavením visible/managed: šipka i podklad záhlaví
         // se jinak rozejdou se stavem těla a blok pak vypadá zavřený, přestože otevřený je.
+        box.getProperties().put(BLOCK_TITLE, title);
         box.getProperties().put(OPEN_BLOCK, (Runnable) () -> {
             if (!content.isVisible()) toggle.run();
         });
@@ -8371,6 +8410,9 @@ public class AdvisorView {
 
     /** Klíč, pod kterým si {@link #collapsibleBlock} ukládá „otevři se". */
     private static final String OPEN_BLOCK = "anep.openBlock";
+
+    /** Klíč, pod kterým si {@link #collapsibleBlock} ukládá svůj nadpis — pro odkazy na blok. */
+    private static final String BLOCK_TITLE = "anep.blockTitle";
 
     /**
      * Otevře blok postavený {@link #collapsibleBlock}, je-li zavřený; jinak nechá být.
