@@ -5,6 +5,17 @@ pro soupis změn ke každé nové vydané verzi.
 
 ## Připravovaná verze
 
+### Analýza
+
+- **Elektronické autorizační razítko: požadavky na dokument.** Blok „Elektronické autorizační
+  razítko“ má nově pod čarou samostatnou část o dokumentu jako takovém: má jít o dokument PDF
+  v archivním formátu PDF/A-3, který není uzamčen pro přidávání dalších podpisů či pečetí.
+  Blok uvede, k jakému formátu se dokument hlásí a zda podmínkám té normy skutečně dostál,
+  a zda některý podpis či pečeť dokument uzamkl (nepovolil žádné další změny), případně že
+  certifikační podpis přidávání dalších podpisů dovoluje. Na posouzení, zda podpis požadavky
+  na autorizační razítko splňuje, nemá tato část vliv. U všech požadavků v bloku je nově
+  „splněno“ zeleně a „nesplněno“ červeně.
+
 ### Prohlížeč kontejnerů
 
 - **Více podpisů v jednom souboru .p7s.** Nese-li soubor s podpisem CAdES v kontejneru několik

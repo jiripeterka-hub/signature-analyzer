@@ -7535,7 +7535,7 @@ public class AdvisorView {
      * dokumentovým a archivním. Razítko obsahu ne: vzniká před podpisem a o podpisu nic
      * nedokládá.
      */
-    private static void addAuthorizationStampBlock(VBox card, SignatureSummary sig) {
+    private void addAuthorizationStampBlock(VBox card, SignatureSummary sig) {
         if ("TimeStampToken".equals(sig.getFormat())) return;
         AuthorizationStamp stamp = AuthorizationStamp.of(sig.getSignerCertDN());
         if (stamp == null) return;
@@ -7544,7 +7544,7 @@ public class AdvisorView {
         card.getChildren().add(blockSeparator());
     }
 
-    private static VBox authorizationStampBlock(SignatureSummary sig, AuthorizationStamp stamp) {
+    private VBox authorizationStampBlock(SignatureSummary sig, AuthorizationStamp stamp) {
         VBox block = new VBox(8);
         block.setPadding(new Insets(8, 12, 10, 12));
 
@@ -7576,15 +7576,15 @@ public class AdvisorView {
 
         String sigReq;
         if (qes) {
-            sigReq = "Kvalifikovaný elektronický podpis: **splněno** — jde o platný"
+            sigReq = "Kvalifikovaný elektronický podpis: ++splněno++ — jde o platný"
                     + " kvalifikovaný elektronický podpis.";
         } else if ("TOTAL_FAILED".equals(indication)) {
-            sigReq = "Kvalifikovaný elektronický podpis: **nesplněno** — podpis je neplatný.";
+            sigReq = "Kvalifikovaný elektronický podpis: !!nesplněno!! — podpis je neplatný.";
         } else if (!valid) {
-            sigReq = "Kvalifikovaný elektronický podpis: **nesplněno** — platnost podpisu se"
+            sigReq = "Kvalifikovaný elektronický podpis: !!nesplněno!! — platnost podpisu se"
                     + " nepodařilo ověřit, zůstává neznámá.";
         } else {
-            sigReq = "Kvalifikovaný elektronický podpis: **nesplněno** — nejde o kvalifikovaný"
+            sigReq = "Kvalifikovaný elektronický podpis: !!nesplněno!! — nejde o kvalifikovaný"
                     + " elektronický podpis" + (simplified != null ? ", nýbrž o " + simplified : "")
                     + ".";
         }
@@ -7592,17 +7592,17 @@ public class AdvisorView {
 
         String tsReq;
         if (qts != null) {
-            tsReq = "Kvalifikované elektronické časové razítko: **splněno** — razítko z "
+            tsReq = "Kvalifikované elektronické časové razítko: ++splněno++ — razítko z "
                     + TimeUtil.format(qts.time())
                     + (qts.issuer() != null && !qts.issuer().isBlank()
                             ? ", vydala " + qts.issuer() : "")
                     + ".";
         } else if (anyCovering) {
-            tsReq = "Kvalifikované elektronické časové razítko: **nesplněno** — podpis časové"
+            tsReq = "Kvalifikované elektronické časové razítko: !!nesplněno!! — podpis časové"
                     + " razítko nese, ale žádné z nich se nepodařilo ověřit jako platné"
                     + " kvalifikované elektronické časové razítko.";
         } else {
-            tsReq = "Kvalifikované elektronické časové razítko: **nesplněno** — podpis není"
+            tsReq = "Kvalifikované elektronické časové razítko: !!nesplněno!! — podpis není"
                     + " opatřen žádným časovým razítkem.";
         }
         block.getChildren().add(bulletParagraph(tsReq));
@@ -7633,14 +7633,139 @@ public class AdvisorView {
             block.getChildren().add(bulletParagraph(
                     "IČO Komory: **" + stamp.chamberId() + "** (položka organizationIdentifier)"));
         }
+
+        // Požadavky na dokument jako takový — zadání uživatele 6. 12. 2026. Nejsou podmínkou
+        // § 13 odst. 3 písm. b), proto nevstupují do „splňuje / nesplňuje“ nahoře a stojí
+        // za čárou jako samostatná část.
+        javafx.scene.control.Separator sep = new javafx.scene.control.Separator();
+        sep.setPadding(new Insets(4, 0, 0, 0));
+        block.getChildren().add(sep);
+        block.getChildren().add(richParagraph(
+                "Další požadavky jsou kladeny na dokument jako takový: mělo by se jednat o PDF"
+                + " dokument v archivním formátu PDF/A-3 a neměl by být uzamčen (pro případné"
+                + " přidávání dalších podpisů či pečetí)."));
+        block.getChildren().add(bulletParagraph(documentFormatRequirement(lastValidationResult)));
+        block.getChildren().add(bulletParagraph(documentLockRequirement(lastValidationResult,
+                lastResult)));
         return block;
+    }
+
+    /**
+     * Řádek o formátu dokumentu: k čemu se hlásí a čemu doopravdy dostál.
+     *
+     * <p>Deklarace v XMP a skutečná shoda se často rozcházejí — nad korpusem 2 260 PDF nesplňuje
+     * třetina dokumentů hlásících se k PDF/A podmínky vlastní deklarace (viz
+     * {@code PdfAConformanceChecker}). Proto se u každé deklarace říká i výsledek veraPDF.
+     */
+    static String documentFormatRequirement(ValidationResult result) {
+        String what = "Archivní formát PDF/A-3: ";
+        var profile = result != null ? result.getPdfProfile() : null;
+        if (profile == null || profile.isEmpty()) {
+            return what + "!!nesplněno!! — podepsaný dokument není dokumentem PDF, případně jej"
+                    + " nebylo možné otevřít.";
+        }
+        // Znění „soubor je ve formátu PDF 1.7 a deklaruje shodu s …“ je od uživatele (6. 12. 2026).
+        String format = "soubor je ve formátu PDF"
+                + (profile.version() != null ? " " + profile.version() : "");
+        List<String> pdfa = profile.standards().stream()
+                .filter(s -> s.startsWith("PDF/A"))
+                .collect(Collectors.toList());
+        if (pdfa.isEmpty()) {
+            return what + "!!nesplněno!! — " + format + " a nedeklaruje shodu s žádným"
+                    + " profilem PDF/A.";
+        }
+        String declared = String.join(" a ", pdfa);
+        var c = result.getPdfConformance();
+        boolean declaresA3 = profile.pdfaFlavour() != null
+                ? profile.pdfaFlavour().startsWith("3")
+                : pdfa.stream().anyMatch(s -> s.startsWith("PDF/A-3"));
+
+        if (c == null) {
+            return what + (declaresA3 ? "??nepodařilo se posoudit??" : "!!nesplněno!!")
+                    + " — " + format + " a deklaruje shodu s " + declared + "; deklarace je ale"
+                    + " nejednoznačná a shodu s normou AnEP neověřuje.";
+        }
+        String profileName = PdfAConformanceBlock.name(c.flavour());
+        // „Této normy“ se musí vztahovat jen k deklarovanému profilu. Dřívější vložka
+        // „…, nikoli k PDF/A-3; podmínky této normy splňuje“ to nechávala nejasné
+        // (připomínka uživatele 6. 12. 2026); že nejde o PDF/A-3, říká už „nesplněno“.
+        String actual;
+        if (c.inconclusive()) {
+            actual = "; shodu s touto normou se ale nepodařilo ověřit (validátor nad souborem"
+                    + " selhal)";
+        } else if (c.compliant()) {
+            actual = "; podmínky této normy podle validátoru veraPDF **splňuje**";
+        } else {
+            int n = c.violations().size();
+            actual = "; podmínky této normy ale podle validátoru veraPDF **nesplňuje**"
+                    + (n == 0 ? "" : " — porušuje " + CzechPlural.count(n, "její pravidlo",
+                            "její pravidla", "jejích pravidel"));
+        }
+        String verdict = !declaresA3 ? "!!nesplněno!!"
+                : c.inconclusive() ? "??nepodařilo se posoudit??"
+                : c.compliant() ? "++splněno++" : "!!nesplněno!!";
+        return what + verdict + " — " + format + " a deklaruje shodu s " + profileName
+                + actual + ".";
+    }
+
+    /**
+     * Řádek o uzamčení dokumentu. Uzamčen je dokument, ve kterém některý podpis nepovolil
+     * žádné změny (P=1) — certifikačním podpisem (DocMDP), nebo zámkem {@code /Lock}
+     * s {@code /P}, který může nést kterýkoli podpis. Úroveň 2 a 3 přidávání podpisů
+     * dovoluje; zámek polí bez {@code /P} se týká jen existujících formulářových polí.
+     */
+    static String documentLockRequirement(ValidationResult result, List<SignatureSummary> all) {
+        String what = "Dokument nesmí být uzamčen: ";
+        var profile = result != null ? result.getPdfProfile() : null;
+        if (profile == null || profile.isEmpty()) {
+            return what + "??nepodařilo se posoudit?? — uzamčení je vlastnost dokumentu PDF"
+                    + " a podepsaný dokument jím není, případně jej nebylo možné otevřít.";
+        }
+        List<Integer> lockers = new java.util.ArrayList<>();
+        boolean byCertification = false;
+        String permittingCertification = null;
+        if (all != null) {
+            for (int i = 0; i < all.size(); i++) {
+                SignatureSummary s = all.get(i);
+                boolean cert = "NO_CHANGE_PERMITTED".equals(s.getCertificationPermission());
+                boolean lock = s.getPdfLock() != null
+                        && "NO_CHANGE_PERMITTED".equals(s.getPdfLock().permission());
+                if (cert || lock) {
+                    lockers.add(i + 1);
+                    byCertification |= cert;
+                } else if (s.isCertification() && permittingCertification == null) {
+                    permittingCertification = s.getCertificationPermission();
+                }
+            }
+        }
+        if (!lockers.isEmpty()) {
+            String who = lockers.size() == 1
+                    ? "prvek č. " + lockers.get(0)
+                    : "prvky " + dativeElements(lockers).replace("prvkům ", "");
+            return what + "!!nesplněno!! — dokument je uzamčen: " + who
+                    + (lockers.size() == 1 ? " nepovolil" : " nepovolily")
+                    + " žádné další změny"
+                    + (byCertification ? " (certifikační podpis či pečeť bez povolených změn)" : "")
+                    + ", takže do něj už nelze přidat další podpis ani pečeť, aniž by to"
+                    + " ověřovatelé vyhodnotili jako nepovolenou změnu.";
+        }
+        if (permittingCertification != null) {
+            return what + "++splněno++ — dokument nese certifikační podpis či pečeť, jejíž autor"
+                    + " povolil "
+                    + ("MINIMAL_CHANGES_PERMITTED".equals(permittingCertification)
+                            ? "vyplňování formulářů a podepisování"
+                            : "vyplňování formulářů, podepisování a přidávání komentářů")
+                    + "; přidání dalších podpisů a pečetí tedy nebrání.";
+        }
+        return what + "++splněno++ — dokument není uzamčen; další podpisy a pečetě do něj lze"
+                + " přidávat.";
     }
 
     /** Řádek požadavku na údaj v certifikátu: jeho hodnota, nebo že chybí, a kde se hledal. */
     private static String presence(String what, String value, String where) {
         return value != null
-                ? what + ": **splněno** — **" + value + "** (" + where + ")."
-                : what + ": **nesplněno** — v certifikátu chybí (" + where + ").";
+                ? what + ": ++splněno++ — **" + value + "** (" + where + ")."
+                : what + ": !!nesplněno!! — v certifikátu chybí (" + where + ").";
     }
 
     private static void addLegalEffectsBlock(VBox card, SignatureSummary sig) {
@@ -7882,17 +8007,20 @@ public class AdvisorView {
     private static void appendRun(TextFlow flow, StringBuilder plain, String run) {
         if (run.isEmpty()) return;
         // {@code !!text!!} je tučně a červeně — nesplněný požadavek; {@code ??text??} tučně
-        // a hnědožlutě — co se nepodařilo zjistit nebo co zbývá ověřit jinde. Uvnitř se další
-        // značky nečtou; kolem nich platí obyčejné značení.
+        // a hnědožlutě — co se nepodařilo zjistit nebo co zbývá ověřit jinde; {@code ++text++}
+        // tučně a zeleně — splněný požadavek (přidáno 6. 12. 2026 pro blok o autorizačním
+        // razítku). Uvnitř se další značky nečtou; kolem nich platí obyčejné značení.
         java.util.regex.Matcher m = COLOUR_MARKUP.matcher(run);
         int pos = 0;
         while (m.find()) {
             appendBoldRuns(flow, plain, run.substring(pos, m.start()));
-            String piece = m.group(1) != null ? m.group(1) : m.group(2);
+            String piece = m.group(1) != null ? m.group(1)
+                    : m.group(2) != null ? m.group(2) : m.group(3);
             if (!piece.isEmpty()) {
                 Text text = new Text(piece);
                 text.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-fill: "
-                        + (m.group(1) != null ? "#cc0000" : "#9a6700") + ";");
+                        + (m.group(1) != null ? "#cc0000"
+                                : m.group(2) != null ? "#9a6700" : "#1a7a1a") + ";");
                 flow.getChildren().add(text);
                 plain.append(piece);
             }
@@ -7902,7 +8030,7 @@ public class AdvisorView {
     }
 
     private static final java.util.regex.Pattern COLOUR_MARKUP =
-            java.util.regex.Pattern.compile("!!(.*?)!!|\\?\\?(.*?)\\?\\?");
+            java.util.regex.Pattern.compile("!!(.*?)!!|\\?\\?(.*?)\\?\\?|\\+\\+(.*?)\\+\\+");
 
     private static void appendBoldRuns(TextFlow flow, StringBuilder plain, String run) {
         if (run.isEmpty()) return;
