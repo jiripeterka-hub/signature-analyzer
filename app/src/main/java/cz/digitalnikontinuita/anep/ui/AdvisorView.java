@@ -7571,8 +7571,8 @@ public class AdvisorView {
                 + " jméno, číslo, pod nímž je zapsána v seznamu autorizovaných osob vedeném"
                 + " Komorou, obor, popřípadě specializaci autorizace, a označení Komory."));
         block.getChildren().add(richParagraph(met
-                ? "Tento podpis požadavky na elektronické autorizační razítko **splňuje**:"
-                : "Tento podpis požadavky na elektronické autorizační razítko **nesplňuje**:"));
+                ? "Tento podpis požadavky na elektronické autorizační razítko ++splňuje++:"
+                : "Tento podpis požadavky na elektronické autorizační razítko !!nesplňuje!!:"));
 
         String sigReq;
         if (qes) {
@@ -7647,6 +7647,22 @@ public class AdvisorView {
         block.getChildren().add(bulletParagraph(documentFormatRequirement(lastValidationResult)));
         block.getChildren().add(bulletParagraph(documentLockRequirement(lastValidationResult,
                 lastResult)));
+
+        // Do kdy půjde razítko ověřit — zadání uživatele 6. 12. 2026: postupem podle standardů,
+        // bez ústupků, i když jsou pro tento běh zapnuté. Verdikt DSS (ne karty, kterou smí
+        // snížit zpřísněné posuzování razítek), protože právě ten odpovídá standardům.
+        javafx.scene.control.Separator sep2 = new javafx.scene.control.Separator();
+        sep2.setPadding(new Insets(4, 0, 0, 0));
+        block.getChildren().add(sep2);
+        block.getChildren().add(richParagraph(
+                "Do kdy je možné ověřit platnost elektronického autorizačního razítka?"));
+        ContinuityHorizon.Run run = continuityRun();
+        ContinuityHorizon.Horizon horizon = ContinuityHorizon.standards(sig, indication, run,
+                ContinuityHorizon.deviations(sig, run, false, indication));
+        block.getChildren().add(richParagraph(
+                ContinuityElementBlocks.standardsHorizonSentence(sig, horizon)));
+        block.getChildren().add(richParagraph(
+                "Podrobnosti a možnost prodloužení v záložce Digitální kontinuita"));
         return block;
     }
 

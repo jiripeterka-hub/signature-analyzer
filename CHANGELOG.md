@@ -14,7 +14,12 @@ pro soupis změn ke každé nové vydané verzi.
   a zda některý podpis či pečeť dokument uzamkl (nepovolil žádné další změny), případně že
   certifikační podpis přidávání dalších podpisů dovoluje. Na posouzení, zda podpis požadavky
   na autorizační razítko splňuje, nemá tato část vliv. U všech požadavků v bloku je nově
-  „splněno“ zeleně a „nesplněno“ červeně.
+  „splněno“ zeleně a „nesplněno“ červeně, stejně jako „splňuje“ či „nesplňuje“ v celkovém
+  hodnocení.
+- **Do kdy je možné ověřit platnost elektronického autorizačního razítka.** Blok nově končí
+  odhadem, do kdy lze platnost podpisu ověřit postupem podle standardů, bez jakýchkoli ústupků
+  (i když jsou v nastavení zapnuté), a co tuto lhůtu určuje. Odhad je stejný jako v záložce
+  Digitální kontinuita, kam blok pro podrobnosti a možnost prodloužení odkazuje.
 
 ### Prohlížeč kontejnerů
 

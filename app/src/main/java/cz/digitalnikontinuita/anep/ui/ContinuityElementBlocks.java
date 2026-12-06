@@ -2758,6 +2758,38 @@ final class ContinuityElementBlocks {
         return sig != null && deadline != null && deadline.equals(sig.getCertNotAfter());
     }
 
+    /**
+     * Odhad „do kdy“ podle standardů jednou větou — pro blok o elektronickém autorizačním
+     * razítku na kartě Analýzy (zadání uživatele 6. 12. 2026). Počítá se týmž
+     * {@link ContinuityHorizon#standards}, jaký nese blok „Co ostatní validátory, ověřující podle
+     * standardů?“ v Digitální kontinuitě, takže se obě místa nemohou rozejít; ústupky zapnuté
+     * pro tento běh se tedy nepočítají, i když jsou nastaveny.
+     */
+    static String standardsHorizonSentence(SignatureSummary sig, Horizon h) {
+        String gen = AdvisorView.genitiveType(sig);
+        String how = "Postupem podle standardů, bez jakýchkoli ústupků, ";
+        return switch (h.kind()) {
+            case INVALID -> "Neplatnost " + gen + " je prokázána a postupem podle standardů"
+                    + " vyjde stejně; čas na tom nic nezmění.";
+            case LOST -> h.when() != null
+                    ? how + "bylo možné platnost " + gen + " ověřit do **"
+                      + TimeFormat.full(h.when()) + "**; od té doby zůstává stav platnosti"
+                      + " neznámý."
+                    : how + "platnost " + gen + " ověřit nelze — stav platnosti zůstává neznámý.";
+            case OPEN -> how + "lze platnost " + gen + " ověřit, datum konce ale stanovit nelze: "
+                    + noDeadlineReason(h, h) + ".";
+            case UNTIL -> {
+                String noun = deadlineNoun(sig, h.limit(), h.when());
+                String why = noun != null ? " Určuje to " + noun + "." : "";
+                yield elapsed(h.when())
+                        ? how + "bylo možné platnost " + gen + " ověřit do **"
+                          + TimeFormat.full(h.when()) + "**; tato lhůta již uplynula." + why
+                        : how + "lze platnost " + gen + " ověřit " + lowerBound(h) + "**"
+                          + TimeFormat.full(h.when()) + "**." + why;
+            }
+        };
+    }
+
     /** Proč se lhůta stanovit nedá. Nadpis se ptá „do kdy“, takže odpověď musí být. */
     private static String noDeadlineReason(Horizon anep, Horizon tolerant) {
         Limit limit = anep.kind() == Kind.OPEN ? anep.limit() : tolerant.limit();
