@@ -403,6 +403,9 @@ public class AdvisorView {
     /** Odkaz „Ověřit dokument s důkazem existence z externího podpisu" (1. 11. 2026). */
     private Runnable detachedProofVerifyCallback;
     public void setDetachedProofVerifyCallback(Runnable r) { this.detachedProofVerifyCallback = r; }
+    /** Přepne na záložku Digitální kontinuita; {@code null} v sondách, kde záložka není. */
+    private Runnable continuityTabOpener;
+    public void setContinuityTabOpener(Runnable r) { this.continuityTabOpener = r; }
     public void setSettingsOpener(java.util.function.Consumer<Boolean> opener) {
         this.settingsOpener = opener;
     }
@@ -7661,8 +7664,19 @@ public class AdvisorView {
                 ContinuityHorizon.deviations(sig, run, false, indication));
         block.getChildren().add(richParagraph(
                 ContinuityElementBlocks.standardsHorizonSentence(sig, horizon)));
-        block.getChildren().add(richParagraph(
-                "Podrobnosti a možnost prodloužení v záložce Digitální kontinuita"));
+        // Odkaz, ne prostý text (pokyn uživatele 6. 12. 2026). Bez obsluhy (sondy) zůstane
+        // text — mrtvý odkaz je horší než věta bez odkazu.
+        String toContinuity = "Podrobnosti a možnost prodloužení v záložce Digitální kontinuita";
+        if (continuityTabOpener != null) {
+            Hyperlink link = new Hyperlink(toContinuity);
+            link.setStyle("-fx-font-size: 12px; -fx-text-fill: #0a5ca8; -fx-padding: 0;"
+                    + " -fx-border-width: 0;");
+            Runnable opener = continuityTabOpener;
+            link.setOnAction(e -> opener.run());
+            block.getChildren().add(link);
+        } else {
+            block.getChildren().add(richParagraph(toContinuity));
+        }
         return block;
     }
 
@@ -7705,17 +7719,18 @@ public class AdvisorView {
         // „Této normy“ se musí vztahovat jen k deklarovanému profilu. Dřívější vložka
         // „…, nikoli k PDF/A-3; podmínky této normy splňuje“ to nechávala nejasné
         // (připomínka uživatele 6. 12. 2026); že nejde o PDF/A-3, říká už „nesplněno“.
+        // Výsledek ověření shody stojí v závorce za deklarací (pokyn uživatele 6. 12. 2026).
         String actual;
         if (c.inconclusive()) {
-            actual = "; shodu s touto normou se ale nepodařilo ověřit (validátor nad souborem"
+            actual = " (shodu s touto normou se nepodařilo ověřit, validátor nad souborem"
                     + " selhal)";
         } else if (c.compliant()) {
-            actual = "; podmínky této normy podle validátoru veraPDF **splňuje**";
+            actual = " (podmínky této normy podle validátoru veraPDF **splňuje**)";
         } else {
             int n = c.violations().size();
-            actual = "; podmínky této normy ale podle validátoru veraPDF **nesplňuje**"
+            actual = " (podmínky této normy podle validátoru veraPDF **nesplňuje**"
                     + (n == 0 ? "" : " — porušuje " + CzechPlural.count(n, "její pravidlo",
-                            "její pravidla", "jejích pravidel"));
+                            "její pravidla", "jejích pravidel")) + ")";
         }
         String verdict = !declaresA3 ? "!!nesplněno!!"
                 : c.inconclusive() ? "??nepodařilo se posoudit??"

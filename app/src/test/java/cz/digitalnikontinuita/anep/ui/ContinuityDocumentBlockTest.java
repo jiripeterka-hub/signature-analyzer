@@ -65,7 +65,7 @@ class ContinuityDocumentBlockTest {
         String text = onFx(() -> text(ContinuityElementBlocks.build(
                 element(FUTURE, true, null), PRESERVE, TSA, null, false, null)));
 
-        assertTrue(text.contains("Jak dlouho dokáže AnEP ověřit platnost?"),
+        assertTrue(text.contains("Jak dlouho dokážou ověřit platnost AnEP i ostatní validátory, ověřující podle standardů?"),
                 "Blok o zdejším dosahu k prvku patří dál: " + text);
         assertFalse(text.contains("AnEP nabízí možnost"),
                 "Nabídka je dokumentová a u prvku stát nemá: " + text);

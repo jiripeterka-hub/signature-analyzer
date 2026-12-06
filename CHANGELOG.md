@@ -19,7 +19,16 @@ pro soupis změn ke každé nové vydané verzi.
 - **Do kdy je možné ověřit platnost elektronického autorizačního razítka.** Blok nově končí
   odhadem, do kdy lze platnost podpisu ověřit postupem podle standardů, bez jakýchkoli ústupků
   (i když jsou v nastavení zapnuté), a co tuto lhůtu určuje. Odhad je stejný jako v záložce
-  Digitální kontinuita, kam blok pro podrobnosti a možnost prodloužení odkazuje.
+  Digitální kontinuita, kam blok pro podrobnosti a možnost prodloužení odkazuje; odkaz
+  na tu záložku rovnou přepne. Výsledek ověření shody s PDF/A stojí v závorce za deklarací.
+
+### Digitální kontinuita
+
+- **Nadpis bloku o AnEP mluví i o validátorech podle standardů.** Proběhlo-li ověření bez
+  odchylek od standardů (bez ústupků, vlastních úložišť a zadaného času), platí odhad i pro
+  ostatní validátory, které ověřují podle standardů, a samostatný blok o nich se neukazuje.
+  Nadpis proto nově zní „Jak dlouho dokážou ověřit platnost AnEP i ostatní validátory,
+  ověřující podle standardů?“; dosud jmenoval jen AnEP.
 
 ### Prohlížeč kontejnerů
 

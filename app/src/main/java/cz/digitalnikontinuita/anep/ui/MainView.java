@@ -711,6 +711,17 @@ public class MainView {
         // Tlačítka úkonů se stěhují s ní: bydlí uvnitř jejího kořene a dialogy pro výběr souboru
         // si okno berou z tlačítka, takže vyskočí nad odpojeným oknem, ne nad hlavním.
         installDetachMenu(continuityTab, null);
+        // Odkaz z karty Analýzy (blok o autorizačním razítku, 6. 12. 2026) přepne na Digitální
+        // kontinuitu; je-li odpojená do vlastního okna, vyzvedne to okno.
+        advisorView.setContinuityTabOpener(() -> {
+            Stage detached = detachedTabs.get(continuityTab);
+            if (detached != null) {
+                detached.toFront();
+                detached.requestFocus();
+            } else if (continuityTab.getTabPane() != null) {
+                continuityTab.getTabPane().getSelectionModel().select(continuityTab);
+            }
+        });
         installDetachMenu(detailTab, null);
         // Protokoly se staví líně až při výběru záložky; odpojená ta událost nikdy nedostane,
         // takže by okno zůstalo prázdné. Postaví se tedy rovnou při odpojení.

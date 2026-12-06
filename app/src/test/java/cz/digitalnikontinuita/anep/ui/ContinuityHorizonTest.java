@@ -707,9 +707,9 @@ class ContinuityHorizonTest {
                 .build();
 
         String text = anepText(sig);
-        assertTrue(text.contains("Jak dlouho dokáže AnEP ověřit platnost?" + '\n'),
+        assertTrue(text.contains("Jak dlouho dokážou ověřit platnost AnEP i ostatní validátory, ověřující podle standardů?" + '\n'),
                 "Nadpis má zůstat holou otázkou, bez data i bez náhrady: " + text);
-        assertFalse(text.contains("Jak dlouho dokáže AnEP ověřit platnost?  "),
+        assertFalse(text.contains("Jak dlouho dokážou ověřit platnost AnEP i ostatní validátory, ověřující podle standardů?  "),
                 "Datum ani jiná odpověď do nadpisu nepatří: " + text);
         assertTrue(text.contains("proto stanovit nelze"),
                 "Proč doba chybí, musí stát v těle bloku: " + text);

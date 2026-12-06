@@ -899,7 +899,7 @@ final class ContinuityElementBlocks {
         }
 
         return AdvisorView.collapsibleBlock(
-                anepTitle(h, ContinuityHorizon.valueDefectOnly(sig), actNow),
+                anepTitle(h, ContinuityHorizon.valueDefectOnly(sig), actNow, !dev.any()),
                 body, false, tint(h.kind()));
     }
 
@@ -943,16 +943,32 @@ final class ContinuityElementBlocks {
      *               dalším tvrzením o době, a právě to se tvrdit nedá. Odpověď na otázku
      *               je pak celá v těle bloku — viz {@link #onlineRevocationCaveat}.
      */
-    private static String anepTitle(Horizon h, boolean valueDefect, boolean actNow) {
+    /**
+     * @param standardsToo běh se od standardů v ničem neodchýlil ({@code !dev.any()}), takže
+     *                     blok o validátorech podle standardů se nestaví a tenhle mluví i za ně.
+     *                     Nadpis to musí říct — karta Analýzy (blok o autorizačním razítku)
+     *                     sem čtenáře posílá právě kvůli ověřitelnosti podle standardů a nadpis
+     *                     jmenující jen AnEP ho nechával hledat blok, který tu není (připomínka
+     *                     uživatele 6. 12. 2026).
+     */
+    private static String anepTitle(Horizon h, boolean valueDefect, boolean actNow,
+                                     boolean standardsToo) {
+        String question = standardsToo
+                ? "Jak dlouho dokážou ověřit platnost AnEP i ostatní validátory, ověřující"
+                  + " podle standardů?"
+                : "Jak dlouho dokáže AnEP ověřit platnost?";
         if (actNow && (h.kind() == Kind.UNTIL || h.kind() == Kind.OPEN)) {
-            return "Jak dlouho dokáže AnEP ověřit platnost?";
+            return question;
         }
         return switch (h.kind()) {
-            case UNTIL -> "Jak dlouho dokáže AnEP ověřit platnost?  " + upperCaseBound(h)
+            case UNTIL -> question + "  " + upperCaseBound(h)
                     + TimeFormat.full(h.when())
                     + (elapsed(h.when()) ? " — již uplynulo" : "");
-            case OPEN -> "Jak dlouho dokáže AnEP ověřit platnost?";
-            case LOST -> "Ověřit platnost dle AnEP dnes již nedokáže";
+            case OPEN -> question;
+            case LOST -> standardsToo
+                    ? "Ověřit platnost dnes již nedokáže AnEP ani ostatní validátory, ověřující"
+                      + " podle standardů"
+                    : "Ověřit platnost dle AnEP dnes již nedokáže";
             case INVALID -> valueDefect
                     ? "Zdejší ověření skončilo záporně; na tom už čas nic nezmění"
                     : "Neplatnost je prokázána; na tom už čas nic nezmění";
