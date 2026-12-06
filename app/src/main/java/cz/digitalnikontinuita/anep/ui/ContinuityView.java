@@ -349,8 +349,19 @@ public class ContinuityView {
         /** Vnořený blok o uchování a prodloužení. */
         PRESERVE_PROLONG,
         /** Vnořený blok o přerazítkování. */
-        RESTAMP
+        RESTAMP,
+        /**
+         * Mimo záložku: Nastavení na stránce se zdroji časových razítek. Odkaz z poznámky, že
+         * žádný zdroj není vybrán (pokyn uživatele 6. 12. 2026) — bez něj se čtenář musel do
+         * Nastavení proklikat sám.
+         */
+        TSA_SETTINGS
     }
+
+    /** Otevře Nastavení se zdroji časových razítek; {@code null} v sondách. */
+    private Runnable tsaSettingsOpener;
+
+    public void setTsaSettingsOpener(Runnable r) { this.tsaSettingsOpener = r; }
 
     /** Uzly, které umí odkaz otevřít. Drží se, protože odkaz přijde až za dlouho po stavbě. */
     private final Node optionsBlock;
@@ -381,11 +392,16 @@ public class ContinuityView {
      * ze starého rozvržení.
      */
     public void open(Outlook target) {
+        if (target == Outlook.TSA_SETTINGS) {
+            if (tsaSettingsOpener != null) tsaSettingsOpener.run();
+            return;
+        }
         AdvisorView.openBlock(optionsBlock);
         Node focus = switch (target) {
             case OPTIONS -> optionsBlock;
             case PRESERVE_PROLONG -> preserveProlongBlock;
             case RESTAMP -> restampBlock;
+            case TSA_SETTINGS -> throw new AssertionError("vyřízeno výše");
         };
         if (focus != optionsBlock) AdvisorView.openBlock(focus);
         javafx.application.Platform.runLater(() -> scrollTo(focus));

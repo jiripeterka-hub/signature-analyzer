@@ -388,7 +388,14 @@ public class AdvisorView {
      */
     public HBox getActionRow() { return augmentRow; }
 
-    public void setContinuityView(ContinuityView v) { this.continuityView = v; }
+    public void setContinuityView(ContinuityView v) {
+        this.continuityView = v;
+        // Zdroje časových razítek jsou na pokročilé stránce Nastavení. Opener se čte až při
+        // kliknutí, protože MainView ho zapojuje v jiném pořadí než pohled.
+        if (v != null) v.setTsaSettingsOpener(() -> {
+            if (settingsOpener != null) settingsOpener.accept(true);
+        });
+    }
 
     public void setFixationService(FixationService s) { this.fixationService = s; }
 
@@ -2053,6 +2060,19 @@ public class AdvisorView {
         Label l = continuityText(text);
         l.setStyle("-fx-font-size: 12px; -fx-text-fill: #7a4a00;");
         return l;
+    }
+
+    /** {@link #continuityNote} s odkazy jako v {@link #continuityLinked}. */
+    static javafx.scene.Node continuityLinkedNote(String markup,
+            java.util.function.Consumer<ContinuityView.Outlook> open) {
+        if (open == null) return continuityNote(LINK_MARKUP.matcher(markup).replaceAll("$1"));
+        javafx.scene.Node node = continuityLinked(markup, open);
+        if (node instanceof TextFlow flow) {
+            for (javafx.scene.Node n : flow.getChildren()) {
+                if (n instanceof Text t) t.setStyle(t.getStyle() + " -fx-fill: #7a4a00;");
+            }
+        }
+        return node;
     }
 
     /**

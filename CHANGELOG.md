@@ -29,6 +29,10 @@ pro soupis změn ke každé nové vydané verzi.
   ostatní validátory, které ověřují podle standardů, a samostatný blok o nich se neukazuje.
   Nadpis proto nově zní „Jak dlouho dokážou ověřit platnost AnEP i ostatní validátory,
   ověřující podle standardů?“; dosud jmenoval jen AnEP.
+- **Chybějící zdroj časových razítek: odkaz do Nastavení a zmínka o Sectigu.** Poznámka, že
+  v nastavení není vybrán žádný zdroj časových razítek, má nově u slov „v nastavení aplikace“
+  odkaz, který otevře Nastavení na stránce se zdroji razítek. Nově také připomíná, že AnEP
+  má přednastavený kvalifikovaný zdroj Sectigo Qualified a jak ho zapnout.
 
 ### Prohlížeč kontejnerů
 

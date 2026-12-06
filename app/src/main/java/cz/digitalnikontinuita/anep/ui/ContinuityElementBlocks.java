@@ -1858,7 +1858,7 @@ final class ContinuityElementBlocks {
                             "tímto časovým razítkem")
                     + " se v tuto chvíli nedá udělat nic z toho, co aplikace nabízí."
                     + (obstacle != null ? " Důvod: " + obstacle + "." : "")));
-            addNoTsaNote(body, tsa, obstacle != null);
+            addNoTsaNote(body, tsa, obstacle != null, open);
             body.getChildren().add(AdvisorView.continuityText(
                     "Dokument samotný tím nepozbývá ceny: co o něm dnes platí, je zaznamenáno"
                     + " v protokolu, který lze z aplikace vytisknout nebo uložit."));
@@ -2367,9 +2367,13 @@ final class ContinuityElementBlocks {
      *                    nabídku uchování nedostal ani se zdrojem. Zafixování by dostal —
      *                    a právě proto věta stojí i tam.
      */
-    private static void addNoTsaNote(VBox body, Source tsa, boolean otherReason) {
+    private static void addNoTsaNote(VBox body, Source tsa, boolean otherReason,
+                                     java.util.function.Consumer<ContinuityView.Outlook> open) {
         if (tsa.chosen()) return;
-        body.getChildren().add(AdvisorView.continuityNote(
+        // Odkaz do Nastavení a zmínka o přednastaveném Sectigu — pokyn uživatele 6. 12. 2026.
+        // Sectigo v seznamu zdrojů standardně není; správce zdrojů ho přidá jedním tlačítkem
+        // a rovnou vybere (TsaManagerDialog), takže věta jmenuje přesně ty kroky.
+        body.getChildren().add(AdvisorView.continuityLinkedNote(
                 (otherReason
                     ? "Nezávisle na tom není v nastavení aplikace vybrán žádný zdroj časových"
                       + " razítek."
@@ -2379,8 +2383,11 @@ final class ContinuityElementBlocks {
                 + " přerazítkování i vytvoření forenzního balíčku — končí novým"
                 + " (kvalifikovaným elektronickým) časovým razítkem, a to bez vybraného zdroje"
                 + " pořídit nelze; proto se nenabízí ani jeden z nich a tlačítka dole pod"
-                + " záložkou nejsou vidět. Zdroj se vybírá v nastavení aplikace; co s dokumentem"
-                + " udělat lze, aplikace posoudí znovu při nejbližším ověření."));
+                + " záložkou nejsou vidět. Zdroj se vybírá [v nastavení aplikace](TSA_SETTINGS);"
+                + " co s dokumentem udělat lze, aplikace posoudí znovu při nejbližším ověření."
+                + " AnEP má přitom přednastavený kvalifikovaný zdroj Sectigo Qualified, který"
+                + " stačí zapnout: v Nastavení u zdroje časových razítek otevřít „Spravovat…“"
+                + " a stisknout „Přidat Sectigo Qualified“.", open));
     }
 
     /**
@@ -3271,7 +3278,7 @@ final class ContinuityElementBlocks {
                     + (anyOffer
                         ? ": úkon, který se pro dokument nabízí, nedosáhne na žádný z jeho prvků"
                         : "") + "."));
-            addNoTsaNote(body, tsa, anyOffer);
+            addNoTsaNote(body, tsa, anyOffer, open);
             addPerElement(body, elements, gates, deadline, false, false, open);
             body.getChildren().add(AdvisorView.continuityText(
                     "Dokument samotný tím nepozbývá ceny: co o něm dnes platí, je zaznamenáno"
