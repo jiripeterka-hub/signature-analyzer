@@ -26,14 +26,17 @@ jobs:
           - runner: ubuntu-22.04-arm
             arch: aarch64
     runs-on: ${{ matrix.runner }}
+    # Akce v nejnovějších hlavních verzích, všechny na Node.js 24 (9. 12. 2026). GitHub hlásil
+    # konec Node.js 20 a radil „v5“, ale upload-artifact v5 běží ve výchozím stavu stále na
+    # Node.js 20 (přešel až v6); setup-java v6 a checkout v7 mění jen vnitřek, ne použité volby.
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Totéž JDK jako u verze pro Windows (Temurin 25): jpackage z něj sestaví běhové prostředí.
       # check-latest: bez něj vezme setup-java JDK z cache runneru, a ta zaostává. 21. 11. 2026
       # tak sestavení pro x64 přibalilo 25.0.5+8 bez opravy CVE-2026-114938, zatímco aarch64
       # (bez cache) stáhlo opravené 25.0.5.1.
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "25"
@@ -72,7 +75,7 @@ jobs:
           test -f "$(sed -n 's/^Icon=//p' "$d")"
           tar -tvzf app/target/AnEP-*-portable.tar.gz | grep 'rwx.*AnEP/pridat-do-nabidky.sh'
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: AnEP-${{ inputs.release }}-linux-${{ matrix.arch }}-portable
           path: app/target/AnEP-*-linux-*-portable.tar.gz
