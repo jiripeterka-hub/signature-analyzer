@@ -33,7 +33,13 @@
     Manufacturer="$(var.JpAppVendor)"
     UpgradeCode="$(var.JpProductUpgradeCode)">
 
+    <!-- SummaryCodepage 1250 (9. 12. 2026): souhrnné údaje MSI (Vlastnosti → Podrobnosti
+         v Průzkumníku) se bez něj zapisovaly v kódové stránce 1252, ve které není „ů“ ani „ř“,
+         takže stálo „Analyzátor elektronických podpisu“ a „Jirí Peterka“. Codepage 65001
+         z lokalizace se na souhrnné údaje nevztahuje a UTF-8 je Windows Installer v nich
+         nepodporuje; 1250 (střední Evropa) má všechny znaky, které v nich jsou. -->
     <Package
+      SummaryCodepage="1250"
       Description="$(var.JpAppDescription)"
       Manufacturer="$(var.JpAppVendor)"
       InstallerVersion="$(var.JpInstallerVersion)"

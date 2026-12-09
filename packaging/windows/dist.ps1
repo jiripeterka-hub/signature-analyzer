@@ -472,6 +472,42 @@ if ($Installer) {
     Get-ChildItem $MsiDir -Filter "*.msi" -ErrorAction SilentlyContinue |
         Remove-Item -Force -ErrorAction SilentlyContinue
 
+    # Licencni obrazovka instalatoru (RTF) se sklada pri kazdem sestaveni z textu licence
+    # a z upozorneni installer-notice.txt. Do 9. 12. 2026 lezel v repozitari hotovy
+    # LICENSE-cs.rtf, ktery se po zmene upozorneni musel pregenerovat rucne skriptem
+    # txt-to-rtf.py; po zmene zamereni aplikace se to nestalo a instalator 1.6.0 pri
+    # souhlasu s licenci az do opravy ukazoval stare zneni. Prevod je prepis toho skriptu
+    # (overeno shodou bajt po bajtu s jeho vystupem): kazdy znak mimo ASCII jako \uNNNN?
+    # (16bitove cislo se znamenkem, otaznik je nahrada pro ctecky bez Unicode), upozorneni
+    # tucne a pod nim cara, aby bylo videt, kde konci a kde zacina nemenny text licence.
+    function ConvertTo-RtfText([string]$Text) {
+        $sb = New-Object System.Text.StringBuilder
+        foreach ($ch in $Text.ToCharArray()) {
+            $o = [int]$ch
+            if ($o -eq 92 -or $o -eq 123 -or $o -eq 125) { [void]$sb.Append('\').Append($ch) }
+            elseif ($o -eq 10) { [void]$sb.Append('\par').Append("`n") }
+            elseif ($o -eq 13) { }
+            elseif ($o -eq 9) { [void]$sb.Append('\tab ') }
+            elseif ($o -lt 128) { [void]$sb.Append($ch) }
+            else {
+                $n = if ($o -lt 32768) { $o } else { $o - 65536 }
+                [void]$sb.Append('\u').Append($n).Append('?')
+            }
+        }
+        return $sb.ToString()
+    }
+    $utf8 = New-Object System.Text.UTF8Encoding $false
+    $licText = [System.IO.File]::ReadAllText((Join-Path $Root "packaging\windows\licenses\EUPL-1.2-cs.txt"), $utf8)
+    $noticeText = [System.IO.File]::ReadAllText((Join-Path $Root "packaging\windows\installer-notice.txt"), $utf8).Trim()
+    $rtf = '{\rtf1\ansi\ansicpg1252\deff0\nouicompat{\fonttbl{\f0\fnil\fcharset0 Segoe UI;}}' + "`n" +
+           '\viewkind4\uc1\pard\f0\fs18 ' +
+           '\b ' + (ConvertTo-RtfText $noticeText) + '\b0\par' + "`n" +
+           '\pard\brdrb\brdrs\brdrw10\brsp20\par\pard' + "`n" +
+           '\par' + "`n" +
+           (ConvertTo-RtfText $licText) + "`n}`n"
+    $LicenseRtf = Join-Path $BuildDir "installer-license-cs.rtf"
+    [System.IO.File]::WriteAllText($LicenseRtf, $rtf.Replace("`n", "`r`n"), [System.Text.Encoding]::ASCII)
+
     $mArgs = @(
         "--type",           "msi",
         "--app-image",      "$ImageDir\$AppName",
@@ -493,13 +529,13 @@ if ($Installer) {
         # se v nem zobrazi v kodove strance ANSI a vsechno mimo ni se zmeni
         # v otazniky - v anglickem zneni jich bylo 71 (pomlcky a uvozovky),
         # v ceskem by zmizela cela diakritika (1701 znaku).
-        # Prevod dela packaging\txt-to-rtf.py; spustit znovu, kdyz se text zmeni.
-                # Nad licenci stoji jeste upozorneni z installer-notice.txt: k cemu
+        # Prevod dela tento skript pri kazdem sestaveni (viz ConvertTo-RtfText vyse).
+        # Nad licenci stoji jeste upozorneni z installer-notice.txt: k cemu
         # aplikace je a ze vysledky jsou bez zaruky. Do textu licence to napsat
         # nelze - ten se nemeni - a obrazovka se souhlasem je jedine misto, kde
         # uzivatel neco aktivne odklika. Totez je na zaverecne obrazovce
         # (WIXUI_EXITDIALOGOPTIONALTEXT v main.wxs).
-        "--license-file",   (Join-Path $Root "packaging\windows\LICENSE-cs.rtf"),
+        "--license-file",   $LicenseRtf,
         "--win-dir-chooser",
         "--win-menu",
         "--win-menu-group", $AppName,

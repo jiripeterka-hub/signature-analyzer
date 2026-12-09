@@ -91,7 +91,7 @@ Výslovná uvedení autorství (NOTICE) jsou v licenses\THIRD-PARTY-LICENSES.txt
 a rovněž uvnitř archivu jako META-INF/NOTICE.
 
 ────────────────────────────────────────────────────────────────────────
-OpenJFX (JavaFX)  — 6 modulů
+OpenJFX (JavaFX)  — 7 modulů
 Copyright (c) Oracle and/or its affiliates a přispěvatelé OpenJDK
 Licence: GNU General Public License v2 s výjimkou Classpath
 Text licence: licenses\GPL-2.0.txt + licenses\Classpath-Exception.txt

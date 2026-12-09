@@ -99,7 +99,18 @@ echo "fx/: $(ls "$APP_HOME/lib/app/fx" | wc -l) JARů"
 # 5. Licence — z repozitáře, nestahují se (viz dist.ps1).
 mkdir -p "$APP_HOME/licenses"
 cp -r "$ROOT/packaging/windows/licenses/." "$APP_HOME/licenses/"
-cp "$ROOT/packaging/windows/NOTICE.txt" "$APP_HOME/licenses/"
+# NOTICE je psaný pro Windows (licenses\…, runtime\legal\). Do linuxového archivu se cesty
+# převádějí (9. 12. 2026; do 1.6.0 tu stály windowsové): běhové prostředí leží v lib/runtime,
+# zbytek jen mění oddělovač. Zpětné lomítko je v NOTICE jen v cestách.
+sed -e 's#runtime\\legal\\#lib/runtime/legal/#g' \
+    -e 's#runtime\\release#lib/runtime/release#g' \
+    -e 's#\\#/#g' \
+    -e 's#\r$##' \
+    "$ROOT/packaging/windows/NOTICE.txt" > "$APP_HOME/licenses/NOTICE.txt"
+if grep -q '\\' "$APP_HOME/licenses/NOTICE.txt"; then
+    echo "V NOTICE.txt zůstala windowsová cesta" >&2; exit 1
+fi
+[ -d "$APP_HOME/lib/runtime/legal" ] || { echo "NOTICE odkazuje na lib/runtime/legal, ta chybí" >&2; exit 1; }
 cp "$ROOT/LICENSE" "$APP_HOME/LICENSE.txt"
 
 # 5b. Sada pro výměnu DSS (LGPL 2.1, čl. 6) — jen verze, se kterou je aplikace sestavena.

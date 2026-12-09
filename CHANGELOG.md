@@ -3,6 +3,20 @@
 Změny ve verzích aplikace AnEP (Analyzátor elektronických podpisů). Slouží jako podklad
 pro soupis změn ke každé nové vydané verzi.
 
+## Připravovaná verze
+
+### Balíčky
+
+- **Vlastnosti instalátoru s diakritikou.** V okně Vlastnosti souboru `.msi` (karta Podrobnosti)
+  stál dosud název „Analyzátor elektronických podpisu“ a autor „Jirí Peterka“, protože se
+  tyto údaje ukládaly v kódování bez „ů“ a „ř“. Nově jsou uvedeny správně.
+- **Licenční údaje v linuxové verzi.** Soubor `licenses/NOTICE.txt` v archivu pro Linux
+  odkazoval na ostatní soubory windowsovými cestami (se zpětným lomítkem) a na licence
+  běhového prostředí Javy ve složce `runtime/legal`, která v linuxové verzi leží
+  v `lib/runtime/legal`. Nově uvádí cesty platné v Linuxu.
+- **Počet modulů JavaFX.** Soubor s licenčními údaji uváděl u knihovny JavaFX šest modulů;
+  aplikace jich přibaluje sedm.
+
 ## Verze 1.6.0 (změny oproti 1.5.0)
 
 ### Analýza
