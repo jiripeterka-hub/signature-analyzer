@@ -1,6 +1,6 @@
 AnEP — Analyzátor elektronických podpisů
 
-Aplikace slouží výhradně potřebám výuky a seznamování se s problematikou elektronických podpisů.
+Aplikace je zaměřena především na potřeby výuky a seznamování se s problematikou elektronických podpisů.
 
 Výsledek ověření i jakýkoli další výstup aplikace AnEP jsou poskytovány bez jakékoli záruky a nenahrazují ověření provedené k tomu určeným nástrojem či službou.
 

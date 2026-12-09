@@ -768,8 +768,12 @@ final class PrintUtil {
              // 128 znaků, sazba je 18 cm čili asi 510 bodů, a v Helvetice se ta věta vejde na
              // jednu řádku do 8,57 bodu. Osm bodů nechává rezervu na to, že skutečné písmo není
              // Helvetica na chlup; 8,5 by se vešlo taky, ale bez místa na omyl.
+             // 9. 12. 2026: „slouží výhradně potřebám“ → „je zaměřen především na potřeby“;
+             // věta má 135 znaků a v metrice Arialu (FOP sází Arialem, na Linuxu metricky
+             // shodnou Liberation Sans) se na řádku vejde do 8,09 bodu, osm bodů tedy stačí
+             // jen o procento.
              + "      <fo:block text-align=\"center\" font-size=\"8pt\" padding-top=\"3pt\">"
-             + esc("Analyzátor elektronických podpisů (AnEP) slouží výhradně potřebám"
+             + esc("Analyzátor elektronických podpisů (AnEP) je zaměřen především na potřeby"
                      + " výuky a seznamování se s problematikou elektronických podpisů.")
              + "</fo:block>\n"
              + "      <fo:block text-align=\"center\" font-size=\"8pt\">"

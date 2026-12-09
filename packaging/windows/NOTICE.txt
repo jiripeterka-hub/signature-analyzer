@@ -8,10 +8,10 @@ Licencováno podle Evropské unijní veřejné licence (EUPL) verze 1.2.
 Plné znění: licenses\EUPL-1.2-cs.txt (české, závazné)
             licenses\EUPL-1.2-en.txt (anglické)
 
-Aplikace slouží potřebám výuky a seznamování se s problematikou elektronických
-podpisů. Výsledek ověření i jakýkoli další výstup aplikace AnEP jsou poskytovány
-bez jakékoli záruky a nenahrazují ověření provedené k tomu určeným nástrojem
-či službou.
+Aplikace je zaměřena především na potřeby výuky a seznamování se s problematikou
+elektronických podpisů. Výsledek ověření i jakýkoli další výstup aplikace AnEP
+jsou poskytovány bez jakékoli záruky a nenahrazují ověření provedené k tomu
+určeným nástrojem či službou.
 
 Jméno „AnEP" a ikona aplikace se na odvozená díla nevztahují: šíříte-li upravenou
 verzi, pojmenujte ji jinak.

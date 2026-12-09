@@ -334,7 +334,7 @@ final class AboutDialog {
      * <p>Účel není zvýrazněn tučně a vyloučení záruky ano: obojí tučně by nezvýraznilo nic.
      */
     private static VBox purposeBlock() {
-        Label purpose = new Label("Aplikace slouží výhradně potřebám výuky a seznamování se"
+        Label purpose = new Label("Aplikace je zaměřena především na potřeby výuky a seznamování se"
                 + " s problematikou elektronických podpisů.");
         purpose.setStyle("-fx-text-fill: #7a4a00;");
         purpose.setWrapText(true);

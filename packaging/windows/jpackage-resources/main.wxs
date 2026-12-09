@@ -149,7 +149,7 @@
          u nastroje, ktery odpovida na otazku "plati tenhle podpis?", stejne
          podstatne jako rict, ze na to nedava zaruku. -->
     <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT"
-              Value="Aplikace slouží výhradně potřebám výuky a seznamování se s problematikou elektronických podpisů. Výsledek ověření i jakýkoli další výstup aplikace AnEP jsou poskytovány bez jakékoli záruky a nenahrazují ověření provedené k tomu určeným nástrojem či službou." />
+              Value="Aplikace je zaměřena především na potřeby výuky a seznamování se s problematikou elektronických podpisů. Výsledek ověření i jakýkoli další výstup aplikace AnEP jsou poskytovány bez jakékoli záruky a nenahrazují ověření provedené k tomu určeným nástrojem či službou." />
 
     <!-- Tataz verze uz nainstalovana (3. 11. 2026). Instalator se stejnym cislem verze
          ma i stejny ProductCode, Windows Installer ho proto otevre v rezimu udrzby -

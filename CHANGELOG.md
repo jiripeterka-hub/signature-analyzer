@@ -125,6 +125,9 @@ pro soupis změn ke každé nové vydané verzi.
   otevře jen tehdy, když aplikace neběží. Spuštění bez souboru (z nabídky Start) otevírá
   nové okno jako dosud. V nabídce „Otevřít v programu“ a ve Správci úloh se aplikace nově
   jmenuje krátce „AnEP“.
+- **Zaměření aplikace.** V okně O aplikaci, v patičce tištěného protokolu a v instalátoru se
+  nově uvádí, že aplikace je zaměřena především na potřeby výuky a seznamování se
+  s problematikou elektronických podpisů (dříve „slouží výhradně potřebám výuky…“).
 
 ### Opravy
 
