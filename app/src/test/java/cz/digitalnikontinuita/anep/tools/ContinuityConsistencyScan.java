@@ -148,9 +148,9 @@ public final class ContinuityConsistencyScan extends Application {
      * dokumenty, se přestane čítat.
      */
     private static final List<Rule> RULES = List.of(
-            // Uvnitř jednoho bloku: nadpis říká „nedokáží“, tělo slibuje ověření.
-            new Rule("tolerantní blok: nadpis „nedokáží“ vs. slib v těle",
-                    "ověřit nedokáží", "proto mohou ověřit až do konce", true),
+            // Uvnitř jednoho bloku: nadpis říká „nedokážou“, tělo slibuje ověření.
+            new Rule("tolerantní blok: nadpis „nedokážou“ vs. slib v těle",
+                    "ověřit nedokážou", "proto mohou ověřit až do konce", true),
             new Rule("nadpis „Nejméně do“ vs. „právě do“ v těle",
                     "Nejméně do", "právě do uvedeného data", true),
             new Rule("nadpis „nedokáže“ vs. datum v těle",

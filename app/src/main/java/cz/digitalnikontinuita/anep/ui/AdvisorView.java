@@ -1640,7 +1640,7 @@ public class AdvisorView {
      * ještě před sebou, je nové razítko to jediné, co tu lhůtu posune.
      *
      * <p><b>Bere se hotový horizont, ne vlastní podmínka.</b> {@code ContinuityHorizon.tolerant()}
-     * je táž funkce, ze které se sází blok „Jak dlouho dokáží ověřit platnost CzechPOINT,
+     * je táž funkce, ze které se sází blok „Jak dlouho dokážou ověřit platnost CzechPOINT,
      * podatelny a další validátory?“, takže tlačítko nemůže tvrdit něco jiného než datum nad ním.
      * Vlastní kopie podmínky by se s ním rozešla — přesně to se už jednou stalo a stálo to
      * {@link #shouldOfferOtherValidators} jednu opravu.
@@ -3457,7 +3457,7 @@ public class AdvisorView {
      * v {@code ContinuityHorizon.tolerant()} (vlastní kotva → {@code LOST}) a v textu, který z toho
      * píše {@code lostForTolerant}. Nad „PAdES T zaruceny ICA.pdf" — pouze zaručený podpis
      * ověřený jen díky připnutému kořeni I.CA — tedy stál oranžový blok „CzechPOINT, podatelny
-     * a další validátory platnost dnes již ověřit nedokáží", nad ním věta „Nástroj s vlastní
+     * a další validátory platnost dnes již ověřit nedokážou", nad ním věta „Nástroj s vlastní
      * zásobou revokačních informací je na tom ale jinak; o tom je blok níže", pod ním nabídka
      * úkonu a v ní slib, že „platnost půjde ověřit jen na CzechPOINTu, na podatelnách…".
      * Tři místa proti jednomu, a to jedno mělo pravdu.

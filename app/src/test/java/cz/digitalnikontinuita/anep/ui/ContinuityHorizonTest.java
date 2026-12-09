@@ -500,7 +500,7 @@ class ContinuityHorizonTest {
         Horizon h = ContinuityHorizon.standards(sig, "TOTAL_PASSED", STRICT, dev);
 
         assertEquals(Kind.LOST, h.kind());
-        assertEquals(PAST, h.when(), "Nejen „nedokáží“, ale i dokdy dokázaly.");
+        assertEquals(PAST, h.when(), "Nejen „nedokážou“, ale i dokdy dokázaly.");
     }
 
     @Test

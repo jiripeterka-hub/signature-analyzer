@@ -1255,7 +1255,7 @@ final class ContinuityElementBlocks {
     /**
      * Nadpis v minulém čase, kde je co datovat.
      *
-     * <p>„Co ostatní validátory?“ je otázka o dnešku a odpověď „nedokáží“ patří do těla. Kde je
+     * <p>„Co ostatní validátory?“ je otázka o dnešku a odpověď „nedokážou“ patří do těla. Kde je
      * ale známo, <b>dokdy to dokázaly</b>, je to jediné číslo, které si čtenář z bloku odnese —
      * a minulý čas v nadpisu je to, co ho odliší od lhůt, které ještě běží.
      */
@@ -1498,10 +1498,10 @@ final class ContinuityElementBlocks {
         String who = cp ? "CzechPOINT, podatelny a další validátory"
                         : "podatelny a další validátory";
         return switch (h.kind()) {
-            case UNTIL -> "Jak dlouho dokáží ověřit platnost " + who + "?  Do "
+            case UNTIL -> "Jak dlouho dokážou ověřit platnost " + who + "?  Do "
                     + TimeFormat.full(h.when());
-            case OPEN -> "Jak dlouho dokáží ověřit platnost " + who + "?";
-            case LOST -> AdvisorView.capitalize(who) + " platnost dnes již ověřit nedokáží";
+            case OPEN -> "Jak dlouho dokážou ověřit platnost " + who + "?";
+            case LOST -> AdvisorView.capitalize(who) + " platnost dnes již ověřit nedokážou";
             case INVALID -> cp ? "Neplatnost je prokázána; potvrdí ji i CzechPOINT a podatelny"
                                : "Neplatnost je prokázána; potvrdí ji i další validátory";
         };
@@ -1632,7 +1632,7 @@ final class ContinuityElementBlocks {
                                     "časové razítko, které by ověřil kdokoli")
                             + ", uplynula " + TimeFormat.full(anepDl)
                             + "; zbývá záložní varianta — nové časové razítko nad dnešním stavem,"
-                            + " jehož výsledek dokáží ověřit pouze validátory s vlastní zásobou"
+                            + " jehož výsledek dokážou ověřit pouze validátory s vlastní zásobou"
                             + " revokačních informací. ";
                 } else {
                     // Přerazítkování: záloha je tu sám úkon, takže se o ní nemluví jako o tom,
@@ -1650,7 +1650,7 @@ final class ContinuityElementBlocks {
                 // níž; „což je …“ vedle ní může zůstat, protože si neodporují.
                 //
                 // Druhá věta („Později už jen do … a jen jako záložní varianta: nové časové
-                // razítko nad dnešním stavem, jehož výsledek dokáží ověřit pouze validátory
+                // razítko nad dnešním stavem, jehož výsledek dokážou ověřit pouze validátory
                 // s vlastní zásobou …“) je pryč. Popisovala, co se stane, když čtenář lhůtu
                 // nedodrží, a byla na to příliš složitá — pokyn uživatele.
                 //
@@ -2852,7 +2852,7 @@ final class ContinuityElementBlocks {
         // doplní materiál, kotvu doplnit nemůže — slib „všemi obvyklými nástroji" by u prvku,
         // jehož kořen evropské důvěryhodné seznamy neuvádějí, byl nepravdivý zrovna v té jediné
         // vlastnosti, kvůli které tahle věta na kartě stojí. Blok o CzechPOINTu o kus výš to
-        // o témž prvku říká rovnou („nedokáží“), takže bez tohohle rozlišení si dvě věty na
+        // o témž prvku říká rovnou („nedokážou“), takže bez tohohle rozlišení si dvě věty na
         // jedné kartě odporovaly. Naměřeno sondou ContinuityConsistencyScan, která na to má tři
         // pravidla: na „PAdES LTA zaruceny PSS_Do_02_05_2032.pdf“ hlásila slib „ověřit všemi
         // obvyklými nástroji“ u kladného verdiktu s připnutou kotvou, na „PAdES T zaruceny

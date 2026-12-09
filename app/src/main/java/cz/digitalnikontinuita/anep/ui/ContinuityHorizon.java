@@ -482,7 +482,7 @@ public final class ContinuityHorizon {
         // jehož certifikát dosud platí. Změřeno na Úschovně Czech POINT 18. 9. 2026 (viz
         // {@link cz.digitalnikontinuita.anep.model.TimestampChain}); do té doby se tu bralo
         // {@code newestProof(...).notAfter()} a nad „podpis s razitkem-extended-pades-baseline
-        // -lta.pdf“ z toho vyšlo „platnost dnes již ověřit nedokáží“, ačkoli CzechPOINT ověřil.
+        // -lta.pdf“ z toho vyšlo „platnost dnes již ověřit nedokážou“, ačkoli CzechPOINT ověřil.
         Instant reach = TimestampChain.reachFromStart(chain);
         if (reach != null) {
             // Řada razítek s mezerou tenhle okruh nástrojů nepřenese. Razítko posuzují podle

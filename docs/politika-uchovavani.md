@@ -224,7 +224,7 @@ Forenzní balíček v prvních čtyřech případech nabídnout jde, protože do
 
 ## 7 Lhůty k úkonu
 
-Lhůta k úkonu je **konec ověřitelnosti dokumentu podle AnEP** — dokud je co vložit, vznikne úkonem prvek, který si ponese vše potřebné s sebou. Po této lhůtě už není co vkládat a úkon zmůže jen nové razítko nad dnešním stavem, jehož výsledek dokáží ověřit pouze validátory s vlastní zásobou revokačních informací. Uplyne-li první lhůta dřív než tato záložní, aplikace to řekne a uvede i datum, dokdy záložní varianta zbývá.
+Lhůta k úkonu je **konec ověřitelnosti dokumentu podle AnEP** — dokud je co vložit, vznikne úkonem prvek, který si ponese vše potřebné s sebou. Po této lhůtě už není co vkládat a úkon zmůže jen nové razítko nad dnešním stavem, jehož výsledek dokážou ověřit pouze validátory s vlastní zásobou revokačních informací. Uplyne-li první lhůta dřív než tato záložní, aplikace to řekne a uvede i datum, dokdy záložní varianta zbývá.
 
 **Nejlépe ihned.** Místo data aplikace radí jednat nejlépe ihned ve dvou případech:
 
