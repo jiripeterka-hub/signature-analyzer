@@ -3,7 +3,7 @@
 Změny ve verzích aplikace AnEP (Analyzátor elektronických podpisů). Slouží jako podklad
 pro soupis změn ke každé nové vydané verzi.
 
-## Připravovaná verze
+## Verze 1.6.0 (změny oproti 1.5.0)
 
 ### Analýza
 
@@ -51,6 +51,12 @@ pro soupis změn ke každé nové vydané verzi.
   (tak se v ASiC-S podepisuje více souborů najednou), uvede prohlížeč po jeho otevření tlačítkem
   „Otevřít jako kontejner“ u každého souboru v něm, že je kryt jako součást archivu, a kterým
   podpisem. Dosud psal, že na soubor žádný podpis neodkazuje.
+
+### Ovládání
+
+- **Zaměření aplikace.** V okně O aplikaci, v patičce tištěného protokolu a v instalátoru se
+  nově uvádí, že aplikace je zaměřena především na potřeby výuky a seznamování se
+  s problematikou elektronických podpisů (dříve „slouží výhradně potřebám výuky…“).
 
 ## Verze 1.5.0 (změny oproti 1.4.0)
 
@@ -125,9 +131,6 @@ pro soupis změn ke každé nové vydané verzi.
   otevře jen tehdy, když aplikace neběží. Spuštění bez souboru (z nabídky Start) otevírá
   nové okno jako dosud. V nabídce „Otevřít v programu“ a ve Správci úloh se aplikace nově
   jmenuje krátce „AnEP“.
-- **Zaměření aplikace.** V okně O aplikaci, v patičce tištěného protokolu a v instalátoru se
-  nově uvádí, že aplikace je zaměřena především na potřeby výuky a seznamování se
-  s problematikou elektronických podpisů (dříve „slouží výhradně potřebám výuky…“).
 
 ### Opravy
 

@@ -2,7 +2,7 @@
 
 **Analyzátor elektronických podpisů (AnEP) — politika uchovávání ověřitelnosti**
 
-==Verze 1.25 · stav ke dni 26. 11. 2026== · ==AnEP 1.5.0==, knihovna DSS 6.5.1
+==Verze 1.26 · stav ke dni 9. 12. 2026== · ==AnEP 1.6.0==, knihovna DSS 6.5.1
 
 ## 1 Úvod
 
@@ -35,9 +35,9 @@ Rozdělení je věcné: politika ověřování popisuje **dnešní** ověření,
 | Položka | Hodnota |
 |---|---|
 | Název | Politika uchovávání elektronických podpisů AnEP |
-| Verze | ==1.25 ze dne 26. 11. 2026== |
-| Platí pro | ==AnEP 1.5.0 (repozitář signature-analyzer, značka v1.5.0)== |
-| Navazuje na | Politika ověřování elektronických podpisů AnEP, verze ==1.25== |
+| Verze | ==1.26 ze dne 9. 12. 2026== |
+| Platí pro | ==AnEP 1.6.0 (repozitář signature-analyzer, značka v1.6.0)== |
+| Navazuje na | Politika ověřování elektronických podpisů AnEP, verze ==1.26== |
 | Struktura dokumentu | ETSI TS 119 511 V1.1.1 (2019-06) |
 | Pojmy a schéma uchování | ETSI TS 119 512 V1.2.1 (2023-05), schéma F.4 „pds+wos+aug“ |
 | Cílová úroveň podpisů | B-LTA podle ETSI EN 319 142-1 (PAdES), EN 319 122-1 (CAdES), EN 319 132-1 (XAdES), TS 119 182-1 (JAdES), ==TS 119 152-1 (CB-AdES)== a EN 319 162-1 (ASiC) |
@@ -341,3 +341,4 @@ Z TS 119 512 AnEP odpovídá schématu F.4 se dvěma odchylkami uvedenými v 3.2
 | ==1.22== | ==11. 11. 2026== | ==beze změny obsahu; změny ve verzích 1.20 a 1.21 platí od AnEP 1.4.0; číslo verze sjednocené s verzí 1.22 politiky ověřování; platí pro AnEP 1.4.0== |
 | ==1.23== | ==21. 11. 2026== | ==beze změny obsahu; číslo verze sjednocené s verzí 1.23 politiky ověřování; platí pro AnEP 1.5.0== |
 | ==1.25== | ==26. 11. 2026== | ==beze změny obsahu; číslo verze sjednocené s verzí 1.25 politiky ověřování (verze 1.24 této politiky nebyla vydána); platí pro AnEP 1.5.0== |
+| ==1.26== | ==9. 12. 2026== | ==beze změny obsahu; číslo verze sjednocené s verzí 1.26 politiky ověřování; platí pro AnEP 1.6.0== |

@@ -2,7 +2,7 @@
 
 **Analyzátor elektronických podpisů (AnEP) — politika ověřování podpisu**
 
-==Verze 1.25== · stav ke dni ==25. 11. 2026== · ==AnEP 1.5.0==, knihovna DSS 6.5.1
+==Verze 1.26== · stav ke dni ==9. 12. 2026== · ==AnEP 1.6.0==, knihovna DSS 6.5.1
 
 ## 1 Úvod
 
@@ -28,9 +28,9 @@ Dokument je stavěný jako politika ověřování podpisu ve smyslu ETSI TS 119 
 | Položka | Hodnota |
 |---|---|
 | Název | Politika ověřování elektronických podpisů AnEP |
-| Verze | ==1.25== ze dne ==25. 11. 2026== |
-| Platí pro | ==AnEP 1.5.0 (repozitář signature-analyzer, značka v1.5.0)== |
-| Navazující dokument | Politika uchovávání elektronických podpisů AnEP, verze ==1.25== |
+| Verze | ==1.26== ze dne ==9. 12. 2026== |
+| Platí pro | ==AnEP 1.6.0 (repozitář signature-analyzer, značka v1.6.0)== |
+| Navazující dokument | Politika uchovávání elektronických podpisů AnEP, verze ==1.26== |
 | Ověřovací jádro | knihovna DSS (Digital Signature Service) 6.5.1 Evropské komise |
 | Postup ověřování | ETSI EN 319 102-1 V1.4.0 (2024-03) |
 | Struktura dokumentu | ETSI TS 119 172-1 (politika ověřování podpisu) |
@@ -380,6 +380,10 @@ Celkový verdikt je **platný**, obstojí-li integrita, matematika podpisu, cert
 
 ==Zákon ani pravidla komor neurčují, ve kterých položkách certifikátu mají tyto údaje být. Rozložení odpovídá profilu kvalifikovaného certifikátu pro elektronický podpis, který vydává Česká pošta (PostSignum) a v němž je zákazníkem Komora: položka O a organizationIdentifier nesou název a IČO zákazníka, povinná položka OU číslo žadatele u zákazníka (zde číslo autorizace), nepovinná položka OU rozlišující organizační jednotku (zde označení „Elektronické autorizační razítko“) a položka title funkci žadatele (zde obor či specializaci) – Certifikační politika PostSignum QCA, Kvalifikované certifikáty pro elektronický podpis, verze 2.1.5, kapitola 7.1, tabulka 2. Samotné označení „Elektronické autorizační razítko“ žádný zveřejněný dokument nestanoví; AnEP je převzal z certifikátů, které komory vydávají.==
 
+==Samostatná část bloku posuzuje dokument jako takový: má jít o dokument PDF v archivním formátu PDF/A-3, který není uzamčen pro přidávání dalších podpisů či pečetí. Uvede se, ke kterému profilu PDF/A se dokument hlásí, a výsledek ověření shody s tímto profilem validátorem veraPDF, protože deklarace a skutečný stav dokumentu se mohou rozcházet. Uzamčení se posuzuje podle certifikačního podpisu i podle zámku podpisového pole, který další změny zakazuje. Na posouzení požadavků § 13 odst. 3 písm. b) tato část vliv nemá.==
+
+==Blok končí odhadem, do kdy lze platnost podpisu ověřit postupem podle standardů, bez jakýchkoli ústupků (i když jsou pro ověření zapnuté), a co tuto lhůtu určuje. Odhad je týž jako odhad pro validátory ověřující podle standardů podle kapitoly 5 politiky uchovávání. U podpisu, který se jako platný ověřit nepodařilo, blok odkazuje na zjištěné důvody, proč tomu tak je.==
+
 ## 13 Omezení podle ETSI TS 119 172-1
 
 Tabulka uvádí, jak AnEP naplňuje omezení podle přílohy A.4.2.1 (tabulka A.2) a přílohy C normy ETSI TS 119 172-1.
@@ -448,3 +452,4 @@ Pro orientaci, proč mohou různé nástroje dojít k různým závěrům. Údaj
 | ==1.23== | ==21. 11. 2026== | ==oddíl 12.6: vyplněná pole formuláře a anotace viditelné na stránce, které přibyly za posledním podpisem či razítkem nebo mezi podpisy, AnEP zjišťuje vlastním porovnáním a uvádí bez změny verdiktu, varovně jen tehdy, překračují-li to, co podepisující povolil certifikačním podpisem či zámkem; jiné validátory mohou změnu obsahu hodnotit neplatností podpisů i časových razítek; platí pro AnEP 1.5.0== |
 | ==1.24== | ==24. 11. 2026== | ==oddíl 12.9: doplněno, o jaký profil certifikátu se rozložení údajů elektronického autorizačního razítka opírá (certifikační politika PostSignum QCA); ověřování samo se nemění== |
 | ==1.25== | ==25. 11. 2026== | ==kapitola 4: doplněno, že soubor s podpisy v kontejneru ASiC-S může nést více souběžných podpisů a že AnEP každý z nich ověřuje samostatně; ověřování samo se nemění== |
+| ==1.26== | ==9. 12. 2026== | ==oddíl 12.9: doplněna část o dokumentu (PDF/A-3, uzamčení pro další podpisy), která na posouzení požadavků nemá vliv, a odhad, do kdy lze platnost podpisu ověřit postupem podle standardů; změny ve verzích 1.24 a 1.25 platí od AnEP 1.6.0; platí pro AnEP 1.6.0== |
