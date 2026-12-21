@@ -14,6 +14,7 @@ import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureForm;
 import eu.europa.esig.dss.enumerations.JWSSerializationType;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
+import eu.europa.esig.dss.enumerations.TimestampType;
 import eu.europa.esig.dss.jades.JAdESSignatureParameters;
 import eu.europa.esig.dss.jades.JWSJsonSerializationParser;
 import eu.europa.esig.dss.jades.signature.JAdESService;
@@ -63,7 +64,36 @@ public class SignatureExtensionService {
      * which is what the suggested file name is built from.
      */
     public record ExtensionResult(DSSDocument document, SignatureLevel level,
-                                  java.util.Date tsaCertNotAfter) {}
+                                  java.util.Date tsaCertNotAfter,
+                                  int counterSignaturesStamped,
+                                  List<UnpreservedCounterSignature> unpreservedCounterSignatures) {
+        public ExtensionResult(DSSDocument document, SignatureLevel level,
+                               java.util.Date tsaCertNotAfter) {
+            this(document, level, tsaCertNotAfter, 0, List.of());
+        }
+
+        /**
+         * Nejbližší konec ověřitelnosti mezi kontrasignaturami, které uchování neprodloužilo,
+         * nebo {@code null}, když takové nejsou.
+         */
+        public java.util.Date earliestUnpreservedUntil() {
+            return unpreservedCounterSignatures.stream()
+                    .map(UnpreservedCounterSignature::signingCertNotAfter)
+                    .filter(java.util.Objects::nonNull)
+                    .min(java.util.Comparator.naturalOrder()).orElse(null);
+        }
+    }
+
+    /**
+     * Kontrasignatura bez vlastního časového razítka, které uchování razítko nepřidalo.
+     *
+     * @param signer               jméno podepisujícího z certifikátu
+     * @param signingCertNotAfter  konec platnosti jejího certifikátu — do té doby ji DSS ověří,
+     *                             potom už ne (nemá důkaz existence z doby před ním)
+     * @param reason               proč razítko nedostala, celou větou pro čtenáře
+     */
+    public record UnpreservedCounterSignature(String signer, java.util.Date signingCertNotAfter,
+                                              String reason) {}
 
     private final AtomicReference<CommonCertificateVerifier> verifierRef;
 
@@ -268,13 +298,22 @@ public class SignatureExtensionService {
         SerializableSignatureParameters params =
                 buildParameters(form, container, algorithm, detachedContent, signatureFile, target);
 
+        CounterSignaturePlan plan = toArchiveLevel && form == SignatureForm.CAdES
+                ? CounterSignaturePlan.of(dd, container == null)
+                : CounterSignaturePlan.NONE;
+
         try {
+            DSSDocument input = new FileDocument(signatureFile);
+            if (!plan.toStamp().isEmpty()) {
+                input = stampCounterSignatures(signatureFile, plan.toStamp(), tspSource, algorithm);
+            }
             @SuppressWarnings("unchecked")
             DocumentSignatureService<SerializableSignatureParameters, ?> typed =
                     (DocumentSignatureService<SerializableSignatureParameters, ?>) service;
-            DSSDocument extended = typed.extendDocument(new FileDocument(signatureFile), params);
+            DSSDocument extended = typed.extendDocument(input, params);
             return new ExtensionResult(extended, target,
-                    TimestampingService.extractTsaCertNotAfterFromToken(tspSource.lastToken()));
+                    TimestampingService.extractTsaCertNotAfterFromToken(tspSource.lastToken()),
+                    plan.toStamp().size(), plan.unpreserved());
         } catch (Exception e) {
             // A refusal from the TSA is worth telling apart from every other failure: it is the
             // only one the caller can do something about, by asking for SHA-256 instead. Offering
@@ -284,6 +323,149 @@ public class SignatureExtensionService {
                         + tspSource.failure().getMessage(), tspSource.failure());
             }
             throw new ExtensionException("Zachování ověřitelnosti selhalo: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Které kontrasignatury CAdES dostanou před uchováním vlastní podpisové razítko a které
+     * zůstanou bez něj.
+     *
+     * <p>Proč vůbec (nález uživatele 21. 12. 2026 na odděleném CAdES-LTA s kontrasignaturou
+     * CAdES-B, přidanou až po prvním archivním razítku): DSS 6.5.1 kontrasignaturu v CAdES
+     * vytvoří jen na úrovni B a při {@code extendDocument()} ji nerozšiřuje. Nové archivní
+     * razítko hlavního podpisu ji sice pokryje — je to nepodepsaný atribut hlavního podpisu
+     * a ATSv3 ho má v ats-hash-index, diagnostická data ji uvádějí mezi orazítkovanými
+     * podpisy — ale vyhodnocení kontrasignatury ho nepoužije: archivní fáze bere jen razítka
+     * v jejích vlastních atributech. Kontrasignatura tak po „uchování“ zůstala B s nejlepším
+     * časem v okamžiku ověření a ověření k datu po konci platnosti jejího certifikátu skončilo
+     * INDETERMINATE/OUT_OF_BOUNDS_NOT_REVOKED. Se svým podpisovým razítkem, přidaným před
+     * archivním, vyšla CAdES-BASELINE-LT s horizontem razítka a ověření k témuž datu prošlo.
+     *
+     * <p>Kdy razítko nedostane:
+     * <ul>
+     *   <li><b>už ji pokrývá archivní razítko.</b> Změnou atributu by jeho ats-hash-index
+     *       přestal sedět; DSS pak razítko hlásí „Some ats-hash-index attribute entries have
+     *       not been found in unsignedAttrs“ a kontrasignaturu z pokrytých vyřadí (změřeno týž
+     *       den na už uchovaném souboru). Do orazítkovaného se nesahá.</li>
+     *   <li><b>certifikát kontrasignatury vypršel nebo byl zneplatněn</b> — z téhož důvodu, proč
+     *       DSS v tu chvíli odmítá podpisové razítko hlavnímu podpisu (EN 319 122-1 kap. 6.3 m).</li>
+     *   <li><b>v kontejneru ASiC</b> — tam by se musel přepsat i kontejner; zatím neumíme.</li>
+     * </ul>
+     */
+    record CounterSignaturePlan(java.util.Set<String> toStamp,
+                                List<UnpreservedCounterSignature> unpreserved) {
+
+        static final CounterSignaturePlan NONE = new CounterSignaturePlan(java.util.Set.of(), List.of());
+
+        /** Klíč kontrasignatury: hodnota podpisu šestnáctkově, podle ní se najde v ASN.1. */
+        static CounterSignaturePlan of(DiagnosticData dd, boolean canRewrite) {
+            java.util.Set<String> toStamp = new java.util.LinkedHashSet<>();
+            List<UnpreservedCounterSignature> unpreserved = new java.util.ArrayList<>();
+            java.util.Date now = new java.util.Date();
+            for (SignatureWrapper cs : dd.getSignatures()) {
+                if (!cs.isCounterSignature()) continue;
+                if (!cs.getTimestampListByType(TimestampType.SIGNATURE_TIMESTAMP).isEmpty()) continue;
+                var cert = cs.getSigningCertificate();
+                String signer = cert != null ? cert.getReadableCertificateName() : null;
+                java.util.Date notAfter = cert != null ? cert.getNotAfter() : null;
+                String reason = null;
+                boolean covered = dd.getTimestampList().stream()
+                        .anyMatch(t -> t.getType() != null && t.getType().isArchivalTimestamp()
+                                && t.getTimestampedSignatures().stream()
+                                        .anyMatch(s -> cs.getId().equals(s.getId())));
+                if (covered) {
+                    reason = "Kontrasignaturu už pokrývá archivní časové razítko; vlastní razítko"
+                            + " by se jí přidat dalo jen za cenu porušení toho archivního.";
+                } else if (cert == null || notAfter == null || notAfter.before(now)) {
+                    reason = "Certifikát kontrasignatury už neplatí, časové razítko by jí podle"
+                            + " norem nemělo být přidáno.";
+                } else if (cert.getCertificateRevocationData().stream()
+                        .anyMatch(r -> r.getStatus() != null && r.getStatus().isRevoked())) {
+                    reason = "Certifikát kontrasignatury byl zneplatněn, časové razítko by jí"
+                            + " podle norem nemělo být přidáno.";
+                } else if (!canRewrite || cs.getSignatureValue() == null) {
+                    reason = "Kontrasignatuře v kontejneru ASiC zatím vlastní razítko přidat"
+                            + " neumíme.";
+                }
+                if (reason == null) {
+                    toStamp.add(org.bouncycastle.util.encoders.Hex.toHexString(cs.getSignatureValue()));
+                } else {
+                    unpreserved.add(new UnpreservedCounterSignature(signer, notAfter, reason));
+                }
+            }
+            return new CounterSignaturePlan(toStamp, List.copyOf(unpreserved));
+        }
+    }
+
+    /**
+     * Přidá podpisové razítko kontrasignaturám, jejichž hodnota podpisu je v {@code toStamp}.
+     *
+     * <p>Razítkuje se otisk hodnoty podpisu kontrasignatury, jako u každého signature-time-stamp
+     * (EN 319 122-1 kap. 5.3). Zapisuje se na úrovni ASN.1 a s kódováním DL, ne DER: DER by
+     * sady nepodepsaných atributů přerovnal, a i když ATSv3 hašuje atributy jednotlivě, není
+     * důvod v souboru měnit víc, než je nutné. Ostatní atributy zůstávají v původním pořadí.
+     */
+    static DSSDocument stampCounterSignatures(File signatureFile, java.util.Set<String> toStamp,
+                                              eu.europa.esig.dss.spi.x509.tsp.TSPSource tsp,
+                                              DigestAlgorithm algorithm) throws java.io.IOException {
+        byte[] in = java.nio.file.Files.readAllBytes(signatureFile.toPath());
+        var ci = org.bouncycastle.asn1.cms.ContentInfo.getInstance(
+                org.bouncycastle.asn1.ASN1Primitive.fromByteArray(in));
+        var sd = org.bouncycastle.asn1.cms.SignedData.getInstance(ci.getContent());
+        var signers = new org.bouncycastle.asn1.ASN1EncodableVector();
+        for (var e : sd.getSignerInfos()) {
+            signers.add(CounterStamper.rewrite(
+                    org.bouncycastle.asn1.cms.SignerInfo.getInstance(e), toStamp, tsp, algorithm));
+        }
+        var nsd = new org.bouncycastle.asn1.cms.SignedData(sd.getDigestAlgorithms(),
+                sd.getEncapContentInfo(), sd.getCertificates(), sd.getCRLs(),
+                new org.bouncycastle.asn1.DLSet(signers));
+        byte[] out = new org.bouncycastle.asn1.cms.ContentInfo(ci.getContentType(), nsd)
+                .getEncoded(org.bouncycastle.asn1.ASN1Encoding.DL);
+        return new eu.europa.esig.dss.model.InMemoryDocument(out, signatureFile.getName());
+    }
+
+    private static final class CounterStamper {
+
+        /** Projde nepodepsané atributy a v kontrasignaturách (i vnořených) přidá razítko. */
+        static org.bouncycastle.asn1.cms.SignerInfo rewrite(
+                org.bouncycastle.asn1.cms.SignerInfo si, java.util.Set<String> toStamp,
+                eu.europa.esig.dss.spi.x509.tsp.TSPSource tsp, DigestAlgorithm algorithm)
+                throws java.io.IOException {
+            var ua = si.getUnauthenticatedAttributes();
+            var attrs = new org.bouncycastle.asn1.ASN1EncodableVector();
+            if (ua != null) {
+                for (var e : ua) {
+                    var at = org.bouncycastle.asn1.cms.Attribute.getInstance(e);
+                    if (org.bouncycastle.asn1.cms.CMSAttributes.counterSignature.equals(at.getAttrType())) {
+                        var vals = new org.bouncycastle.asn1.ASN1EncodableVector();
+                        for (var v : at.getAttrValues()) {
+                            vals.add(rewrite(org.bouncycastle.asn1.cms.SignerInfo.getInstance(v),
+                                    toStamp, tsp, algorithm));
+                        }
+                        attrs.add(new org.bouncycastle.asn1.cms.Attribute(at.getAttrType(),
+                                new org.bouncycastle.asn1.DLSet(vals)));
+                    } else {
+                        attrs.add(at);
+                    }
+                }
+            }
+            String key = org.bouncycastle.util.encoders.Hex.toHexString(
+                    si.getEncryptedDigest().getOctets());
+            boolean stamp = toStamp.contains(key);
+            if (stamp) {
+                byte[] digest = eu.europa.esig.dss.spi.DSSUtils.digest(algorithm,
+                        si.getEncryptedDigest().getOctets());
+                var tb = tsp.getTimeStampResponse(algorithm, digest);
+                attrs.add(new org.bouncycastle.asn1.cms.Attribute(
+                        org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers.id_aa_signatureTimeStampToken,
+                        new org.bouncycastle.asn1.DERSet(
+                                org.bouncycastle.asn1.ASN1Primitive.fromByteArray(tb.getBytes()))));
+            }
+            if (ua == null && !stamp) return si;
+            return new org.bouncycastle.asn1.cms.SignerInfo(si.getSID(), si.getDigestAlgorithm(),
+                    si.getAuthenticatedAttributes(), si.getDigestEncryptionAlgorithm(),
+                    si.getEncryptedDigest(), new org.bouncycastle.asn1.DLSet(attrs));
         }
     }
 

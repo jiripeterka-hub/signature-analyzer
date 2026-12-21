@@ -10422,6 +10422,15 @@ public class AdvisorView {
             String extension = dot > 0 ? origName.substring(dot) : "";
             java.util.Date notAfter = rememberedNotAfter(res.tsaCertNotAfter());
             java.util.Date promised = promisedUntil(notAfter);
+            // Kontrasignatura, které uchování razítko přidat nemohlo, zůstává ověřitelná jen do
+            // konce platnosti svého certifikátu (21. 12. 2026). Datum ve jménu souboru slibuje
+            // ověřitelnost celého souboru, takže nesmí jít dál než ona.
+            java.util.Date unpreservedUntil = res.earliestUnpreservedUntil();
+            if (unpreservedUntil != null && (promised == null || unpreservedUntil.before(promised))) {
+                promised = unpreservedUntil;
+            }
+            record.embedded = counterStampWords(res.counterSignaturesStamped());
+            record.remark = unpreservedWords(res.unpreservedCounterSignatures());
             String suffix = continuityMark(mode.action, promised, demoStamp());
 
             FileChooser chooser = new FileChooser();
@@ -10464,6 +10473,34 @@ public class AdvisorView {
         Thread thread = new Thread(task, "preservation-extension");
         thread.setDaemon(true);
         thread.start();
+    }
+
+    /** Řádek „Vloženo:“ záznamu o uchování, když úkon razítkoval kontrasignatury; jinak null. */
+    static String counterStampWords(int stamped) {
+        if (stamped <= 0) return null;
+        return stamped == 1
+                ? "vlastní podpisové časové razítko kontrasignatuře, před archivním razítkem"
+                : "vlastní podpisová časová razítka kontrasignaturám (" + stamped
+                  + "), před archivním razítkem";
+    }
+
+    /** Poznámka záznamu o uchování ke kontrasignaturám, které uchování neprodloužilo; jinak null. */
+    static String unpreservedWords(
+            java.util.List<cz.digitalnikontinuita.anep.core.SignatureExtensionService.UnpreservedCounterSignature> list) {
+        if (list == null || list.isEmpty()) return null;
+        StringBuilder sb = new StringBuilder();
+        for (var u : list) {
+            if (sb.length() > 0) sb.append(' ');
+            sb.append("Kontrasignatura")
+              .append(u.signer() != null ? " (" + u.signer() + ")" : "")
+              .append(" nemá vlastní časové razítko a uchování ji neprodloužilo")
+              .append(u.signingCertNotAfter() != null
+                      ? ": ověřitelná zůstává jen do " + cz.digitalnikontinuita.anep.core.TimeFormat.full(u.signingCertNotAfter().toInstant())
+                        + ", kdy končí platnost jejího certifikátu."
+                      : ".")
+              .append(' ').append(u.reason());
+        }
+        return sb.toString();
     }
 
     /**

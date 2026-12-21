@@ -5,6 +5,18 @@ pro soupis změn ke každé nové vydané verzi.
 
 ## Připravovaná verze
 
+### Uchování
+
+- **Kontrasignatura v podpisu CAdES.** Uchování dosud přidalo archivní časové razítko jen
+  hlavnímu podpisu. Kontrasignatura bez vlastního razítka tak zůstala v úrovni B a ověřitelná
+  jen do konce platnosti svého certifikátu, přestože jméno souboru slibovalo pozdější datum.
+  Nově dostane kontrasignatura nejprve vlastní podpisové časové razítko a archivní razítko
+  hlavního podpisu se přidá až po něm; kontrasignatura tak zůstane ověřitelná stejně dlouho
+  jako hlavní podpis. Kde to nejde — kontrasignaturu už kryje dřívější archivní razítko, její
+  certifikát neplatí, nebo je podpis v kontejneru ASiC — uvede záznam o úkonu výhradu
+  s datem, dokdy kontrasignatura zůstává ověřitelná, a datum ve jménu souboru toto datum
+  nepřekročí.
+
 ### Balíčky
 
 - **Vlastnosti instalátoru s diakritikou.** V okně Vlastnosti souboru `.msi` (karta Podrobnosti)

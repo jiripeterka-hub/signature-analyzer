@@ -169,6 +169,8 @@ Uchování doplní chybějící revokační informace a certifikáty a zafixuje 
 
 U podpisu v úrovni B, který ještě žádné razítko nemá, přidá úkon razítka dvě: první podpis ukotví v čase, druhé je archivní a kryje i validační data doplněná mezi nimi. Podpisový certifikát přitom musí být platný a neodvolaný, protože razítko vytvořené po jeho revokaci nebo expiraci standardy nepřipouštějí (EN 319 122-1, kap. 6.3, požadavek m).
 
+==Kontrasignatura podpisu CAdES, která nemá vlastní časové razítko, dostane při uchování nejprve podpisové razítko a teprve potom se přidá archivní razítko hlavního podpisu. Archivní razítko hlavního podpisu kontrasignaturu sice kryje (je jedním z nepodepsaných atributů hlavního podpisu), knihovna DSS ho však při vyhodnocení kontrasignatury nepoužije: bez vlastního razítka by kontrasignatura zůstala v úrovni B a ověřitelná jen do konce platnosti svého certifikátu. Razítko se nepřidá kontrasignatuře, kterou už kryje dřívější archivní razítko (změnou by se to razítko narušilo), kontrasignatuře s neplatným nebo zneplatněným certifikátem (z téhož důvodu jako u podpisového razítka výše) a kontrasignatuře v kontejneru ASiC. Taková kontrasignatura zůstane ověřitelná jen do konce platnosti svého certifikátu; záznam o úkonu to uvede jako výhradu a datum ve jménu souboru (9.1) ho nepřekročí.==
+
 Úkon vloží revokační údaje a certifikáty, na kterých stál závěr ověření, **včetně těch z vlastních úložišť** uživatele: jinak by uchovaný soubor postrádal právě ten doklad. Údaje, které ověření použít nemůže, se nevkládají. Tím úkon naplňuje OVR-9.3-03: dokládá existenci podpisu i validačních dat.
 
 U čerstvě podepsaného dokumentu, jehož závěr stojí na revokačním údaji vydaném dřív než podpis, aplikace doporučí s uchováním počkat, až vydavatel zveřejní údaj novější: uchování by starší údaj zafixovalo natrvalo. Doporučení platí jen pro podpis mladší než 24 hodin; u staršího dokumentu by čekání nebylo k ničemu.
@@ -259,7 +261,7 @@ Archivní razítko **nenese** údaj o aplikaci, o této politice ani o profilu u
 
 ### 9.1 Výsledný soubor
 
-Jméno výsledného souboru nese značku varianty a datum, dokdy je dokument ověřitelný: `_Uchovano_do_DD_MM_RRRR`, `_Prodlouzeno_do_DD_MM_RRRR`, `_Prerazitkovano_do_DD_MM_RRRR`; forenzní balíček `_Do_DD_MM_RRRR`. Značky jsou bez diakritiky a mezer a nevrství se — při dalším úkonu se dosavadní značka nahradí. Je-li razítko změřeně nekvalifikované, přibude za datum ` (DEMO)`. Datum je očekávaná doba trvání důkazu podle 5.3.
+Jméno výsledného souboru nese značku varianty a datum, dokdy je dokument ověřitelný: `_Uchovano_do_DD_MM_RRRR`, `_Prodlouzeno_do_DD_MM_RRRR`, `_Prerazitkovano_do_DD_MM_RRRR`; forenzní balíček `_Do_DD_MM_RRRR`. Značky jsou bez diakritiky a mezer a nevrství se — při dalším úkonu se dosavadní značka nahradí. Je-li razítko změřeně nekvalifikované, přibude za datum ` (DEMO)`. Datum je očekávaná doba trvání důkazu podle 5.3. ==Nese-li dokument kontrasignaturu, kterou uchování neprodloužilo (6.3), není datum pozdější než konec platnosti jejího certifikátu.==
 
 ### 9.2 Ověření výsledku
 
@@ -342,3 +344,4 @@ Z TS 119 512 AnEP odpovídá schématu F.4 se dvěma odchylkami uvedenými v 3.2
 | ==1.23== | ==21. 11. 2026== | ==beze změny obsahu; číslo verze sjednocené s verzí 1.23 politiky ověřování; platí pro AnEP 1.5.0== |
 | ==1.25== | ==26. 11. 2026== | ==beze změny obsahu; číslo verze sjednocené s verzí 1.25 politiky ověřování (verze 1.24 této politiky nebyla vydána); platí pro AnEP 1.5.0== |
 | ==1.26== | ==9. 12. 2026== | ==beze změny obsahu; číslo verze sjednocené s verzí 1.26 politiky ověřování; platí pro AnEP 1.6.0== |
+| ==připravuje se== | ==21. 12. 2026== | ==oddíl 6.3: kontrasignatura CAdES bez vlastního časového razítka dostane při uchování podpisové razítko před archivním razítkem hlavního podpisu; kontrasignatura, které je přidat nelze, se uvede v záznamu o úkonu jako výhrada; oddíl 9.1: datum ve jménu souboru nepřekročí konec ověřitelnosti takové kontrasignatury; platí od verze AnEP následující po 1.6.0== |

@@ -340,6 +340,11 @@ final class ActionRecord {
     /** Co úkon vložil, slovy — zná to jen přerazítkování; jinak {@code null}. */
     volatile String embedded;
     /**
+     * Výhrada k výsledku úkonu, celými větami — u uchování kontrasignatura, kterou úkon
+     * neprodloužil (21. 12. 2026); jinak {@code null}.
+     */
+    volatile String remark;
+    /**
      * Kolik revokačních údajů přerazítkování mělo, ale nevložilo, protože o certifikátu nic
      * nevypovídají ({@code RestampingService.speaks}). Bez toho stálo u prázdného „Přidané úkonem“
      * „potřebné údaje už dokument nesl“ i tam, kde dokument nenesl nic (nález uživatele
@@ -732,7 +737,8 @@ final class ActionRecord {
                 + " (" + qualityWords() + ")"));
         // U dvou razítek se datum bere z posledního (archivního) a musí to říct: první razítko
         // mohl vydat jiný certifikát téže autority.
-        action.getChildren().add(row(twoStamps() ? "Certifikát archivního razítka platí do:"
+        action.getChildren().add(row(twoStamps() || stampsAdded().size() > 1
+                                                 ? "Certifikát archivního razítka platí do:"
                                                  : "Certifikát nového razítka platí do:",
                 TimeFormat.full(tsaCertNotAfter)));
         List<StampFact> added = stampsAdded();
@@ -743,6 +749,7 @@ final class ActionRecord {
             action.getChildren().add(row("Datum ve jménu souboru:", day(promisedUntil.toInstant())));
         }
         if (embedded != null) action.getChildren().add(row("Vloženo:", embedded));
+        if (remark != null) action.getChildren().add(row("Výhrada:", remark));
         box.getChildren().add(block("Úkon", action, false));
 
         VBox files = body();
