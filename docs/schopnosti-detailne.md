@@ -1,6 +1,6 @@
 # Schopnosti aplikace AnEP detailně
 
-* aplikace je postavena na knihovně DSS (Digital Signature Service) od EK<mark> (verze 6.5.1)</mark>, kterou využívá jako tzv. SVA (Signature Validation Application). Aplikace AnEP sama je tzv. DA (Driving Application).
+* aplikace je postavena na knihovně DSS (Digital Signature Service) od EK<mark> (verze 6.5.2)</mark>, kterou využívá jako tzv. SVA (Signature Validation Application). Aplikace AnEP sama je tzv. DA (Driving Application).
 * pracuje se zaručenými, uznávanými a kvalifikovanými elektronickými podpisy a pečetěmi ve formátech PAdES, XAdES, CAdES, JAdES <mark>i CB-AdES</mark>, s časovými razítky dle RFC 3161
 * platnost elektronických podpisů, pečetí a časových razítek ověřuje primárně dle standardů, ale umožňuje jednorázově aplikovat i určité ústupky, konkrétně:
    * využít i revokační informace, vydané po expiraci podpisového/pečetícího certifikátu
@@ -121,7 +121,7 @@
 * <mark>stojí-li závěr na důkazu existence z obalu, záložka upozorní, že uchovávat je třeba celý obal: vyjmutý dokument tento důkaz nemá</mark>
 * u každého prvku stojí čtyři odpovědi — dokdy ověří AnEP, dokdy validátor podle standardů, dokdy CzechPOINT a podatelny, a co a do kdy je třeba udělat
 * zvláštní případ: stojí-li dnešní kladný závěr na údaji staženém právě teď ze sítě a doba, po kterou se na jeho dostupnost dalo spoléhat, už uplynula, **žádné datum se neuvede** a u úkonu stojí „Nejlépe ihned“
-* druhý takový případ: nejnovější časové razítko prvku je podepsané algoritmem, který podle knihovny DSS, nad kterou AnEP ověřuje, přestane být spolehlivý dřív, než lhůta uplyne — dnes typicky klíč RSA o 2 048 bitech s datem 1. 1. 2027; i pak u úkonu stojí „Nejlépe ihned“ s vysvětlením, že nové razítko se silnějším algoritmem je třeba přidat před tímto datem. Podepisuje-li slabým klíčem i vybraný zdroj razítek, upozorní na to blok „Jak dlouho je možné zachovat ověřitelnost?“
+* druhý takový případ: nejnovější časové razítko prvku je podepsané algoritmem, který podle knihovny DSS, nad kterou AnEP ověřuje, přestane být spolehlivý dřív, než lhůta uplyne — dnes typicky klíč RSA o 2 048 bitech s datem 1. 1. 2029; i pak u úkonu stojí „Nejlépe ihned“ s vysvětlením, že nové razítko se silnějším algoritmem je třeba přidat před tímto datem. Podepisuje-li slabým klíčem i vybraný zdroj razítek, upozorní na to blok „Jak dlouho je možné zachovat ověřitelnost?“
 
 ## Co aplikace udělá s dokumentem
 
@@ -147,7 +147,7 @@
 * spravují se jako **pojmenované profily** s adresou, přihlášením (včetně klientského certifikátu) a algoritmem otisku
 * veřejný zdroj Sectigo Qualified umí aplikace **předvyplnit**
 * při zadání se zdroj **otestuje**: zjistí se konec platnosti jeho certifikátu (podle něj se pak počítá, kam až úkon posune ověřitelnost) a výčet otisků, které autorita skutečně podporuje, aby se pak nevybíral algoritmus, který odmítne
-* u zdroje se zjistí i **algoritmus a délka klíče**, kterým autorita razítka podepisuje (při testu i z každého dalšího razítka); přestane-li klíč být podle knihovny DSS spolehlivý dřív, než skončí certifikát autority — dnes typicky RSA o 2 048 bitech s datem 1. 1. 2027 —, správa zdrojů na to **upozorní** a doporučí zdroj s delším klíčem
+* u zdroje se zjistí i **algoritmus a délka klíče**, kterým autorita razítka podepisuje (při testu i z každého dalšího razítka); přestane-li klíč být podle knihovny DSS spolehlivý dřív, než skončí certifikát autority — dnes typicky RSA o 2 048 bitech s datem 1. 1. 2029 —, správa zdrojů na to **upozorní** a doporučí zdroj s delším klíčem
 * nedostupnost zdroje se nezamění za odmítnutí
 
 ## Protokoly a export

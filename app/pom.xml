@@ -7,7 +7,7 @@
   <parent>
     <groupId>cz.digitalnikontinuita</groupId>
     <artifactId>signature-analyzer-parent</artifactId>
-    <version>1.6.0</version>
+    <version>1.7.0</version>
     <relativePath>../pom.xml</relativePath>
   </parent>
 
@@ -129,12 +129,12 @@
     </dependency>
 
     <!-- Apache FOP — required by DSS generatePdfReport().
-         fop:2.9 je prázdný shim (2KB); fop-core:2.11 obsahuje skutečný FOP
+         fop:2.9 je prázdný shim (2KB); fop-core:2.12 obsahuje skutečný FOP
          včetně GatherContextInfoFunction a všech SPI registrací. -->
     <dependency>
       <groupId>org.apache.xmlgraphics</groupId>
       <artifactId>fop-core</artifactId>
-      <version>2.11</version>
+      <version>2.12</version>
     </dependency>
 
     <!-- Saxon-HE — DSS PDF XSLT uses XSLT 2.0 (gatherContextInfo etc.);
@@ -190,7 +190,7 @@
     <dependency>
       <groupId>org.verapdf</groupId>
       <artifactId>validation-model-jakarta</artifactId>
-      <version>1.30.3</version>
+      <version>1.30.4</version>
     </dependency>
 
   </dependencies>

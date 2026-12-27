@@ -4,7 +4,7 @@ Vygenerováno skriptem packaging/collect-licenses.py z JARů, které se
 skutečně balí do distribuce. Obsahuje soubory META-INF/LICENSE
 a META-INF/NOTICE tak, jak je dodávají jejich autoři.
 
-Artefaktů celkem: 131
+Artefaktů celkem: 130
 Z toho s vlastním licenčním textem: 52
 
 Artefakty, které vlastní licenční text v JARu nenesou, jsou vypsané na
@@ -2032,7 +2032,7 @@ This product includes software developed at
 The Apache Software Foundation (https://www.apache.org/).
 
 ==============================================================================
-org.apache.commons:commons-lang3:3.21.0
+org.apache.commons:commons-lang3:3.22.0
 ==============================================================================
 
 --- META-INF/LICENSE.txt ---
@@ -5064,7 +5064,7 @@ This product includes software developed at
 The Apache Software Foundation (http://www.apache.org/).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-anim:1.19
+org.apache.xmlgraphics:batik-anim:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -5293,7 +5293,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-awt-util:1.19
+org.apache.xmlgraphics:batik-awt-util:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -5522,7 +5522,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-bridge:1.19
+org.apache.xmlgraphics:batik-bridge:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -5751,7 +5751,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-codec:1.19
+org.apache.xmlgraphics:batik-codec:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -5980,7 +5980,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-constants:1.19
+org.apache.xmlgraphics:batik-constants:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -6209,7 +6209,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-css:1.19
+org.apache.xmlgraphics:batik-css:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -6438,7 +6438,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-dom:1.19
+org.apache.xmlgraphics:batik-dom:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -6667,7 +6667,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-ext:1.19
+org.apache.xmlgraphics:batik-ext:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -6896,7 +6896,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-extension:1.19
+org.apache.xmlgraphics:batik-extension:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -7125,7 +7125,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-gvt:1.19
+org.apache.xmlgraphics:batik-gvt:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -7354,7 +7354,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-i18n:1.19
+org.apache.xmlgraphics:batik-i18n:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -7583,7 +7583,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-parser:1.19
+org.apache.xmlgraphics:batik-parser:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -7812,7 +7812,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-script:1.19
+org.apache.xmlgraphics:batik-script:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -8041,7 +8041,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-shared-resources:1.19
+org.apache.xmlgraphics:batik-shared-resources:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -8270,7 +8270,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-svg-dom:1.19
+org.apache.xmlgraphics:batik-svg-dom:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -8499,7 +8499,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-svggen:1.19
+org.apache.xmlgraphics:batik-svggen:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -8728,7 +8728,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-transcoder:1.19
+org.apache.xmlgraphics:batik-transcoder:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -8957,7 +8957,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-util:1.19
+org.apache.xmlgraphics:batik-util:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -9186,7 +9186,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:batik-xml:1.19
+org.apache.xmlgraphics:batik-xml:1.20
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -9415,7 +9415,7 @@ This product includes images from the Pasodoble Icon Theme
 (http://www.jesusda.com/projects/pasodoble).
 
 ==============================================================================
-org.apache.xmlgraphics:fop-core:2.11
+org.apache.xmlgraphics:fop-core:2.12
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -9626,13 +9626,13 @@ org.apache.xmlgraphics:fop-core:2.11
 --- META-INF/NOTICE ---
 
 Apache FOP
-Copyright 1999-2025 The Apache Software Foundation
+Copyright 1999-2026 The Apache Software Foundation
 
 This product includes software developed at
 The Apache Software Foundation (http://www.apache.org/).
 
 ==============================================================================
-org.apache.xmlgraphics:fop-events:2.11
+org.apache.xmlgraphics:fop-events:2.12
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -9843,13 +9843,13 @@ org.apache.xmlgraphics:fop-events:2.11
 --- META-INF/NOTICE ---
 
 Apache FOP
-Copyright 1999-2025 The Apache Software Foundation
+Copyright 1999-2026 The Apache Software Foundation
 
 This product includes software developed at
 The Apache Software Foundation (http://www.apache.org/).
 
 ==============================================================================
-org.apache.xmlgraphics:fop-util:2.11
+org.apache.xmlgraphics:fop-util:2.12
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -10060,13 +10060,13 @@ org.apache.xmlgraphics:fop-util:2.11
 --- META-INF/NOTICE ---
 
 Apache FOP
-Copyright 1999-2025 The Apache Software Foundation
+Copyright 1999-2026 The Apache Software Foundation
 
 This product includes software developed at
 The Apache Software Foundation (http://www.apache.org/).
 
 ==============================================================================
-org.apache.xmlgraphics:xmlgraphics-commons:2.11
+org.apache.xmlgraphics:xmlgraphics-commons:2.12
 ==============================================================================
 
 --- META-INF/LICENSE ---
@@ -10277,13 +10277,13 @@ org.apache.xmlgraphics:xmlgraphics-commons:2.11
 --- META-INF/NOTICE ---
 
 Apache XML Graphics Commons
-Copyright 2006-2025 The Apache Software Foundation
+Copyright 2006-2026 The Apache Software Foundation
 
 This product includes software developed at
 The Apache Software Foundation (http://www.apache.org/).
 
 ==============================================================================
-org.bouncycastle:bcpkix-jdk18on:1.86
+org.bouncycastle:bcpkix-jdk18on:1.87
 ==============================================================================
 
 --- META-INF/LICENSE.md ---
@@ -10305,7 +10305,7 @@ DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
 OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.**
 
 ==============================================================================
-org.bouncycastle:bcprov-jdk18on:1.86
+org.bouncycastle:bcprov-jdk18on:1.87
 ==============================================================================
 
 --- META-INF/LICENSE.md ---
@@ -10327,7 +10327,7 @@ DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
 OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.**
 
 ==============================================================================
-org.bouncycastle:bcutil-jdk18on:1.86
+org.bouncycastle:bcutil-jdk18on:1.87
 ==============================================================================
 
 --- META-INF/LICENSE.md ---
@@ -11558,55 +11558,54 @@ BEZ VLASTNÍHO LICENČNÍHO TEXTU V JARU
 ==============================================================================
 
   co.nstant.in:cbor:0.9
-  com.github.erosb:json-sKema:0.32.0
-  com.sanctionco.jmail:jmail:2.1.0
-  com.thoughtworks.qdox:qdox:1.12
-  eu.europa.ec.joinup.sd-dss:dss-alert:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-asic-cades:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-asic-common:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-asic-xades:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-cades:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-cb-ades:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-cms:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-cms-object:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-crl-parser:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-crl-parser-x509crl:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-detailed-report-jaxb:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-diagnostic-jaxb:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-document:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-enumerations:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-evidence-record-asn1:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-evidence-record-common:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-evidence-record-xml:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-i18n:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-jades:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-jaxb-common:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-jaxb-parsers:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-json-common:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-model:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-pades:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-pades-pdfbox:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-policy-jaxb:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-service:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-simple-certificate-report-jaxb:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-simple-report-jaxb:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-spi:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-tsl-validation:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-utils:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-utils-apache-commons:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-validation:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-validation-job:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-xades:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-xml-common:6.5.1
-  eu.europa.ec.joinup.sd-dss:dss-xml-utils:6.5.1
-  eu.europa.ec.joinup.sd-dss:specs-jades:6.5.1
-  eu.europa.ec.joinup.sd-dss:specs-jws:6.5.1
-  eu.europa.ec.joinup.sd-dss:specs-trusted-list:6.5.1
-  eu.europa.ec.joinup.sd-dss:specs-trusted-list-v211:6.5.1
-  eu.europa.ec.joinup.sd-dss:specs-validation-report:6.5.1
-  eu.europa.ec.joinup.sd-dss:specs-xades:6.5.1
-  eu.europa.ec.joinup.sd-dss:specs-xmldsig:6.5.1
-  eu.europa.ec.joinup.sd-dss:specs-xmlers:6.5.1
+  com.github.erosb:json-sKema:0.33.0
+  com.sanctionco.jmail:jmail:2.2.2
+  eu.europa.ec.joinup.sd-dss:dss-alert:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-asic-cades:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-asic-common:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-asic-xades:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-cades:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-cb-ades:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-cms:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-cms-object:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-crl-parser:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-crl-parser-x509crl:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-detailed-report-jaxb:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-diagnostic-jaxb:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-document:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-enumerations:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-evidence-record-asn1:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-evidence-record-common:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-evidence-record-xml:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-i18n:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-jades:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-jaxb-common:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-jaxb-parsers:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-json-common:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-model:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-pades:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-pades-pdfbox:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-policy-jaxb:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-service:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-simple-certificate-report-jaxb:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-simple-report-jaxb:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-spi:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-tsl-validation:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-utils:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-utils-apache-commons:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-validation:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-validation-job:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-xades:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-xml-common:6.5.2
+  eu.europa.ec.joinup.sd-dss:dss-xml-utils:6.5.2
+  eu.europa.ec.joinup.sd-dss:specs-jades:6.5.2
+  eu.europa.ec.joinup.sd-dss:specs-jws:6.5.2
+  eu.europa.ec.joinup.sd-dss:specs-trusted-list:6.5.2
+  eu.europa.ec.joinup.sd-dss:specs-trusted-list-v211:6.5.2
+  eu.europa.ec.joinup.sd-dss:specs-validation-report:6.5.2
+  eu.europa.ec.joinup.sd-dss:specs-xades:6.5.2
+  eu.europa.ec.joinup.sd-dss:specs-xmldsig:6.5.2
+  eu.europa.ec.joinup.sd-dss:specs-xmlers:6.5.2
   net.java.dev.stax-utils:stax-utils:20070216
   net.sf.saxon:Saxon-HE:12.5
   org.bitbucket.b_c:jose4j:0.9.7
@@ -11624,15 +11623,15 @@ BEZ VLASTNÍHO LICENČNÍHO TEXTU V JARU
   org.openjfx:javafx-media:21.0.4
   org.openjfx:javafx-web:21.0.4
   org.openjfx:javafx-web:21.0.4
-  org.verapdf:core-jakarta:1.30.3
-  org.verapdf:feature-reporting-jakarta:1.30.3
-  org.verapdf:metadata-fixer-jakarta:1.30.3
-  org.verapdf:parser:1.30.3
-  org.verapdf:pdf-model:1.30.3
-  org.verapdf:validation-model-jakarta:1.30.3
-  org.verapdf:verapdf-xmp-core-jakarta:1.30.3
+  org.verapdf:core-jakarta:1.30.4
+  org.verapdf:feature-reporting-jakarta:1.30.4
+  org.verapdf:metadata-fixer-jakarta:1.30.4
+  org.verapdf:parser:1.30.4
+  org.verapdf:pdf-model:1.30.4
+  org.verapdf:validation-model-jakarta:1.30.4
+  org.verapdf:verapdf-xmp-core-jakarta:1.30.4
   org.xmlresolver:xmlresolver:5.2.2
   org.xmlresolver:xmlresolver:5.2.2
-  org.yaml:snakeyaml:2.6
+  org.yaml:snakeyaml:2.7
   xml-apis:xml-apis:1.4.01
   xml-apis:xml-apis-ext:1.3.04

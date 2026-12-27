@@ -2,7 +2,7 @@
 
 **Analyzátor elektronických podpisů (AnEP) — politika ověřování podpisu**
 
-==Verze 1.26== · stav ke dni ==9. 12. 2026== · ==AnEP 1.6.0==, knihovna DSS 6.5.1
+==Verze 1.27== · stav ke dni ==27. 12. 2026== · ==AnEP 1.7.0==, knihovna DSS ==6.5.2==
 
 ## 1 Úvod
 
@@ -17,7 +17,7 @@ Dokument je stavěný jako politika ověřování podpisu ve smyslu ETSI TS 119 
 ### 1.2 AnEP v kostce
 
 - Ověřuje **lokálně**. Dokument ani jeho otisk nikam neodcházejí; po síti se stahují jen důvěryhodné seznamy, revokační informace (OCSP, CRL) a chybějící certifikáty vydavatelů.
-- Ověřuje **podle ETSI EN 319 102-1** prostřednictvím knihovny DSS Evropské komise (verze 6.5.1), vždy až po úroveň dlouhodobého ověření s archivními daty.
+- Ověřuje **podle ETSI EN 319 102-1** prostřednictvím knihovny DSS Evropské komise (verze ==6.5.2==), vždy až po úroveň dlouhodobého ověření s archivními daty.
 - Důvěru odvozuje z **evropských důvěryhodných seznamů** (LOTL a národní seznamy) a z **vlastního úložiště certifikátů**, které spravuje uživatel.
 - Ve dvou věcech je **mírnější než výchozí politika DSS**: nevyžaduje, aby podpis nesl deklarovaný čas podpisu (atribut signing-time), a nevyžaduje, aby tento čas ležel v době platnosti certifikátu. Obojí jen oznámí jako poznámku k výsledku.
 - Čtyři další odchylky od standardů jsou **ústupky**, které si uživatel zapíná výslovně, vždy jen pro jedno ověření, a které se ve výsledku vykazují.
@@ -28,13 +28,13 @@ Dokument je stavěný jako politika ověřování podpisu ve smyslu ETSI TS 119 
 | Položka | Hodnota |
 |---|---|
 | Název | Politika ověřování elektronických podpisů AnEP |
-| Verze | ==1.26== ze dne ==9. 12. 2026== |
-| Platí pro | ==AnEP 1.6.0 (repozitář signature-analyzer, značka v1.6.0)== |
-| Navazující dokument | Politika uchovávání elektronických podpisů AnEP, verze ==1.26== |
-| Ověřovací jádro | knihovna DSS (Digital Signature Service) 6.5.1 Evropské komise |
+| Verze | ==1.27== ze dne ==27. 12. 2026== |
+| Platí pro | ==AnEP 1.7.0 (repozitář signature-analyzer, značka v1.7.0)== |
+| Navazující dokument | Politika uchovávání elektronických podpisů AnEP, verze ==1.27== |
+| Ověřovací jádro | knihovna DSS (Digital Signature Service) ==6.5.2== Evropské komise |
 | Postup ověřování | ETSI EN 319 102-1 V1.4.0 (2024-03) |
 | Struktura dokumentu | ETSI TS 119 172-1 (politika ověřování podpisu) |
-| Kryptografická omezení | výchozí politika DSS 6.5.1 podle ETSI TS 119 312 |
+| Kryptografická omezení | výchozí politika DSS ==6.5.2== podle ETSI TS 119 312 |
 | Identifikátor (OID) | nepřidělen |
 
 Politika popisuje chování aplikace. Kde se aplikace změní, mění se i politika; každá verze uvádí, k jakému stavu aplikace se vztahuje. Co aplikace dělá s dokumentem, aby zůstal ověřitelný, popisuje samostatná Politika uchovávání elektronických podpisů AnEP; obě politiky se vydávají se shodným číslem verze a vztahují se k témuž stavu aplikace.
@@ -79,6 +79,8 @@ Při ověřování externího podpisu se posuzuje jen externí podpis. Podpisy, 
 
 ==Kontejner ASiC-S nese jeden podepsaný soubor a v META-INF jediný soubor s podpisy, který může obsahovat i více souběžných podpisů (ETSI EN 319 162-1, čl. 4.3.1 a 4.3.3.2 bod 4). AnEP ověřuje každý z těchto podpisů samostatně a ve výsledku je uvádí jako samostatné podpisy.==
 
+==Kontejner, jehož obsah není jednoznačný, AnEP neověří: obsahuje-li archiv ZIP dvě položky téhož jména nebo se jeho soupis souborů liší od hlaviček u souborů samých, mohou různé programy z téhož kontejneru přečíst různý obsah. Knihovna DSS takový kontejner od verze 6.5.2 odmítá a aplikace to oznámí.==
+
 PDF, jehož hlavička `%PDF-` nezačíná na prvním bajtu, ale do prvního kilobajtu, se ověří od hlavičky; bajty před ní nekryje žádný podpis a výsledek je uvede.
 
 ## 5 Kotvy důvěry
@@ -110,7 +112,7 @@ Stejně je přibalený kořenový certifikát „BankID Document Root CA“ (Ban
 
 ## 6 Základní stavební bloky
 
-Ověřování probíhá podle EN 319 102-1, kap. 5.2 a 5.3, s politikou, kterou tvoří výchozí politika DSS 6.5.1 s úpravami podle tabulky níže. Úpravy uvedené jako **trvalé** platí vždy; **ústupky** jen tehdy, když si je uživatel zapne (kapitola 11).
+Ověřování probíhá podle EN 319 102-1, kap. 5.2 a 5.3, s politikou, kterou tvoří výchozí politika DSS ==6.5.2== s úpravami podle tabulky níže. Úpravy uvedené jako **trvalé** platí vždy; **ústupky** jen tehdy, když si je uživatel zapne (kapitola 11).
 
 | Stavební blok (EN 319 102-1) | Realizace v AnEP | Odchylka od výchozí politiky DSS |
 |---|---|---|
@@ -135,7 +137,7 @@ Chybí-li atribut, je-li zapsán v podobě, kterou knihovna nepřečte (Generali
 
 ### 6.2 Model ověření řetězu certifikátů
 
-Řetěz certifikátů se ověřuje v **modelu skořápky** (shell model). Je to model výchozí politiky DSS 6.5.1 (`<Model Value="SHELL"/>`); AnEP ho nemění a žádný ústupek ho nepřepíná. Stejně se ověřují i řetězy certifikátů TSA u časových razítek.
+Řetěz certifikátů se ověřuje v **modelu skořápky** (shell model). Je to model výchozí politiky DSS ==6.5.2== (`<Model Value="SHELL"/>`); AnEP ho nemění a žádný ústupek ho nepřepíná. Stejně se ověřují i řetězy certifikátů TSA u časových razítek.
 
 Modely se liší tím, k jakému okamžiku musí platit certifikáty autorit nad podpisovým certifikátem. Podpisový certifikát sám musí ve všech třech platit k rozhodnému okamžiku — k času ověření, nebo, dokládá-li důkaz existence dřívější vznik podpisu, k okamžiku tohoto důkazu (8.4).
 
@@ -211,9 +213,9 @@ Ověřuje se vždy nejvyšším procesem, tedy **procesem pro podpisy s archivn�
 
 ## 10 Kryptografická omezení
 
-AnEP přebírá kryptografická omezení beze změny z výchozí politiky DSS 6.5.1 (ETSI TS 119 312). Algoritmus se posuzuje k okamžiku, kdy je jeho použití doloženo; pozdější razítko se silnějším algoritmem může podpis se slabším algoritmem udržet.
+AnEP přebírá kryptografická omezení beze změny z výchozí politiky DSS ==6.5.2== (ETSI TS 119 312). Algoritmus se posuzuje k okamžiku, kdy je jeho použití doloženo; pozdější razítko se silnějším algoritmem může podpis se slabším algoritmem udržet.
 
-Data v tabulce jsou okamžiky, od kterých ETSI TS 119 312 algoritmus za spolehlivý nepovažuje. Co ověření udělá s algoritmem použitým po takovém datu, záleží na tom, zda datum leží před poslední aktualizací kryptografické sady ve výchozí politice DSS (1. 2. 2026), nebo za ní:
+Data v tabulce jsou okamžiky, od kterých ETSI TS 119 312 algoritmus za spolehlivý nepovažuje. Co ověření udělá s algoritmem použitým po takovém datu, záleží na tom, zda datum leží před poslední aktualizací kryptografické sady ve výchozí politice DSS (==1. 11. 2026==), nebo za ní:
 
 - **datum před aktualizací** je zjištěná skutečnost — algoritmus ověření **zamítne**;
 - **datum za aktualizací** je odhad do budoucna — algoritmus ověření nezamítne, jen k výsledku připojí **varování**, že se algoritmus už nepovažuje za spolehlivý.
@@ -230,16 +232,18 @@ Tak postupuje knihovna DSS ve výchozím nastavení a AnEP to nemění.
 | SHA3-224, MD2 | nepřipouštějí se vůbec — ETSI TS 119 312 je neuvádí | zamítnutí |
 | RSA, RSASSA-PSS 786–1 023 bitů | 1. 8. 2010 | zamítnutí |
 | RSA, RSASSA-PSS 1 024–1 899 bitů | 1. 10. 2019 | zamítnutí |
-| RSA, RSASSA-PSS 1 900–2 999 bitů | 1. 1. 2027 | varování |
+| RSA, RSASSA-PSS 1 900–2 999 bitů | ==1. 1. 2029== | varování |
 | RSA 3 000 bitů a více | 1. 1. 2035 | varování |
 | RSASSA-PSS 3 000 bitů a více | bez omezení | — |
 | ECDSA pod 224 bitů | 1. 8. 2012 | zamítnutí |
 | ECDSA 224–255 bitů | 1. 10. 2021 | zamítnutí |
 | ECDSA 256 bitů a více | bez omezení | — |
 
-Nejvíc se to týká klíčů RSA o 2 048 bitech, nejrozšířenějších u podpisových certifikátů i u autorit časových razítek. Ověřeno 5. 10. 2026: podpis, jehož poslední časové razítko je podepsané takovým klíčem, vyjde při ověření k 1. 3. 2027 jako platný, s varováním u podpisu, u razítka i u revokačního údaje. Platnost tedy 1. 1. 2027 nekončí. Ověřovatelé, kteří uplatňují aktualizovanou kryptografickou sadu nebo vlastní, přísnější pravidla, ale mohou takový algoritmus po tomto datu odmítnout.
+Nejvíc se to týká klíčů RSA o 2 048 bitech, nejrozšířenějších u podpisových certifikátů i u autorit časových razítek. ==Do verze 6.5.1 uváděla knihovna DSS u těchto klíčů datum 1. 1. 2027, verze 6.5.2 ho posunula na 1. 1. 2029. Ověřeno 27. 12. 2026: podpis úrovně LTA, který je takovým klíčem podepsaný a nese časové razítko s takovým klíčem, vyjde při ověření k 1. 3. 2029 jako platný, s varováním u podpisu i u razítka; při ověření k 1. 3. 2027 varování o algoritmu nemá. Platnost tedy 1. 1. 2029 nekončí.== Ověřovatelé, kteří uplatňují aktualizovanou kryptografickou sadu nebo vlastní, přísnější pravidla, ale mohou takový algoritmus po tomto datu odmítnout.
 
 Klíče RSA kratší než 786 bitů a ECDSA kratší než 160 bitů se nepřipouštějí vůbec. MD5 a RIPEMD-160 nespraví žádný ústupek, a stejně tak SHA3-224: ta slabá není, jen ji standardy pro elektronické podpisy neuvádějí (od 4. 10. 2026 ji AnEP hlásí jako samostatný důvod).
+
+Něco jiného je podpisový algoritmus, který knihovna DSS ==6.5.2== vůbec nezná — typicky postkvantové ML-DSA a SLH-DSA. Takový podpis AnEP nezamítne, ale ani nedokáže ověřit: stav jeho platnosti zůstane neznámý, bez ohledu na ústupky. Od 23. 12. 2026 to AnEP hlásí jako samostatný důvod, který algoritmus jmenuje.
 
 ## 11 Ústupky
 
@@ -408,7 +412,7 @@ Pro orientaci, proč mohou různé nástroje dojít k různým závěrům. Údaj
 
 | Pravidlo | AnEP | SecuSign Validation (Software602) | QVerify (I.CA, NCA) |
 |---|---|---|---|
-| Ověřovací jádro | DSS 6.5.1 | vlastní | vlastní knihovny I.CA |
+| Ověřovací jádro | DSS ==6.5.2== | vlastní | vlastní knihovny I.CA |
 | Dostupnost | aplikace pro kohokoli | veřejná služba | jen na smlouvu |
 | Deklarovaný čas (signing-time) | nevyžaduje, jen poznámka | čte i nestandardní zápis | nezpracovává |
 | Deklarovaný čas mimo platnost certifikátu | nevadí, jen poznámka | neuvedeno | nezpracovává |
@@ -453,3 +457,4 @@ Pro orientaci, proč mohou různé nástroje dojít k různým závěrům. Údaj
 | ==1.24== | ==24. 11. 2026== | ==oddíl 12.9: doplněno, o jaký profil certifikátu se rozložení údajů elektronického autorizačního razítka opírá (certifikační politika PostSignum QCA); ověřování samo se nemění== |
 | ==1.25== | ==25. 11. 2026== | ==kapitola 4: doplněno, že soubor s podpisy v kontejneru ASiC-S může nést více souběžných podpisů a že AnEP každý z nich ověřuje samostatně; ověřování samo se nemění== |
 | ==1.26== | ==9. 12. 2026== | ==oddíl 12.9: doplněna část o dokumentu (PDF/A-3, uzamčení pro další podpisy), která na posouzení požadavků nemá vliv, a odhad, do kdy lze platnost podpisu ověřit postupem podle standardů; změny ve verzích 1.24 a 1.25 platí od AnEP 1.6.0; platí pro AnEP 1.6.0== |
+| ==1.27== | ==27. 12. 2026== | ==ověřovacím jádrem je knihovna DSS 6.5.2. Kapitola 10: RSA a RSASSA-PSS o 1 900–2 999 bitech jsou nespolehlivé od 1. 1. 2029 (dosud od 1. 1. 2027), kryptografická sada je aktualizovaná k 1. 11. 2026; podpisový algoritmus, který knihovna nezná, se hlásí jako samostatný důvod. Kapitola 4: kontejner ASiC s nejednoznačným obsahem se neověřuje. Platí pro AnEP 1.7.0== |

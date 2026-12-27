@@ -508,6 +508,12 @@ text =
   certifikátu proto nic nevypovídají a DSS je při ověřování dle standardů odmítá. Typicky jde
   o čerstvě vydaný certifikát, ke kterému vydavatel ještě nezveřejnil nový seznam CRL
 
+[59]
+text =
+  Podpisový algoritmus, který knihovna DSS nezná (například postkvantové ML-DSA nebo SLH-DSA).
+  Podpisovou hodnotu proto nelze ověřit a zpravidla ani přečíst podpisový certifikát. O podpisu
+  samotném to nevypovídá nic; žádný ústupek v nastavení tu nepomůže
+
 [57]
 text =
   Tento dokument byl předán k ověření z obalu, v němž je uložen — z kontejneru ASiC, z datové

@@ -899,7 +899,11 @@ final class ContinuityElementBlocks {
         }
 
         return AdvisorView.collapsibleBlock(
-                anepTitle(h, ContinuityHorizon.valueDefectOnly(sig), actNow, !dev.any()),
+                // Neznámý algoritmus: „dnes již“ by nebyla pravda (nešlo to nikdy) a ostatní
+                // validátory podle standardů ho znát mohou (23. 12. 2026).
+                h.kind() == Kind.LOST && ContinuityHorizon.unsupportedAlgorithm(sig)
+                        ? "Ověřit platnost tato verze AnEP nedokáže"
+                        : anepTitle(h, ContinuityHorizon.valueDefectOnly(sig), actNow, !dev.any()),
                 body, false, tint(h.kind()));
     }
 
@@ -1050,6 +1054,12 @@ final class ContinuityElementBlocks {
      * a k části procesu, která s důkazy existence pracuje, se ověřování nedostane.
      */
     private static String lostOutlook(SignatureSummary sig, Deviations dev) {
+        if (ContinuityHorizon.unsupportedAlgorithm(sig)) {
+            return "Opakování téhož ověření k tomu nepovede: podpisový algoritmus"
+                    + AdvisorView.algorithmName(sig) + " knihovna DSS v této verzi AnEP nezná."
+                    + " Změnit to může novější verze aplikace, která ho bude podporovat;"
+                    + " validátory, které ho podporují už dnes, mohou platnost ověřit hned.";
+        }
         if (sig.getDetectedSituations().contains(35)) {
             return "Opakování téhož ověření k tomu nepovede. Nechybějí ale revokační informace —"
                     + " ty dokument nese; jenže tam, kde leží, na ně posuzování podle standardů"
@@ -1345,14 +1355,16 @@ final class ContinuityElementBlocks {
         // a CB-AdES už věta výše říká, že ho neověří CzechPOINT ani podatelny.
         String scope = ContinuityHorizon.czechPointScopeNote(sig);
         if (scope != null && !(h.kind() == Kind.LOST && (ContinuityHorizon.unsupportedDigest(sig)
-                || ContinuityHorizon.unsupportedFormat(sig)))) {
+                || ContinuityHorizon.unsupportedFormat(sig)
+                || ContinuityHorizon.unsupportedAlgorithm(sig)))) {
             body.getChildren().add(AdvisorView.continuityText(scope));
         }
 
         // U CB-AdES není co odhadovat: s formátem tyhle nástroje neumějí pracovat (údaj uživatele
         // 31. 10. 2026), a poznámka o jejich zásobách revokačních informací by tu mátla.
         if (h.kind() != Kind.INVALID
-                && !(h.kind() == Kind.LOST && ContinuityHorizon.unsupportedFormat(sig))) {
+                && !(h.kind() == Kind.LOST && (ContinuityHorizon.unsupportedFormat(sig)
+                        || ContinuityHorizon.unsupportedAlgorithm(sig)))) {
             body.getChildren().add(AdvisorView.continuityNote(
                     "Jde o odhad, ne o jistotu. Aplikace nezná verzi ani nastavení těchto"
                     + " nástrojů, natož obsah jejich zásob revokačních informací; odhad vychází"
@@ -1377,6 +1389,14 @@ final class ContinuityElementBlocks {
                     + " je ve formátu CB-AdES, se kterým CzechPOINT ani podatelny pracovat"
                     + " neumějí, takže by platnost " + gen + " neověřily — bez ohledu na"
                     + " revokační informace a na časová razítka.";
+        }
+        if (ContinuityHorizon.unsupportedAlgorithm(sig)) {
+            return AdvisorView.capitalize(AdvisorView.gendered(sig, "podpis", "pečeť", "razítko"))
+                    + AdvisorView.gendered(sig, " je vytvořen", " je vytvořena", " je vytvořeno")
+                    + " podpisovým algoritmem" + AdvisorView.algorithmName(sig)
+                    + ". Zda ho CzechPOINT, podatelny a další validátory podporují, AnEP neví; bez"
+                    + " toho by platnost " + gen + " neověřily — bez ohledu na revokační"
+                    + " informace a na časová razítka.";
         }
         if (sig.isTrustedViaCustomStore()) {
             return "Důvěra ke " + gen + " tu stojí na certifikátu z vlastního úložiště aplikace."
@@ -1492,6 +1512,10 @@ final class ContinuityElementBlocks {
         // Jako u SHA3 ne „dnes již": formát CB-AdES tyhle nástroje nepřečetly nikdy.
         if (h.kind() == Kind.LOST && ContinuityHorizon.unsupportedFormat(sig)) {
             return "CzechPOINT a podatelny platnost neověří";
+        }
+        // Neznámý algoritmus: záleží na tom, zda ho znají, a to AnEP neví (23. 12. 2026).
+        if (h.kind() == Kind.LOST && ContinuityHorizon.unsupportedAlgorithm(sig)) {
+            return "CzechPOINT, podatelny a další validátory: záleží na podpoře algoritmu";
         }
         // Mimo PDF bez CzechPOINTu: ten takový prvek nepřečte, viz czechPointReads.
         boolean cp = ContinuityHorizon.czechPointReads(sig);
@@ -2064,10 +2088,10 @@ final class ContinuityElementBlocks {
      * „Nejlépe ihned“ kvůli algoritmu nejnovějšího razítka — pokyn uživatele z 5. 10. 2026.
      *
      * <p>Nejnovější razítko drží důkaz existence všeho pod ním. Přestane-li jeho algoritmus být
-     * spolehlivý (dnes typicky RSA o 2 048 bitech, 1. 1. 2027), validátory s aktualizovanými
+     * spolehlivý (dnes typicky RSA o 2 048 bitech, 1. 1. 2029), validátory s aktualizovanými
      * pravidly ho mohou odmítnout a s ním i všechno, co dokládá. Nové razítko se silnějším
-     * algoritmem musí přijít dřív — a to datum leží u většiny dokumentů do tří měsíců, takže
-     * lhůta odvozená z certifikátu (roky 2028 až 2036) by sváděla k odkladu.
+     * algoritmem musí přijít dřív. (V říjnu 2026 bylo tím datem 1. 1. 2027; DSS 6.5.2 ho
+     * posunula o dva roky.) Lhůta odvozená z certifikátu (roky 2028 až 2036) by jinak sváděla k odkladu.
      *
      * <p>Ověření v AnEP samo na to datum reaguje jen varováním (politika ověřování, oddíl 10),
      * horizont AnEP se proto nemění — mění se jen rada, kdy jednat. Změřeno sondou

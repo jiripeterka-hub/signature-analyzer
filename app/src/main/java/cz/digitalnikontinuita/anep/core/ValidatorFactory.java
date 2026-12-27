@@ -51,10 +51,14 @@ public class ValidatorFactory {
      *
      * <p>{@code unreadableSigningTimes} jsou identifikátory podpisů, které podepsaný atribut
      * signing-time nesou, ale DSS ho nepřečetlo — viz {@link #unreadableSigningTimes(SignedDocumentValidator)}.
+     *
+     * <p>{@code unsupportedAlgorithms}: podpis → jméno podpisového algoritmu, který DSS nezná
+     * (situace 59) — viz {@link UnsupportedAlgorithm}.
      */
     public record ValidationOutcome(Reports reports, List<SkippedRevocation> skippedRevocations,
                                     Map<String, DerivedTimeResult> derivedTimeResults,
-                                    java.util.Set<String> unreadableSigningTimes) {
+                                    java.util.Set<String> unreadableSigningTimes,
+                                    Map<String, String> unsupportedAlgorithms) {
         public ValidationOutcome(Reports reports) {
             this(reports, List.of(), Map.of());
         }
@@ -65,7 +69,7 @@ public class ValidatorFactory {
 
         public ValidationOutcome(Reports reports, List<SkippedRevocation> skippedRevocations,
                                  Map<String, DerivedTimeResult> derivedTimeResults) {
-            this(reports, skippedRevocations, derivedTimeResults, java.util.Set.of());
+            this(reports, skippedRevocations, derivedTimeResults, java.util.Set.of(), Map.of());
         }
     }
 
@@ -365,16 +369,17 @@ public class ValidatorFactory {
         BackgroundWork.beginForeground();
         Reports reports;
         java.util.Set<String> unreadableSigningTimes = new java.util.HashSet<>();
+        Map<String, String> unsupportedAlgorithms = new java.util.HashMap<>();
         try {
             reports = runValidation(signatureDoc, detachedContents, certificateVerifier, policy,
-                    pdfPassword, evidenceRecords, unreadableSigningTimes);
+                    pdfPassword, evidenceRecords, unreadableSigningTimes, unsupportedAlgorithms);
         } finally {
             BackgroundWork.endForeground();
         }
         List<SkippedRevocation> skipped = ocspCrlFactory != null
                 ? ocspCrlFactory.getSkippedRevocations() : List.of();
         return new ValidationOutcome(reports, skipped, derivedTimeResults(reports, policy),
-                java.util.Set.copyOf(unreadableSigningTimes));
+                java.util.Set.copyOf(unreadableSigningTimes), Map.copyOf(unsupportedAlgorithms));
     }
 
     /**
@@ -918,7 +923,7 @@ public class ValidatorFactory {
         }
         if (base == outcome && out.equals(outcome.derivedTimeResults())) return outcome;
         return new ValidationOutcome(base.reports(), base.skippedRevocations(), Map.copyOf(out),
-                base.unreadableSigningTimes());
+                base.unreadableSigningTimes(), base.unsupportedAlgorithms());
     }
 
     /** Dávají oba protokoly u každého podpisu i razítka mimo {@code except} tentýž závěr? */
@@ -1303,7 +1308,8 @@ public class ValidatorFactory {
                                   CertificateVerifier certificateVerifier,
                                   ValidationPolicy policy, char[] pdfPassword,
                                   List<DSSDocument> evidenceRecords,
-                                  java.util.Set<String> unreadableSigningTimes) {
+                                  java.util.Set<String> unreadableSigningTimes,
+                                  Map<String, String> unsupportedAlgorithms) {
         SignedDocumentValidator validator = SignedDocumentValidator.fromDocument(signatureDoc);
         StartupTrace.mark("  validator resolved (SPI lookup)");
         if (pdfPassword != null && validator instanceof PDFDocumentValidator pdfValidator) {
@@ -1329,6 +1335,7 @@ public class ValidatorFactory {
                 : validator.validateDocument();
         StartupTrace.mark("  validateDocument() returned");
         unreadableSigningTimes.addAll(unreadableSigningTimes(validator));
+        unsupportedAlgorithms.putAll(UnsupportedAlgorithm.find(validator));
         return reports;
     }
 

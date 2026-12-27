@@ -335,6 +335,16 @@ public class ReportMapper {
                     reports.getDetailedReport(), settings, bestSigTime, hasExternalSig,
                     s33.detected(), s33.tolerantlyComplete(), s34.detected(),
                     outcome.skippedRevocations(), derivedPasses && derived.envelope() == null);
+            // S59: podpisový algoritmus, který DSS nezná (23. 12. 2026) — viz UnsupportedAlgorithm.
+            // Jen u nekladného závěru; kladný by znamenal, že DSS podpisovou hodnotu ověřila.
+            String unsupportedAlgorithm =
+                    simpleReport.getIndication(id) == Indication.TOTAL_PASSED ? null
+                            : outcome.unsupportedAlgorithms().get(id);
+            if (unsupportedAlgorithm != null) {
+                List<Integer> withAlgorithm = new ArrayList<>(situations);
+                withAlgorithm.add(59);
+                situations = List.copyOf(withAlgorithm);
+            }
             // Situace 57: týž druh kladného závěru jako 54, jen důkaz nepřišel z krycího prvku
             // téhož souboru, nýbrž z obalu, z něhož byl prvek předán k ověření (1. 11. 2026).
             // Vlastní číslo proto, že všechny věty u situace 54 mluví o „jiném prvku téhož
@@ -480,7 +490,8 @@ public class ReportMapper {
                     && settings.getValidationDate() != null;
             summaries.add(new SignatureSummary(
                     id,
-                    String.valueOf(simpleReport.getSignatureFormat(id)),
+                    UnsupportedAlgorithm.format(String.valueOf(simpleReport.getSignatureFormat(id)),
+                            unsupportedAlgorithm),
                     // Kladný závěr k odvozenému okamžiku má přednost. Není to přepis verdiktu,
                     // nýbrž týž proces s tím, co o prvku víme navíc: EN 319 102-1 tabulka 20 zná
                     // „time indication for signature existence" jako vstup od Driving Application
@@ -601,6 +612,7 @@ public class ReportMapper {
                         ? named.envelopeName() + " → " + named.via() : named.envelopeName());
             }
             summaries.get(summaries.size() - 1).setSignedFiles(signedContainerFiles(sw));
+            summaries.get(summaries.size() - 1).setUnsupportedAlgorithm(unsupportedAlgorithm);
             // Jen u kladného závěru: u jiného se o kotvu žádný závěr neopřel.
             if ("TOTAL_PASSED".equals(summaries.get(summaries.size() - 1).getIndication())) {
                 summaries.get(summaries.size() - 1).setExpiredCustomAnchor(expiredCustomAnchor(
@@ -5321,7 +5333,7 @@ public class ReportMapper {
      *
      * <p>Datum se bere z kryptografické sady politiky ověřování ({@link TsaSigningKey}), ne
      * z vlastní tabulky. Změřeno sondou {@code CryptoHorizonScan}: ve sbírkách D:\tmp
-     * a D:\Downloads je takové razítko (RSA-2048, 1. 1. 2027) u 60 % prvků s datem.
+     * a D:\Downloads bylo takové razítko (RSA-2048, tehdy 1. 1. 2027) u 60 % prvků s datem.
      */
     private static SignatureSummary.TimestampKey newestTimestampKey(
             String id, DiagnosticData dd,
@@ -8325,6 +8337,7 @@ public class ReportMapper {
      *  27 — razítko ve slovníku VRI, které nezakládá PoE              : S52
      *  34 — deklarovaný čas mimo platnost certifikátu (od 4. 10. 2026 se nevydává; S55 je poznámka)
      *  35 — hašovací funkce, kterou standardy nepřipouštějí (SHA3-224) : S56
+     *  37 — podpisový algoritmus, který DSS nezná (ML-DSA, SLH-DSA)     : S59
      */
     // Suppression table: if key reason is present, all listed reasons are suppressed.
     //
@@ -8341,7 +8354,7 @@ public class ReportMapper {
     private static final java.util.Map<Integer, java.util.List<Integer>> REASON_SUPPRESSIONS =
         java.util.Map.ofEntries(
             // Reason 7 (porušená integrita) suppresses everything else — highest priority.
-            java.util.Map.entry(7,  java.util.List.of(1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,25,26,34,35)),
+            java.util.Map.entry(7,  java.util.List.of(1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,25,26,34,35,37)),
             // Důvod 28 (podpisová hodnota se neověřila) má touž přednost jako 7 a ze stejného
             // titulu: dokud se neověří samotný podpis, jsou úvahy o revokaci, formátu či
             // algoritmu bezpředmětné. Vznikl rozdělením situace 1, takže i seznam je týž.
@@ -8353,7 +8366,7 @@ public class ReportMapper {
             // revokačních údajích, které u podpisu nad cizím dokumentem nemají smysl (nález
             // uživatele nad prázdným PDF a cizím CAdES B-LTA .p7s). Z téhož důvodu není osmička
             // v seznamech důvodů 16 a 18: vzájemné potlačení by umlčelo obě strany.
-            java.util.Map.entry(8,  java.util.List.of(1,2,3,4,5,6,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,25,26,34,35)),
+            java.util.Map.entry(8,  java.util.List.of(1,2,3,4,5,6,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,25,26,34,35,37)),
             // Reason 23 (poškozené časové razítko) suppresses reason 21 (razítka neslouží jako
             // PoE): both describe the same timestamp, but 23 names the actual defect and says
             // truthfully that nothing can repair it, whereas 21 would advise adding a TSA
@@ -8385,6 +8398,9 @@ public class ReportMapper {
             // Výčet je REVOCATION_ADVICE_REASONS, opsaný: ta konstanta stojí níž a při statické
             // inicializaci by tu ještě byla null.
             java.util.Map.entry(35, java.util.List.of(2, 6, 10, 11, 12, 24, 25, 36)),
+            // Důvod 37 (podpisový algoritmus, který DSS nezná) týž seznam z téhož titulu: dokud
+            // podpis nejde spočítat, žádný revokační údaj ani ústupek s výsledkem nehne.
+            java.util.Map.entry(37, java.util.List.of(2, 6, 10, 11, 12, 24, 25, 36)),
             // Reason 18 (chybí signing-time) suppresses most other reasons — the missing attribute
             // is the sole cause of SIG_CONSTRAINTS_FAILURE; all other observations are secondary.
             // Reason 7 (porušená integrita) is excluded: it already suppresses 18 itself, so
@@ -8582,6 +8598,7 @@ public class ReportMapper {
         if (situations.contains(16)) reasons.add(16);  // MD5 nebo RIPEMD160
         if (situations.contains(56)) reasons.add(35);  // otisk mimo standardy (SHA3-224)
         if (situations.contains(58)) reasons.add(36);  // revokační údaje starší než certifikát
+        if (situations.contains(59)) reasons.add(37);  // podpisový algoritmus, který DSS nezná
         if (situations.contains(19)) reasons.add(17);  // neznámý SubFilter
         // Důvod 18 (chybí signing-time) se od 3. 10. 2026 nevydává — situace 22 je poznámka.
         // Důvod 34 (deklarovaný čas mimo platnost certifikátu) se od 4. 10. 2026 nevydává —

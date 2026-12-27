@@ -3,7 +3,22 @@
 Změny ve verzích aplikace AnEP (Analyzátor elektronických podpisů). Slouží jako podklad
 pro soupis změn ke každé nové vydané verzi.
 
-## Připravovaná verze
+## Verze 1.7.0 (změny oproti 1.6.0)
+
+### Výklad výsledku
+
+- **Neznámý podpisový algoritmus má vlastní důvod.** U podpisu vytvořeného algoritmem, který
+  aplikace zatím nezná — typicky postkvantovým ML-DSA nebo SLH-DSA —, končila Analýza větou, že
+  se příčinu nepodařilo pojmenovat. Nově je indikován důvod, který algoritmus jmenuje a vysvětlí,
+  že nejde o vadu podpisu, že výsledek nezmění žádné nastavení a že pomoci může novější verze
+  aplikace nebo validátor, který algoritmus podporuje. Totéž uvádí závěr Průběhu ověřování.
+- **Digitální kontinuita u neznámého algoritmu.** Záložka u takového podpisu uváděla, že ho
+  CzechPOINT, podatelny a další validátory ověří do konce platnosti certifikátu časového razítka.
+  Nově říká, že záleží na tom, zda tento algoritmus podporují.
+- **Formát podpisu s neznámým algoritmem.** Podpis v úrovni B či T s takovým algoritmem byl
+  uveden jako starší profil BES a jako nereferenční formát. Bez přečteného podpisového certifikátu
+  se přitom úroveň určit nedá; aplikace nově uvádí jen druh formátu (například PAdES) a říká, že
+  úroveň ani to, zda jde o referenční formát, se určit nepodařilo.
 
 ### Uchování
 
@@ -17,6 +32,35 @@ pro soupis změn ke každé nové vydané verzi.
   s datem, dokdy kontrasignatura zůstává ověřitelná, a datum ve jménu souboru toto datum
   nepřekročí.
 
+### Ověřování
+
+- **Nová verze ověřovací knihovny DSS (6.5.2).** Na výsledcích ověření běžných dokumentů se
+  nic nemění; liší se jen to, co popisují další body.
+- **Klíče RSA o 2 048 bitech: rok 2029 místo 2027.** Knihovna DSS převzala nové datum, do kterého
+  se podpisy a časová razítka s klíčem RSA o délce 1 900 až 2 999 bitů považují za spolehlivé.
+  Dosud to byl 1. leden 2027, nově 1. leden 2029. Upozornění na slabý klíč autority časových
+  razítek se proto ukáže jen tam, kde certifikát autority platí déle než do tohoto data.
+- **Kontejnery s nejednoznačným obsahem se neověří.** Obsahuje-li kontejner ASiC dvě položky
+  téhož jména nebo si soupisy souborů v něm odporují, mohou různé programy z téhož kontejneru
+  přečíst různý obsah. Dosud ho aplikace ověřila bez upozornění; nově ověření odmítne a řekne proč.
+- **Stahování má pevné meze.** Seznam zneplatněných certifikátů, důvěryhodný seznam i jiný údaj
+  stahovaný při ověřování smí mít nejvýše 100 MB a jedno stažení smí trvat nejvýše dvě minuty,
+  takže pomalý server už ověření nezdrží na neurčito. Stahuje se jen přes HTTP a HTTPS; adresy
+  LDAP a FTP, které uvádějí některé starší certifikáty, se přeskočí.
+
+### Instalátor pro Windows
+
+- **Instalace česky.** Průvodce instalací i všechna jeho hlášení jsou v češtině; dosud byly
+  anglicky.
+- **Starší verze se ohlásí a odinstaluje.** Najde-li instalátor v počítači starší verzi AnEP,
+  řekne, kterou a ve které složce, a že ji před instalací nové odinstaluje. Dosud se jen zeptal,
+  zda má instalovat do složky, která už existuje. Je-li v počítači naopak verze novější,
+  upozorní na to.
+- **Výběr složky.** Složku, do které se AnEP nainstaluje, lze v průvodci změnit. Nově instalátor
+  předem nabídne tu, ve které je dosavadní verze.
+- **Závěrečná obrazovka.** Po instalaci lze aplikaci rovnou spustit a otevřít si Příručku pro
+  rychlý start, přehled toho, co AnEP umí, a příklady podepsaných dokumentů k vyzkoušení.
+
 ### Balíčky
 
 - **Vlastnosti instalátoru s diakritikou.** V okně Vlastnosti souboru `.msi` (karta Podrobnosti)
@@ -28,6 +72,11 @@ pro soupis změn ke každé nové vydané verzi.
   v `lib/runtime/legal`. Nově uvádí cesty platné v Linuxu.
 - **Počet modulů JavaFX.** Soubor s licenčními údaji uváděl u knihovny JavaFX šest modulů;
   aplikace jich přibaluje sedm.
+
+### Okno O aplikaci
+
+- **Příklady k vyzkoušení.** Na konci okna přibyl odkaz na stránku s příklady elektronicky
+  podepsaných dokumentů, na kterých lze aplikaci vyzkoušet: https://bajecnysvet.cz/priklady.
 
 ## Verze 1.6.0 (změny oproti 1.5.0)
 

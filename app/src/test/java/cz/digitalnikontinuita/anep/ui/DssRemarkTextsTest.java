@@ -40,7 +40,7 @@ class DssRemarkTextsTest {
      * nýbrž celé vypíná. Výklad k nim tedy platí jen pro přísný režim.
      *
      * <p>{@code ASCCM_AR_ANS_AKSNR} se ve sbírkách k dnešku nenaměří, a přesto do výčtu patří:
-     * vystoupí u každého prvku s klíčem RSA o 2 048 bitech ověřovaného po 1. 1. 2027. Změřeno
+     * vystoupí u každého prvku s klíčem RSA o 2 048 bitech ověřovaného po 1. 1. 2029 (do DSS 6.5.1 po 1. 1. 2027). Změřeno
      * 5. 10. 2026 ověřením téhož dokumentu k 1. 3. 2027 — prvek obstál a hlášení přišlo třikrát
      * (podpis, razítko, revokační údaj) jako varování.
      *

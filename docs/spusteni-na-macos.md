@@ -72,12 +72,12 @@ mvn -pl app -am javafx:run
 
 Okno Terminálu musí zůstat otevřené, dokud s AnEP pracujete. Jeho zavřením se ukončí i aplikace.
 
-Na novější vydání přejdete takto (místo `v1.6.0` uveďte značku vydání, které chcete):
+Na novější vydání přejdete takto (místo `v1.7.0` uveďte značku vydání, které chcete):
 
 ```
 cd ~/AnEP/signature-analyzer
 git fetch --tags
-git checkout v1.6.0
+git checkout v1.7.0
 mvn -pl app -am javafx:run
 ```
 

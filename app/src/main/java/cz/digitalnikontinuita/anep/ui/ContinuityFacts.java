@@ -84,7 +84,9 @@ final class ContinuityFacts {
         // zrovna ve větě, která říká, že pro ten formát žádná definovaná není.
         sb.append(" ve formátu ")
           .append(sig.getFormat() == null ? "neznámém" : AdvisorView.formatLabel(sig.getFormat()))
-          .append(", pro který standardy úrovně nedefinují. ");
+          .append(AdvisorView.isLevelUnknown(sig.getFormat())
+                  ? "; jeho úroveň se nepodařilo určit. "
+                  : ", pro který standardy úrovně nedefinují. ");
         // Věta o razítkách tu stojí samostatně, ne jako pokračování za „tedy". Po tečce se
         // předložkovou vazbou pokračovat nedá a vycházelo z toho „Nese s jedním platným
         // (kvalifikovaným elektronickým) časovým razítkem" — nález uživatele z 12. 9. 2026.

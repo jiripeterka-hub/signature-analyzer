@@ -1000,7 +1000,7 @@ public class SignatureSummary {
      * Algoritmus nejnovějšího časového razítka, které prvek kryje, a do kdy ho kryptografická
      * sada politiky ověřování považuje za spolehlivý. Doplněno 5. 10. 2026 na pokyn uživatele:
      * je-li to dřív než lhůta k úkonu — dnes typicky razítko podepsané klíčem RSA o 2 048 bitech
-     * s datem 1. 1. 2027 —, Digitální kontinuita radí jednat nejlépe ihned.
+     * s datem 1. 1. 2029 —, Digitální kontinuita radí jednat nejlépe ihned.
      *
      * @param description „RSA, klíč 2 048 bitů“
      * @param reliableUntil od kdy se algoritmus nepovažuje za spolehlivý
@@ -1112,6 +1112,15 @@ public class SignatureSummary {
 
     public List<String> getSignedFiles()                  { return signedFiles; }
     public void setSignedFiles(List<String> files)        { this.signedFiles = List.copyOf(files); }
+
+    /**
+     * Jméno podpisového algoritmu, který knihovna DSS nezná (situace 59, 23. 12. 2026), nebo
+     * {@code null}. Bez normovaného jména je to identifikátor (OID, URI) z podpisu.
+     */
+    private String unsupportedAlgorithm;
+
+    public String getUnsupportedAlgorithm()               { return unsupportedAlgorithm; }
+    public void setUnsupportedAlgorithm(String name)      { this.unsupportedAlgorithm = name; }
 
     /**
      * Prvek leží uvnitř dokumentu PDF — interní podpis, pečeť či dokumentové razítko

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hodnoty, ktere main.wxs z jpackage necha prepsat (27. 12. 2026).
+
+     JpProductLanguage 1029 = cestina. Rozhoduje, v jakem jazyce hlasi Windows Installer
+     vlastni chyby a texty; s vychozi hodnotou 1033 byly anglicky i na ceskych Windows.
+     Na nahrazeni starsi (anglicky oznacene) verze vliv nema: tabulka Upgrade jazyk neomezuje.
+
+     JpInstallerVersion 500 = Windows Installer 5.0 (Windows 7 a novejsi). Vyzaduje ho prvek
+     Hyperlink na zaverecne obrazovce. -->
+<Include xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <?define JpProductLanguage=1029 ?>
+  <?define JpInstallerVersion=500 ?>
+</Include>

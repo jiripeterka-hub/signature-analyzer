@@ -6,7 +6,7 @@
 
   <groupId>cz.digitalnikontinuita</groupId>
   <artifactId>signature-analyzer-parent</artifactId>
-  <version>1.6.0</version>
+  <version>1.7.0</version>
   <packaging>pom</packaging>
 
   <name>AnEP — Analyzátor elektronických podpisů</name>
@@ -52,13 +52,13 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
     <!-- Pin the DSS release here. Check https://github.com/esig/dss/releases
-         for the current version before building - this scaffold targets 6.5. -->
+         for the current version before building - this scaffold targets 6.5.2. -->
     <!-- Jméno vydání, jak ho má vidět uživatel: v okně „O aplikaci" a v názvech
          balíčků. Odděleno od <version> schválně — Windows Installer přijímá jen
          číselnou verzi (major.minor.build), kdežto vydání se jmenuje slovem. -->
-    <anep.release>1.6.0</anep.release>
+    <anep.release>1.7.0</anep.release>
 
-    <dss.version>6.5.1</dss.version>
+    <dss.version>6.5.2</dss.version>
     <javafx.version>21.0.4</javafx.version>
     <!-- Nativní knihovny JavaFX, které profil dist přibalí: win, linux, linux-aarch64.
          Výchozí win drží sestavení pro Windows beze změny; linuxový skript předá

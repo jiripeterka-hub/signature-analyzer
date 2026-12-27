@@ -427,6 +427,7 @@ public final class ContinuityHorizon {
         // ji neuvádějí standardy. Text bloku to pozná z {@link #unsupportedDigest}.
         if (unsupportedDigest(sig)) return new Horizon(Kind.LOST, null, Limit.NONE);
         if (unsupportedFormat(sig)) return new Horizon(Kind.LOST, null, Limit.NONE);
+        if (unsupportedAlgorithm(sig)) return new Horizon(Kind.LOST, null, Limit.NONE);
         if (hopeless(sig)) return new Horizon(Kind.LOST, null, Limit.NONE);
         if (sig.isTrustedViaCustomStore()) return new Horizon(Kind.LOST, null, Limit.NONE);
 
@@ -790,6 +791,15 @@ public final class ContinuityHorizon {
      */
     public static boolean unsupportedFormat(SignatureSummary sig) {
         return AdvisorView.isCbAdes(sig.getFormat());
+    }
+
+    /**
+     * Podpisový algoritmus, který nezná DSS (situace 59; ML-DSA, SLH-DSA). Do 23. 12. 2026 karta
+     * u takového podpisu uváděla, že ho CzechPOINT ověří do konce platnosti certifikátu razítka —
+     * o tom, zda algoritmus zná, přitom AnEP nic neví.
+     */
+    public static boolean unsupportedAlgorithm(SignatureSummary sig) {
+        return sig.getDetectedSituations().contains(59);
     }
 
     /**

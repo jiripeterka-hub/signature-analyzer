@@ -168,7 +168,7 @@ final class ActionRecord {
      * razítek, která úkon přidal. Doplněno 5. 10. 2026 na pokyn uživatele: záznam uváděl jen
      * konec platnosti certifikátu nového razítka, a ne algoritmus a délku klíče, na kterých
      * podle kryptografické sady knihovny DSS záleží, dokdy razítko obstojí (typicky RSA-2048
-     * a 1. 1. 2027).
+     * a 1. 1. 2029).
      *
      * <p>Páruje se podle toho, co razítko podepisuje — času vzniku a otisku orazítkovaných
      * dat ({@link #stampKey}) —, ne podle identifikátoru DSS, který se úkonem změnit umí (viz

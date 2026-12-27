@@ -227,7 +227,7 @@ public final class CryptoHorizonScan {
         return min;
     }
 
-    // Tabulka výchozí politiky DSS 6.5 (policy/constraint.xml, AlgoExpirationDate) —
+    // Tabulka výchozí politiky DSS 6.5.2 (policy/constraint.xml, AlgoExpirationDate) —
     // táž, kterou cituje politika ověřování v oddílu 10.
     private static Instant digestUntil(DigestAlgorithm d) {
         if (d == null) return null;
@@ -253,12 +253,12 @@ public final class CryptoHorizonScan {
         if (name.equals("RSA") || name.equals("RSASSA_PSS")) {
             if (len < 1024) return date("2010-08-01");
             if (len < 1900) return date("2019-10-01");
-            if (len < 3000) return date("2027-01-01");
+            if (len < 3000) return date("2029-01-01");
             return name.equals("RSA") ? date("2035-01-01") : null;
         }
         if (name.equals("DSA")) {
             if (len < 1900) return date("2015-12-01");
-            if (len < 3000) return date("2027-01-01");
+            if (len < 3000) return date("2029-01-01");
             return null;
         }
         if (name.equals("ECDSA") || name.equals("PLAIN_ECDSA")) {

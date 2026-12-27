@@ -870,7 +870,7 @@ def kapitola_10(doc):
     odstavec(doc, 'Druhý důvod pro „Nejlépe ihned“: nejnovější časové razítko prvku je '
                   'podepsané algoritmem, který podle knihovny DSS, nad kterou AnEP ověřuje, '
                   'přestane být spolehlivý dřív, než lhůta uplyne — dnes typicky klíč RSA o 2 048 bitech s datem '
-                  '1. 1. 2027. Aplikace AnEP na to datum reaguje jen varováním, jiné validátory '
+                  '1. 1. 2029. Aplikace AnEP na to datum reaguje jen varováním, jiné validátory '
                   'ale takové razítko mohou odmítnout; nové razítko se silnějším algoritmem je '
                   'proto třeba přidat dřív. Podepisuje-li slabým klíčem i vybraný zdroj razítek, '
                   'upozorní na to blok „Jak dlouho je možné zachovat ověřitelnost?“.')
@@ -1033,7 +1033,7 @@ def kapitola_13(doc):
                   'dosáhne. Zjistí se i **algoritmus a délka klíče**, kterým autorita razítka '
                   'podepisuje; přestane-li klíč být podle knihovny DSS spolehlivý dřív, než '
                   'skončí certifikát autority — dnes typicky RSA o 2 048 bitech s datem '
-                  '1. 1. 2027 —, správa zdrojů na to upozorní a doporučí zdroj s delším klíčem.')
+                  '1. 1. 2029 —, správa zdrojů na to upozorní a doporučí zdroj s delším klíčem.')
     obrazek(doc, 'Správa zdrojů časových razítek s výsledkem sondy.',
             'okno správy TSA profilů', vyska=7.0)
 
@@ -1058,7 +1058,7 @@ def kapitola_14(doc):
                   'zrychlený předehřátím ověřovací cesty a mezipamětí důvěryhodných seznamů. '
                   '==Instalátor i spouštěč `AnEP.exe` nesou podpis kódu autora s časovým razítkem. '
                   'Pro Linux (x64 i ARM64) se vydává přenosný archiv se skriptem, který aplikaci '
-                  'přidá do nabídky. Ověřovacím jádrem je knihovna DSS 6.5.1.==')
+                  'přidá do nabídky. Ověřovacím jádrem je knihovna DSS 6.5.2.==')
 
     nadpis2(doc, '14.2', 'Sondy a skeny')
     odstavec(doc, 'Vedle běžných jednotkových testů má projekt desítky **sond a skenů**, '

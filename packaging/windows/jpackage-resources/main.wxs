@@ -138,6 +138,9 @@
          @IMAGEDIR@ dosadi dist.ps1 absolutni cestou; relativni by neplatila,
          protoze light.exe bezi v adresari app-image.
 
+         Jazyk balicku (1029) a verzi Windows Installeru nastavuje overrides.wxi, ceske
+         texty dialogu jpackage jsou v MsiInstallerStrings_cs.wxl.
+
          Zbytek souboru je nezmenena kopie vychoziho main.wxs z JDK. Aby se
          nestalo, ze zustaneme na stare verzi, aniz by si toho nekdo vsiml,
          porovnava dist.ps1 otisk vychoziho souboru v pouzitem JDK s hodnotou
@@ -145,17 +148,6 @@
          ==================================================== -->
     <WixVariable Id="WixUIBannerBmp" Value="@IMAGEDIR@\installer-banner.bmp" />
     <WixVariable Id="WixUIDialogBmp" Value="@IMAGEDIR@\installer-dialog.bmp" />
-
-    <!-- Text na zaverecne obrazovce instalatoru. WixUI_Common jej vypise, kdyz
-         je tahle vlastnost nastavena. Tataz veta stoji i nad licenci; tady je
-         proto, ze obrazovku se souhlasem clovek proklikne, kdezto zaverecna je
-         posledni, co po instalaci uvidi.
-
-         Veta se schvalne netyka jen zaruky: rict, k cemu aplikace je, je
-         u nastroje, ktery odpovida na otazku "plati tenhle podpis?", stejne
-         podstatne jako rict, ze na to nedava zaruku. -->
-    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT"
-              Value="Aplikace je zaměřena především na potřeby výuky a seznamování se s problematikou elektronických podpisů. Výsledek ověření i jakýkoli další výstup aplikace AnEP jsou poskytovány bez jakékoli záruky a nenahrazují ověření provedené k tomu určeným nástrojem či službou." />
 
     <!-- Tataz verze uz nainstalovana (3. 11. 2026). Instalator se stejnym cislem verze
          ma i stejny ProductCode, Windows Installer ho proto otevre v rezimu udrzby -
@@ -167,16 +159,160 @@
          z Nastaveni (REMOVE) a tiche spusteni msiexec /qn projdou dal jako dosud. -->
     <Condition Message="Aplikace [ProductName] ve verzi [ProductVersion] je na tomto počítači už nainstalována. Chcete-li ji nainstalovat znovu, nejprve ji odinstalujte (Nastavení → Aplikace).">NOT Installed OR REMOVE OR UILevel &lt; 5</Condition>
 
-    <!-- Volba "Spustit AnEP" na zaverecne obrazovce, ve vychozim stavu nezaskrtnuta
-         (WIXUI_EXITDIALOGOPTIONALCHECKBOX se schvalne nenastavuje). ExitDialog z WixUI
-         ji ukaze jen pri instalaci, ne pri odinstalaci. Spousti se primo AnEP.exe
-         z cilove slozky (vlastni akce typu 34), bez WixUtilExtension. -->
-    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Spustit AnEP" />
+    <!-- ================= DRIVE NAINSTALOVANA VERZE (27. 12. 2026) =================
+         Predchozi verzi instalator odstranuje od zacatku (RemoveExistingProducts nize),
+         ale nerekl to: uzivatel videl jen dotaz jpackage, ze cilova slozka uz existuje,
+         a musel se dovtipit, ze jde o slozku stare verze.
+
+         JP_UPGRADABLE_FOUND / JP_DOWNGRADABLE_FOUND nesou ProductCode nalezene verze (nizsi,
+         resp. vyssi). Podle nej se v klici Uninstall dohleda jeji cislo a slozka. Slozka se
+         zaroven predvyplni jako cilova - kdo si pri prvni instalaci vybral vlastni, nemusi
+         ji hledat znovu; zadani na prikazove radce (INSTALLDIR=...) ma prednost.
+
+         Je-li nalezenych verzi vic, je ve vlastnosti vic kodu oddelenych strednikem, klic se
+         nenajde a dialog se zobrazi bez cisla a bez slozky. -->
+    <SetProperty Id="ANEP_OLD_CODE" Value="[JP_UPGRADABLE_FOUND][JP_DOWNGRADABLE_FOUND]"
+                 Before="AppSearch" Sequence="both">JP_UPGRADABLE_FOUND OR JP_DOWNGRADABLE_FOUND</SetProperty>
+    <Property Id="ANEP_OLD_VERSION">
+      <RegistrySearch Id="AnepOldVersionHklm" Root="HKLM" Win64="yes" Type="raw" Name="DisplayVersion"
+                      Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\[ANEP_OLD_CODE]" />
+    </Property>
+    <Property Id="ANEP_OLD_DIR">
+      <RegistrySearch Id="AnepOldDirHklm" Root="HKLM" Win64="yes" Type="raw" Name="InstallLocation"
+                      Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\[ANEP_OLD_CODE]" />
+    </Property>
+    <!-- Jmeno i s cislem, je-li zname - aby bez cisla nezbyla pred carkou ci teckou mezera. -->
+    <Property Id="ANEP_OLD_NAME" Value="AnEP" />
+    <SetProperty Id="ANEP_OLD_NAME" Value="[ProductName] [ANEP_OLD_VERSION]" After="AppSearch"
+                 Sequence="ui">ANEP_OLD_VERSION</SetProperty>
+    <!-- Secure: cil zvoleny v dialogu musi dojit do zvysene casti instalace i tehdy, kdyz
+         ji potvrzuje spravce za bezneho uzivatele. -->
+    <Property Id="INSTALLDIR" Secure="yes" />
+    <SetProperty Id="INSTALLDIR" Value="[ANEP_OLD_DIR]" After="AppSearch"
+                 Sequence="both">ANEP_OLD_DIR AND NOT INSTALLDIR AND NOT Installed</SetProperty>
+
     <CustomAction Id="AnepLaunchApplication" Directory="INSTALLDIR"
                   ExeCommand="&quot;[INSTALLDIR]AnEP.exe&quot;" Return="asyncNoWait" Impersonate="yes" />
+
     <UI>
-      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="AnepLaunchApplication">WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed</Publish>
+      <!-- Oznameni, ze se dosavadni verze odinstaluje. Vklada se mezi uvitani a licenci,
+           tedy driv, nez se uzivatel k cemukoli zavaze. -->
+      <Dialog Id="AnepOldVersionDlg" Width="370" Height="270" Title="!(loc.WelcomeDlg_Title)" NoMinimize="yes">
+        <Control Id="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17" Default="yes" Text="!(loc.WixUINext)">
+          <Publish Event="NewDialog" Value="LicenseAgreementDlg">1</Publish>
+        </Control>
+        <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Text="!(loc.WixUIBack)">
+          <Publish Event="NewDialog" Value="WelcomeDlg">1</Publish>
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Cancel="yes" Text="!(loc.WixUICancel)">
+          <Publish Event="SpawnDialog" Value="CancelDlg">1</Publish>
+        </Control>
+        <Control Id="BannerBitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="WixUI_Bmp_Banner" />
+        <Control Id="BannerLine" Type="Line" X="0" Y="44" Width="370" Height="0" />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+        <Control Id="Title" Type="Text" X="15" Y="6" Width="280" Height="15" Transparent="yes" NoPrefix="yes"
+                 Text="{\WixUI_Font_Title}Nalezena dříve nainstalovaná verze" />
+        <Control Id="Description" Type="Text" X="25" Y="23" Width="280" Height="15" Transparent="yes" NoPrefix="yes"
+                 Text="Dosavadní verze bude odinstalována a nahrazena." />
+
+        <Control Id="Older" Type="Text" X="25" Y="60" Width="320" Height="28" NoPrefix="yes" Hidden="yes"
+                 Text="Na tomto počítači je nainstalována starší verze aplikace [ANEP_OLD_NAME]. Instalátor ji odinstaluje a nahradí ji verzí [ProductVersion].">
+          <Condition Action="show">JP_UPGRADABLE_FOUND</Condition>
+        </Control>
+        <Control Id="Newer" Type="Text" X="25" Y="60" Width="320" Height="28" NoPrefix="yes" Hidden="yes"
+                 Text="Pozor: na tomto počítači je nainstalována novější verze aplikace [ANEP_OLD_NAME]. Budete-li pokračovat, instalátor ji odinstaluje a nahradí ji starší verzí [ProductVersion].">
+          <Condition Action="show">JP_DOWNGRADABLE_FOUND AND NOT JP_UPGRADABLE_FOUND</Condition>
+        </Control>
+        <Control Id="OldDir" Type="Text" X="25" Y="96" Width="320" Height="40" NoPrefix="yes" Hidden="yes"
+                 Text="Dosavadní verze je ve složce [ANEP_OLD_DIR]. Tato složka bude nabídnuta i pro novou instalaci; budete si ale moci vybrat jinou.">
+          <Condition Action="show">ANEP_OLD_DIR</Condition>
+        </Control>
+        <Control Id="Kept" Type="Text" X="25" Y="144" Width="320" Height="28" NoPrefix="yes"
+                 Text="Vaše nastavení, zdroje časových razítek ani vlastní úložiště certifikátů a seznamů CRL se odinstalováním neztratí." />
+        <Control Id="Running" Type="Text" X="25" Y="180" Width="320" Height="28" NoPrefix="yes"
+                 Text="Je-li aplikace [ProductName] právě spuštěná, před pokračováním ji ukončete." />
+      </Dialog>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="AnepOldVersionDlg" Order="9">ANEP_OLD_CODE AND NOT Installed</Publish>
+      <Publish Dialog="LicenseAgreementDlg" Control="Back" Event="NewDialog" Value="AnepOldVersionDlg" Order="9">ANEP_OLD_CODE AND NOT Installed</Publish>
+
+      <!-- Do slozky dosavadni verze se instaluje bez dotazu "slozka uz existuje" (dialog
+           jpackage InstallDirNotEmptyDlg, poradi 5): ze se jeji obsah nahradi, uz vime. Dotaz
+           zustava pro jakoukoli jinou neprazdnou slozku. Pri vice udalostech NewDialog plati
+           posledni splnena. -->
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="9">INSTALLDIR_VALID="0" AND ANEP_OLD_DIR AND INSTALLDIR ~= ANEP_OLD_DIR</Publish>
+
+      <!-- Zaverecna obrazovka (27. 12. 2026) misto ExitDialog z WixUI: ten ma misto jen na
+           jeden text a jedno zaskrtavatko, kdezto tady je volba spusteni a tri odkazy na web.
+           Vychozi ExitDialog WixUI_InstallDir pritahne vzdy a obe obrazovky by se prely
+           o totez misto v poradi (chyba ICE82); proto se preradi jinam s podminkou, ktera
+           nikdy neplati.
+
+           Rozvrzeni s pruhem nahore, ne s obrazkem pres cele pozadi: zaskrtavatko ani odkaz
+           neumeji pruhledne pozadi a na bilem obrazku by mely sede obdelniky.
+
+           Odkazy jsou prvek Hyperlink (Windows Installer 5.0, proto JpInstallerVersion 500
+           v overrides.wxi); otevira je prohlizec prihlaseneho uzivatele a dialog zustane
+           otevreny, takze lze projit vsechny.
+
+           Volba spusteni je ve vychozim stavu nezaskrtnuta (ANEP_LAUNCH se nenastavuje).
+           Spousti se primo AnEP.exe z cilove slozky (typ 34), bez WixUtilExtension.
+
+           Veta o zamereni a zaruce stoji i nad licenci; tady je proto, ze obrazovku se
+           souhlasem clovek proklikne, kdezto zaverecna je posledni, co po instalaci uvidi. -->
+      <Dialog Id="AnepExitDlg" Width="370" Height="270" Title="!(loc.WelcomeDlg_Title)" NoMinimize="yes">
+        <Control Id="Finish" Type="PushButton" X="304" Y="243" Width="56" Height="17" Default="yes" Cancel="yes" Text="!(loc.WixUIFinish)">
+          <Publish Event="DoAction" Value="AnepLaunchApplication" Order="1">ANEP_LAUNCH = 1 AND NOT Installed</Publish>
+          <Publish Event="EndDialog" Value="Return" Order="9">1</Publish>
+        </Control>
+        <Control Id="BannerBitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="WixUI_Bmp_Banner" />
+        <Control Id="BannerLine" Type="Line" X="0" Y="44" Width="370" Height="0" />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+        <Control Id="Title" Type="Text" X="15" Y="6" Width="280" Height="15" Transparent="yes" NoPrefix="yes"
+                 Text="{\WixUI_Font_Title}Instalace byla úspěšně dokončena" >
+          <Condition Action="hide">Installed</Condition>
+        </Control>
+        <Control Id="Description" Type="Text" X="25" Y="23" Width="280" Height="15" Transparent="yes" NoPrefix="yes"
+                 Text="Aplikace [ProductName] [ProductVersion] je připravena k použití." >
+          <Condition Action="hide">Installed</Condition>
+        </Control>
+        <Control Id="TitleMaint" Type="Text" X="15" Y="6" Width="280" Height="15" Transparent="yes" NoPrefix="yes" Hidden="yes"
+                 Text="{\WixUI_Font_Title}Požadovaná změna byla dokončena" >
+          <Condition Action="show">Installed</Condition>
+        </Control>
+
+        <Control Id="Launch" Type="CheckBox" X="25" Y="56" Width="320" Height="17" CheckBoxValue="1"
+                 Property="ANEP_LAUNCH" Text="&amp;Spustit aplikaci [ProductName] po zavření tohoto okna">
+          <Condition Action="hide">Installed</Condition>
+        </Control>
+        <Control Id="LinksIntro" Type="Text" X="25" Y="84" Width="320" Height="12" NoPrefix="yes"
+                 Text="Na webu si můžete otevřít:">
+          <Condition Action="hide">Installed</Condition>
+        </Control>
+        <Control Id="LinkGuide" Type="Hyperlink" X="35" Y="100" Width="310" Height="13">
+          <Text><![CDATA[<a href="https://www.bajecnysvet.cz/anep/prirucka/">Příručka pro rychlý start</a>]]></Text>
+          <Condition Action="hide">Installed</Condition>
+        </Control>
+        <Control Id="LinkAbilities" Type="Hyperlink" X="35" Y="116" Width="310" Height="13">
+          <Text><![CDATA[<a href="https://www.bajecnysvet.cz/anep/umi/">Přehled toho, co aplikace umí</a>]]></Text>
+          <Condition Action="hide">Installed</Condition>
+        </Control>
+        <Control Id="LinkSamples" Type="Hyperlink" X="35" Y="132" Width="310" Height="13">
+          <Text><![CDATA[<a href="https://www.bajecnysvet.cz/priklady/">Příklady elektronicky podepsaných dokumentů k vyzkoušení</a>]]></Text>
+          <Condition Action="hide">Installed</Condition>
+        </Control>
+        <Control Id="Purpose" Type="Text" X="25" Y="164" Width="320" Height="60" NoPrefix="yes"
+                 Text="Aplikace je zaměřena především na potřeby výuky a seznamování se s problematikou elektronických podpisů. Výsledek ověření i jakýkoli další výstup aplikace AnEP jsou poskytovány bez jakékoli záruky a nenahrazují ověření provedené k tomu určeným nástrojem či službou.">
+          <Condition Action="hide">Installed</Condition>
+        </Control>
+      </Dialog>
+      <InstallUISequence>
+        <Show Dialog="AnepExitDlg" OnExit="success" />
+        <Show Dialog="ExitDialog" Before="ExecuteAction">0</Show>
+      </InstallUISequence>
     </UI>
+    <!-- Ceske popisky kroku a chybova hlaseni v prubehu instalace. Bez nich ukazuje okno
+         s prubehem jen vychozi texty Windows Installeru. -->
+    <UIRef Id="WixUI_ErrorProgressText"/>
 
     <UIRef Id="JpUI"/>
 

@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.fail;
  * Slabý algoritmus razítka v Digitální kontinuitě (pokyn uživatele z 5. 10. 2026).
  *
  * <p>Dvě věci: lhůta k úkonu je „nejlépe ihned“, když algoritmus nejnovějšího razítka přestane
- * být spolehlivý dřív, než lhůta uplyne (dnes typicky RSA-2048 a 1. 1. 2027); a blok „Jak
+ * být spolehlivý dřív, než lhůta uplyne (dnes typicky RSA-2048 a 1. 1. 2029); a blok „Jak
  * dlouho je možné zachovat ověřitelnost?“ upozorní, když slabým klíčem podepisuje i vybraný
  * zdroj razítek. Data jsou relativní k dnešku, aby test nestárl.
  */

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ceske texty instalatoru (27. 12. 2026).
+
+     jpackage zadnou cestinu nema: zna jen en, de, ja a zh_CN a mezi nimi vybira podle jazyka
+     JVM. Soubor .wxl, ktery k zadnemu z nich nepatri, ale prida k lokalizacim a jeho jazyk
+     (atribut Culture) zaradi pred ten vychozi. Tim se zaroven zapnou ceske texty vsech
+     standardnich dialogu, ktere nese WixUIExtension.
+
+     Codepage 65001 kvuli jmenu autora a popisu aplikace, viz dist.ps1. -->
+<WixLocalization Culture="cs-cz" xmlns="http://schemas.microsoft.com/wix/2006/localization" Codepage="65001">
+  <String Id="MainFeatureTitle">Aplikace</String>
+  <String Id="DowngradeErrorMessage">Na počítači je už nainstalována novější verze aplikace [ProductName]. Instalace bude ukončena.</String>
+  <String Id="DisallowUpgradeErrorMessage">Na počítači je už nainstalována starší verze aplikace [ProductName]. Instalace bude ukončena.</String>
+
+  <String Id="ShortcutPromptDlg_Title">Instalace produktu [ProductName]</String>
+  <String Id="ShortcutPromptDlgTitle">{\WixUI_Font_Title}Zástupci</String>
+  <String Id="ShortcutPromptDlgBannerBitmap">WixUI_Bmp_Banner</String>
+  <String Id="ShortcutPromptDlgDescription">Vyberte zástupce, které chcete vytvořit.</String>
+  <String Id="ShortcutPromptDlgDesktopShortcutControlLabel">Vytvořit zástupce na ploše</String>
+  <String Id="ShortcutPromptDlgStartMenuShortcutControlLabel">Vytvořit zástupce v nabídce Start</String>
+
+  <String Id="InstallDirNotEmptyDlg_Title">Instalace produktu [ProductName]</String>
+  <String Id="InstallDirNotEmptyDlgInstallDirExistMessage">Složka [INSTALLDIR] už existuje a není prázdná. Chcete aplikaci přesto nainstalovat do ní?</String>
+
+  <String Id="ContextMenuCommandLabel">Otevřít v aplikaci [ProductName]</String>
+
+  <String Id="OsConditionMessage">Aplikaci [ProductName] [ProductVersion] nelze na této verzi Windows provozovat.</String>
+
+  <!-- Texty z WixUIExtension, ktere se v cestine do okna nevejdou (Windows Installer je
+       uprostred vety zakonci trema teckami), a nadpis licence bez anglicke zkratky EULA. -->
+  <String Id="LicenseAgreementDlgTitle">{\WixUI_Font_Title}Licenční podmínky</String>
+  <String Id="LicenseAgreementDlgDescription">Přečtěte si prosím licenci, pod kterou se aplikace šíří.</String>
+  <String Id="InstallDirDlgDescription">Můžete ponechat nabídnutou složku, nebo zvolit jinou.</String>
+  <String Id="InstallDirDlgFolderLabel">Nainstalovat aplikaci [ProductName] do složky (jinou vyberete tlačítkem Změnit):</String>
+</WixLocalization>

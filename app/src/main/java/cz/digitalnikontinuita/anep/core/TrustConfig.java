@@ -1025,6 +1025,7 @@ public class TrustConfig {
             }
         };
         applyCustomCaTrustStrategy(loader);
+        applyDownloadLimits(loader);
         return loader;
     }
 
@@ -1087,6 +1088,7 @@ public class TrustConfig {
                     }
                 };
         applyCustomCaTrustStrategy(loader);
+        applyDownloadLimits(loader);
         return loader;
     }
 
@@ -1116,7 +1118,46 @@ public class TrustConfig {
                     }
                 };
         applyCustomCaTrustStrategy(loader);
+        applyDownloadLimits(loader);
         return loader;
+    }
+
+    /** Největší odpověď, kterou zavaděče přijmou — viz {@link #applyDownloadLimits}. */
+    static final long MAX_DOWNLOAD_BYTES = 100L * 1024 * 1024;
+
+    /** Jediný hlídač časových limitů pro všechny zavaděče — viz {@link #applyDownloadLimits}. */
+    private static final java.util.concurrent.ScheduledThreadPoolExecutor REQUEST_TIMEOUTS =
+            requestTimeouts();
+
+    private static java.util.concurrent.ScheduledThreadPoolExecutor requestTimeouts() {
+        var executor = new java.util.concurrent.ScheduledThreadPoolExecutor(1, r -> {
+            Thread t = new Thread(r, "anep-request-timeout");
+            t.setDaemon(true);
+            return t;
+        });
+        executor.setRemoveOnCancelPolicy(true);
+        return executor;
+    }
+
+    /**
+     * Meze stahování, které přinesla DSS 6.5.2 (27. 12. 2026).
+     *
+     * <p><b>Hlídač časového limitu.</b> DSS 6.5.2 ukončí každou žádost, která trvá déle než dvě
+     * minuty. Limit ponecháváme, ale vlákna k němu ne: každý zavaděč by si při první žádosti
+     * založil vlastní dvojici vláken, která nejsou démonická a nikdo je neukončí. Zavaděčů tu
+     * vzniká nový skoro s každým ověřením, takže by vláken přibývalo a po konci {@code main}
+     * by u sond a testů nedovolila skončit JVM. Místo nich je jeden démonický hlídač společný.
+     *
+     * <p><b>Velikost odpovědi.</b> DSS nově odmítne odpověď nad 20 MB; dosud meze neměla.
+     * Pro seznamy odvolaných certifikátů je to málo: změřeno 27. 12. 2026 má seznam italské
+     * Aruba PEC 21,2 MB a estonský esteid2018 19,6 MB. Podpis by tak přišel o revokační údaj,
+     * který dřív dostal. Mez tu zůstává jako pojistka proti nekonečné odpovědi, ale na 100 MB.
+     */
+    private static void applyDownloadLimits(CommonsDataLoader loader) {
+        loader.setRequestTimeoutExecutor(REQUEST_TIMEOUTS);
+        var handler = new eu.europa.esig.dss.service.http.commons.CommonsHttpClientResponseHandler();
+        handler.setMaxInputSize(MAX_DOWNLOAD_BYTES);
+        loader.setHttpClientResponseHandler(handler);
     }
 
     private static void applyCustomCaTrustStrategy(CommonsDataLoader loader) {

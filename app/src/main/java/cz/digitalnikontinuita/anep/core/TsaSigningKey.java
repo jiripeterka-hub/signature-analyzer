@@ -25,7 +25,7 @@ import java.util.function.BiConsumer;
  *
  * <p>Vzniklo 5. 10. 2026 na pokyn uživatele, jako upozornění u zdroje časových razítek. Měření
  * nad sbírkami (sonda {@code CryptoHorizonScan}) ukázalo, že většina autorit podepisuje klíčem
- * RSA o 2 048 bitech, který podle ETSI TS 119 312 přestává být spolehlivý 1. 1. 2027 — dřív,
+ * RSA o 2 048 bitech, který podle ETSI TS 119 312 přestává být spolehlivý 1. 1. 2029 (do DSS 6.5.1 1. 1. 2027) — dřív,
  * než skončí jejich certifikáty (u PostSignum až v roce 2032). Ověření na to zatím reaguje jen
  * varováním (viz politika ověřování, oddíl 10), jiné validátory ale takové razítko po tom datu
  * odmítnout mohou. Uživatel, který si vybírá zdroj pro uchování, to má vědět předem.

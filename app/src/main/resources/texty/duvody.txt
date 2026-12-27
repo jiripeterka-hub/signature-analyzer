@@ -41,7 +41,8 @@
 #  použije se tam, kde se okolnosti určit nepodařilo. U každé skupiny je poznámka, kdy
 #  která varianta platí; všechny jsou až za katalogem, na konci souboru.
 #
-#  Slova ve složených závorkách — {autorita}, {vydavatel}, {certifikat} a {konec} — doplňuje
+#  Slova ve složených závorkách — {autorita}, {vydavatel}, {certifikat}, {konec}
+#  a {algoritmus} — doplňuje
 #  aplikace z dokumentu. Nechte je ve větě, jinak se údaj čtenáři neukáže.
 #
 #  ---------------------------------------------------------------------------------
@@ -579,6 +580,24 @@ pomoc =
   prodleva na straně vydavatele.
 # zkusenejsi =   (AnEP zde radu pro zkušenější neukazuje)
 
+# Podpisový algoritmus, který knihovna DSS nezná. Znění s jeho jménem je v [37/algoritmus];
+# tohle platí, když se jméno z podpisu přečíst nepodařilo.
+[37]
+kratce = podpisový algoritmus, který aplikace nezná
+problem =
+  Podpis (či pečeť) je vytvořen podpisovým algoritmem, který tato verze aplikace (přesněji
+  knihovna DSS, nad kterou aplikace ověřuje) nezná. Podpis proto nedokáže ověřit a jeho platnost
+  zůstává neznámá. Není to nález o podpisu samotném: ten může být zcela v pořádku.
+technicky =
+  Knihovna DSS nerozpozná identifikátor podpisového algoritmu, a ověření podpisové hodnoty proto
+  neproběhne. Používá-li týž algoritmus i klíč v podpisovém certifikátu, nezpracuje ani ten
+  a ověření skončí hlášením, že podpisový certifikát nebyl nalezen (NO_SIGNING_CERTIFICATE_FOUND),
+  ačkoli v podpisu je. Typicky jde o nové, takzvané postkvantové algoritmy (ML-DSA, SLH-DSA).
+pomoc =
+  Žádné nastavení výsledek nezmění. Pomoci může novější verze aplikace AnEP, která už tento
+  algoritmus bude podporovat, nebo jiný validátor, který ho podporuje.
+# zkusenejsi =   (AnEP zde radu pro zkušenější neukazuje)
+
 # ======================================================================================
 #  N Á H R A D N Í   Z N Ě N Í
 #
@@ -603,6 +622,14 @@ problem =
   k rozhodnému okamžiku. Tyto ale byly vydány až po expiraci (skončení řádné doby platnosti)
   certifikátu, ke kterému se vztahují. Technické standardy však zakazují využití takovýchto
   revokačních informací (vydaných až po expiraci).
+
+# Jméno algoritmu se čte přímo z podpisu; nemá-li algoritmus normované jméno, stojí na jeho
+# místě identifikátor (OID nebo URI).
+[37/algoritmus]
+problem =
+  Podpis (či pečeť) je vytvořen podpisovým algoritmem {algoritmus}, který tato verze aplikace
+  (přesněji knihovna DSS, nad kterou aplikace ověřuje) nezná. Podpis proto nedokáže ověřit a jeho
+  platnost zůstává neznámá. Není to nález o podpisu samotném: ten může být zcela v pořádku.
 
 [4/bez-data]
 problem =

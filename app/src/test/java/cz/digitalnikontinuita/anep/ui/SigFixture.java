@@ -61,6 +61,7 @@ final class SigFixture {
         private Instant newerRevocationCertNotAfter;
         private Instant expiredResponderNotAfter;
         private boolean signingTimeUnreadable;
+        private String unsupportedAlgorithm;
         private boolean certSelfSigned;
         private SignatureSummary.TimestampFailure standaloneFailure;
         private List<TimestampEntry> timestamps = List.of();
@@ -130,6 +131,8 @@ final class SigFixture {
         }
         /** Certifikát razítkovací autority je sám kotvou důvěry. */
         Builder anchorCert() { this.anchorCert = true; return this; }
+        /** Podpisový algoritmus, který DSS nezná (situace 59). */
+        Builder unsupportedAlgorithm(String name) { this.unsupportedAlgorithm = name; return this; }
         Builder signingTimeUnreadable() { this.signingTimeUnreadable = true; return this; }
         /** Certifikát s vlastním podpisem — u důvodu 3 platí vlastní znění. */
         Builder certSelfSigned() { this.certSelfSigned = true; return this; }
@@ -261,7 +264,7 @@ final class SigFixture {
         }
 
         SignatureSummary build() {
-            return new SignatureSummary(
+            SignatureSummary summary = new SignatureSummary(
                     signatureId, format, indication, subIndication, "Kdosi", PAST,
                     qualified, legalType, bestSignatureTime, verifiableUntil, !timestamps.isEmpty(), decisiveSettings,
                     false, decisiveSettingsMeasured, null, null, null, timestamps, customAnchor,
@@ -276,6 +279,8 @@ final class SigFixture {
                     standaloneFailure, dssRemarks, reasonCertificates,
                     tsQualifiedFrom, anchorCert, newerRevocationCertNotAfter,
                     expiredResponderNotAfter, signingTimeUnreadable);
+            summary.setUnsupportedAlgorithm(unsupportedAlgorithm);
+            return summary;
         }
     }
 }

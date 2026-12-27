@@ -32,8 +32,9 @@ import java.util.List;
  *       vlastní úložiště CRL i totéž stahování revokačních údajů.</li>
  *   <li><b>Kryptografická omezení</b> — hašovací funkce a délka klíče RSA podle výchozí politiky
  *       DSS (ETSI TS 119 312): SHA-1 od 1. 8. 2012, MD5 od 1. 8. 2004, RSA pod 1 900 bitů od
- *       1. 10. 2019, pod 3 000 bitů od 1. 1. 2027. Kopie dat z {@code policy/constraint.xml}
- *       v {@code dss-policy-jaxb}; SHA-1 respektuje volbu „ignorovat zastaralost SHA-1“.</li>
+ *       1. 10. 2019, pod 3 000 bitů od 1. 1. 2029 (do DSS 6.5.1 od 1. 1. 2027; posunula
+ *       to verze 6.5.2). Kopie dat z {@code policy/constraint.xml} v {@code dss-policy-jaxb},
+ *       shodu hlídá {@code Pkcs1CryptoDatesTest}; SHA-1 respektuje volbu „ignorovat zastaralost SHA-1“.</li>
  * </ol>
  *
  * <p>Kontrolním okamžikem je čas ověření (nebo čas zadaný v nastavení). Kryje-li podpis platné
@@ -42,10 +43,10 @@ import java.util.List;
  */
 public final class Pkcs1SignatureValidator {
 
-    private static final Instant SHA1_EXPIRY = Instant.parse("2012-08-01T00:00:00Z");
-    private static final Instant MD5_EXPIRY = Instant.parse("2004-08-01T00:00:00Z");
-    private static final Instant RSA_1900_EXPIRY = Instant.parse("2019-10-01T00:00:00Z");
-    private static final Instant RSA_3000_EXPIRY = Instant.parse("2027-01-01T00:00:00Z");
+    static final Instant SHA1_EXPIRY = Instant.parse("2012-08-01T00:00:00Z");
+    static final Instant MD5_EXPIRY = Instant.parse("2004-08-01T00:00:00Z");
+    static final Instant RSA_1900_EXPIRY = Instant.parse("2019-10-01T00:00:00Z");
+    static final Instant RSA_3000_EXPIRY = Instant.parse("2029-01-01T00:00:00Z");
 
     /**
      * Výsledek ověření.

@@ -1766,6 +1766,13 @@ public class AdvisorView {
             // Otisk, který standardy nepřipouštějí (situace 56, SHA3-224), přebíjí větu o ústupku
             // níž: ta by slibovala, že volnější nastavení pomůže, a ono nepomůže. Nález uživatele
             // 4. 10. 2026 — u PAdES T se SHA3-224 nastávají 45 i 56 naráz.
+            // Neznámý podpisový algoritmus (situace 59) z téhož důvodu a ještě před ním.
+            if (found.contains(59)) {
+                return gendered(sig, "je vytvořen", "je vytvořena", "je vytvořeno")
+                        + " podpisovým algoritmem" + algorithmName(sig) + ", který"
+                        + " knihovna DSS, nad kterou AnEP pracuje, nezná, takže se platnost"
+                        + " ověřit nepodařilo a žádné nastavení to nezmění";
+            }
             if (found.contains(56)) {
                 return "stojí na hashovací funkci " + sig.getDigestAlgorithm() + ", kterou"
                         + " standardy pro elektronické podpisy nepřipouštějí, a žádné nastavení"
@@ -3204,9 +3211,12 @@ public class AdvisorView {
      * 4. 10. 2026: u ní ověření jinde nenabízet, protože CzechPOINT ani podatelny rodinu SHA3
      * zatím nepodporují (viz {@link ContinuityHorizon#unsupportedDigest}). Důvod 35 umlčuje
      * revokační rady, takže se sem dostane jen přes situaci 45 — stejně jako šestnáctka.
+     *
+     * <p>Důvod 37 — podpisový algoritmus, který DSS nezná (ML-DSA, SLH-DSA; 23. 12. 2026). Zásoba
+     * revokačních informací tu nepomůže a zda algoritmus znají jiní, AnEP neví.
      */
     static final java.util.Set<Integer> HOPELESS_REASONS =
-            java.util.Set.of(3, 8, 9, 13, 16, 20, 22, 35);
+            java.util.Set.of(3, 8, 9, 13, 16, 20, 22, 35, 37);
 
     /**
      * Dvě beznadějné situace, které žádný důvod nevydávají, a přes {@link #HOPELESS_REASONS} by
@@ -3477,6 +3487,12 @@ public class AdvisorView {
         if (hopelessAnywhere(sig)) return false;
         if (isTooLate(sig)) return false;
         return revocationStoreMayHelp(sig) || tolerantTimestampMayHelp(sig);
+    }
+
+    /** „ ML-DSA-65“ i s mezerou před jménem, nebo nic, když se identifikátor přečíst nepodařilo. */
+    static String algorithmName(SignatureSummary sig) {
+        String name = sig.getUnsupportedAlgorithm();
+        return name == null ? "" : " " + name;
     }
 
     /** Vady, se kterými nepomůže žádný ověřovatel — veto pro obě cesty. */
@@ -5365,7 +5381,17 @@ public class AdvisorView {
         //
         // Zastaralý otisk je ale před tím vším, a to na přímý pokyn uživatele (15. 9. 2026) —
         // viz {@link #cryptoDecisive}.
-        if (cryptoDecisive(sig)) {
+        if (found.contains(59)) {
+            // Neznámý podpisový algoritmus (23. 12. 2026) před vším ostatním: DSS u něj nepřečte
+            // ani certifikát, takže k otisku, řetězu ani důkazu existence se ověření nedostalo.
+            sb.append("Rozhodl podpisový algoritmus").append(algorithmName(sig))
+              .append(": knihovna DSS, nad kterou AnEP ověřuje, ho nezná, takže ")
+              .append(gendered(sig, "podpis", "pečeť", "razítko"))
+              .append(" nebylo čím ověřit. **Není to nález o ")
+              .append(gendered(sig, "podpisu samotném", "pečeti samotné", "razítku samotném"))
+              .append(". Žádné nastavení v AnEP to nezmění; validátory, které tento"
+                      + " algoritmus podporují, mohou platnost ověřit.**");
+        } else if (cryptoDecisive(sig)) {
             boolean hopeless = found.contains(16);   // MD5, RIPEMD-160
             // SHA3-224 a spol. (situace 56): slabé nejsou, standardy je jen neuvádějí. Má-li
             // podpis vedle toho i MD5, platí věta o zastaralosti — ta je závažnější. Se SHA-1
@@ -6717,7 +6743,8 @@ public class AdvisorView {
         } else {
             // Starší profily PAdES do stupnice B/T/LT/LTA nepatří a dosadit jim písmeno znamená
             // tvrdit o nich něco, co neplatí — viz {@link #oldPadesLevelText}.
-            String old = oldPadesLevelText(sig.getFormat());
+            String old = isLevelUnknown(sig.getFormat()) ? unknownLevelText(sig)
+                    : oldPadesLevelText(sig.getFormat());
             if (old != null) body.getChildren().add(infoRow("Úroveň:", old));
         }
 
@@ -6727,6 +6754,7 @@ public class AdvisorView {
                           + (jadesNotYetFormal(sig.getFormat(), java.time.LocalDate.now())
                                 ? REFERENCE_FORMAT_JADES_NOTE : "")
                         : isCbAdes(sig.getFormat()) ? REFERENCE_FORMAT_CBADES
+                        : isLevelUnknown(sig.getFormat()) ? REFERENCE_FORMAT_UNKNOWN
                         : REFERENCE_FORMAT_NO));
     }
 
@@ -7085,6 +7113,24 @@ public class AdvisorView {
                 && !isCbAdes(format);
     }
 
+    /**
+     * Známe jen rodinu AdES, ne úroveň? Tak formát zkrátí jádro u podpisového algoritmu, který
+     * DSS nezná (23. 12. 2026) — viz {@code UnsupportedAlgorithm.format}.
+     */
+    static boolean isLevelUnknown(String format) {
+        return format != null && java.util.Set.of("PAdES", "CAdES", "XAdES", "JAdES", "CB-AdES")
+                .contains(format);
+    }
+
+    /** Řádek „Úroveň:“ tam, kde ji DSS určit nemohla. */
+    static String unknownLevelText(SignatureSummary sig) {
+        return "Nepodařilo se určit. K určení úrovně (B, T, LT či LTA) je třeba přečíst i podpisový"
+                + " certifikát, a to knihovna DSS nedokázala, protože podpisový algoritmus"
+                + algorithmName(sig) + " nezná. Jaká časová razítka a revokační informace "
+                + gendered(sig, "podpis", "pečeť", "razítko")
+                + " nese, říká Rozšířený přehled.";
+    }
+
     /** Podpis CB-AdES (CBOR/COSE), jak ho hlásí DSS: {@code CB-AdES-BASELINE-B/T/LT/LTA}. */
     static boolean isCbAdes(String format) {
         return format != null && format.toUpperCase(Locale.ROOT).startsWith("CB-ADES");
@@ -7264,6 +7310,12 @@ public class AdvisorView {
             + " čl. 2 a 4 nařízení ho uznávají jen tehdy, nabízí-li členský stát poskytovatele"
             + " podepisující osoby metodu jeho ověřování, na kterou podpis či dokument odkazuje."
             + " Po technické stránce přitom může být podpis zcela v pořádku.";
+
+    private static final String REFERENCE_FORMAT_UNKNOWN =
+            "Nepodařilo se určit. Referenční jsou podle prováděcího nařízení Komise (EU) 2026/248"
+            + " jen základní profily (baseline) formátů AdES, a zda je podpis v některém z nich,"
+            + " se bez přečteného podpisového certifikátu ověřit nedá. Neznamená to, že formát"
+            + " referenční není.";
 
     // -------------------------------------------------------------------------
     // Helpers
@@ -8840,6 +8892,12 @@ public class AdvisorView {
      */
     static String reasonProblem(SignatureSummary sig, int rn,
                                          ResultView.ReasonEntry re) {
+        if (rn == 37 && sig.getUnsupportedAlgorithm() != null) {
+            String named = ReasonTexts.get("37/algoritmus", "problem");
+            if (named != null) {
+                return ReasonTexts.fill(named, "{algoritmus}", sig.getUnsupportedAlgorithm());
+            }
+        }
         if (rn == 3) {
             return unknownCertProblem(sig, re);
         }

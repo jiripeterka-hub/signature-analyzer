@@ -2727,6 +2727,7 @@ public class ExtendedView {
         // Totéž rozhodnutí jako řádek „Referenční formát:“ v Analýze. Dřív se tu četlo jen slovo
         // BASELINE, a CB-AdES-BASELINE-* by tak vyšel referenční (31. 10. 2026).
         if (AdvisorView.isCbAdes(raw)) return display + " (zatím nejde o referenční formát)";
+        if (AdvisorView.isLevelUnknown(raw)) return display + " (úroveň se nepodařilo určit)";
         if (!AdvisorView.isReferenceFormat(raw)) return display + " (nejde o referenční formát)";
         return display + (AdvisorView.jadesNotYetFormal(raw, java.time.LocalDate.now())
                 ? " (jde o referenční formát, podle nařízení 2026/248 formálně až od 23. 2. 2027)"

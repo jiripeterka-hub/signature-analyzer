@@ -117,7 +117,7 @@ kratce = Podpisový algoritmus s touto délkou klíče se podle ETSI TS 119 312 
 vyklad =
   Knihovna DSS vede k podpisovým algoritmům data, od kterých je přestává považovat za spolehlivé
   (podle ETSI TS 119 312). U tohoto prvku některé takové datum už uplynulo — nejčastěji jde
-  o klíč RSA o 2 048 bitech, jehož datum je 1. 1. 2027. Týkat se to může samotného podpisu,
+  o klíč RSA o 2 048 bitech, jehož datum je 1. 1. 2029. Týkat se to může samotného podpisu,
   časového razítka i revokačního údaje.
 
   Datum leží za poslední aktualizací kryptografických pravidel knihovny, je to tedy odhad, ne

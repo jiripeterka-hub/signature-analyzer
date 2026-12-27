@@ -355,7 +355,7 @@ public class TsaManagerDialog {
      * Upozornění, že klíč, kterým autorita podepisuje razítka, přestane být podle knihovny DSS
      * spolehlivý dřív, než skončí její certifikát — nebo už přestal. Pokyn uživatele z 5. 10. 2026
      * po měření nad sbírkami: většina autorit podepisuje klíčem RSA o 2 048 bitech, jehož datum je
-     * 1. 1. 2027, a jejich certifikáty platí do let 2028 až 2036.
+     * 1. 1. 2029 (do DSS 6.5.1 1. 1. 2027), a jejich certifikáty platí do let 2028 až 2036.
      *
      * <p>Datum se bere z kryptografické sady politiky, podle které AnEP ověřuje, ne z vlastní
      * tabulky ({@link TsaSigningKey#reliableUntil}). Kde leží za poslední aktualizací sady, ověření

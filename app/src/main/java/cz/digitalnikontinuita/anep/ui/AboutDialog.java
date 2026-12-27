@@ -58,6 +58,8 @@ final class AboutDialog {
             "https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12";
     /** Stránka, ze které aplikace pochází — u licence EUPL je určitelný původ součást věci. */
     private static final String SOURCE_URL = "https://bajecnysvet.cz/anep";
+    /** Podepsané dokumenty, na kterých si čtenář může aplikaci vyzkoušet. */
+    private static final String EXAMPLES_URL = "https://bajecnysvet.cz/priklady";
 
     static void show(Window owner) {
         Stage stage = new Stage();
@@ -95,10 +97,16 @@ final class AboutDialog {
             scene.getStylesheets().addAll(ownerStage.getScene().getStylesheets());
         }
         stage.setScene(scene);
-        // Okno se srovná na obsah. Strop je pojistka pro případ, že by se texty
-        // rozrostly; do té doby se posuvník neukáže vůbec.
+        // Okno se srovná na obsah. Výšku je třeba spočítat při skutečné šířce: ScrollPane se ptá
+        // na výšku bez zalomení odstavců a okno pak vyšlo o 85 px nižší než obsah — poslední
+        // položka (příklady k vyzkoušení) zůstala schovaná pod posuvníkem. Změřeno 27. 12. 2026.
+        root.applyCss();
+        scroll.setPrefViewportHeight(Math.ceil(content.prefHeight(WIDTH)));
         stage.sizeToScene();
-        stage.setMaxHeight(620);
+        // Strop je pojistka pro případ, že by se texty rozrostly; na nízké obrazovce
+        // (nebo při zvětšeném rozhraní) rozhoduje její výška.
+        stage.setMaxHeight(Math.min(780,
+                javafx.stage.Screen.getPrimary().getVisualBounds().getHeight()));
         stage.showAndWait();
     }
 
@@ -144,6 +152,10 @@ final class AboutDialog {
                 + " s otevřeným kódem."));
         content.getChildren().add(row("DSS", link("Digital Signature Services", DSS_URL)));
         content.getChildren().add(row("veraPDF", link("veraPDF", VERAPDF_URL)));
+
+        content.getChildren().add(sectionLabel(
+                "Příklady elektronicky podepsaných dokumentů k vyzkoušení"));
+        content.getChildren().add(new HBox(link(EXAMPLES_URL, EXAMPLES_URL)));
 
         return content;
     }

@@ -243,7 +243,7 @@ def kapitola_3(doc):
                   'přenosný archiv se skriptem `pridat-do-nabidky.sh`, který aplikaci přidá do '
                   'nabídky přihlášeného uživatele. Zdrojový kód je veřejně na GitHubu '
                   '(`https://github.com/jiripeterka-hub/signature-analyzer`), takže si aplikaci '
-                  'může sestavit kdokoli sám. Ověřovacím jádrem je knihovna DSS 6.5.1.==')
+                  'může sestavit kdokoli sám. Ověřovacím jádrem je knihovna DSS 6.5.2.==')
 
     nadpis2(doc, '3.2', 'První spuštění')
     odstavec(doc, 'Při prvním spuštění si aplikace stáhne evropské důvěryhodné seznamy (LOTL '

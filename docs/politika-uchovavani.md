@@ -2,7 +2,7 @@
 
 **Analyzátor elektronických podpisů (AnEP) — politika uchovávání ověřitelnosti**
 
-==Verze 1.26 · stav ke dni 9. 12. 2026== · ==AnEP 1.6.0==, knihovna DSS 6.5.1
+==Verze 1.27 · stav ke dni 27. 12. 2026== · ==AnEP 1.7.0==, knihovna DSS ==6.5.2==
 
 ## 1 Úvod
 
@@ -35,13 +35,13 @@ Rozdělení je věcné: politika ověřování popisuje **dnešní** ověření,
 | Položka | Hodnota |
 |---|---|
 | Název | Politika uchovávání elektronických podpisů AnEP |
-| Verze | ==1.26 ze dne 9. 12. 2026== |
-| Platí pro | ==AnEP 1.6.0 (repozitář signature-analyzer, značka v1.6.0)== |
-| Navazuje na | Politika ověřování elektronických podpisů AnEP, verze ==1.26== |
+| Verze | ==1.27 ze dne 27. 12. 2026== |
+| Platí pro | ==AnEP 1.7.0 (repozitář signature-analyzer, značka v1.7.0)== |
+| Navazuje na | Politika ověřování elektronických podpisů AnEP, verze ==1.27== |
 | Struktura dokumentu | ETSI TS 119 511 V1.1.1 (2019-06) |
 | Pojmy a schéma uchování | ETSI TS 119 512 V1.2.1 (2023-05), schéma F.4 „pds+wos+aug“ |
 | Cílová úroveň podpisů | B-LTA podle ETSI EN 319 142-1 (PAdES), EN 319 122-1 (CAdES), EN 319 132-1 (XAdES), TS 119 182-1 (JAdES), ==TS 119 152-1 (CB-AdES)== a EN 319 162-1 (ASiC) |
-| Kryptografická omezení | výchozí politika DSS 6.5.1 podle ETSI TS 119 312 (politika ověřování, kapitola 10) |
+| Kryptografická omezení | výchozí politika DSS ==6.5.2== podle ETSI TS 119 312 (politika ověřování, kapitola 10) |
 | Identifikátor (OID) | nepřidělen |
 
 Politika popisuje chování aplikace. Kde se aplikace změní, mění se i politika; každá verze uvádí, k jakému stavu aplikace se vztahuje, a všechny verze zůstávají k dispozici.
@@ -102,7 +102,7 @@ O nabídce úkonu se rozhoduje z téhož ověření, které uživatel vidí na k
 - Při zadání se zdroj **otestuje**: aplikace si vyžádá razítko nad náhodným otiskem (tedy nad ničím, co by mohlo sloužit jako doklad) a zjistí z něj konec platnosti certifikátu autority, hašovací funkce otisku, které autorita přijímá, kvalifikovanost razítka podle důvěryhodných seznamů a algoritmus i délku klíče, kterými autorita razítka podepisuje. Konec platnosti certifikátu a klíč se pak zpřesňují z každého skutečného razítka. U zdroje, jehož kvalifikovanost se při zadání nezjistila (zdroje zadané dřív, než se začala měřit), se doplní z ověření výsledku prvního úkonu: kvalifikovanost razítka, které úkon přidal, posoudí táž cesta proti důvěryhodným seznamům.
 - Razítka se žádají protokolem RFC 3161 (OVR-9.2-01). Zda autorita postupuje podle EN 319 421 a razítka odpovídají EN 319 422 (OVR-7.5-02, OVR-9.2-02), aplikace neověřuje; ověřuje jen kvalifikovanost.
 - U zdroje, jehož razítka **nejsou kvalifikovaná**, to aplikace řekne při zadání, v nabídce úkonu i ve jménu výsledného souboru. Pro uchování doporučuje kvalifikovaný zdroj (TS 119 511, příloha A, OVR-A-03).
-- Podepisuje-li autorita razítka klíčem, který podle kryptografické sady politiky ověřování přestane být spolehlivý dřív, než skončí její certifikát (dnes klíč RSA o 2 048 bitech s datem 1. 1. 2027), aplikace na to upozorní u zdroje i v bloku o dosahu úkonu a doporučí zdroj s klíčem RSA aspoň 3 000 bitů nebo ECDSA.
+- Podepisuje-li autorita razítka klíčem, který podle kryptografické sady politiky ověřování přestane být spolehlivý dřív, než skončí její certifikát (dnes klíč RSA o 2 048 bitech s datem ==1. 1. 2029==), aplikace na to upozorní u zdroje i v bloku o dosahu úkonu a doporučí zdroj s klíčem RSA aspoň 3 000 bitů nebo ECDSA.
 - Aplikace upozorní také tehdy, když vybraný zdroj ověřitelnost prakticky neposune, protože certifikát jeho autority končí dřív, než kam dokument dosáhne i bez zásahu.
 
 ### 4.3 Síť a data
@@ -138,7 +138,7 @@ Kde rozhoduje vyřazení služby, které se předem neví, datum se neuvádí. A
 
 V pojmech TS 119 511 (4.4) je toto datum **očekávanou dobou trvání důkazu**. Profil ji podle OVR-6.4-06 má uvádět, a AnEP ji uvádí ve jménu výsledného souboru (9.1) a v záznamu o úkonu (9.3).
 
-**Odchylka od OVR-6.4-07 a 6.4-08.** Norma žádá, aby se očekávaná doba trvání důkazu zakládala na odhadu vhodnosti kryptografických algoritmů, a doporučuje k tomu ETSI TS 119 312. AnEP ji počítá z certifikátů a dostupnosti revokačních informací a algoritmy do ní nezapočítává, a to záměrně: samo ověření na data za poslední aktualizací kryptografické sady reaguje jen varováním, takže zkrácené datum by tvrdilo konec ověřitelnosti, který v AnEP nenastane. Měřeno 5. 10. 2026 na sbírce 2 745 souborů s 1 564 prvky: zkrácení podle algoritmů by se týkalo 293 z 488 prvků s datem a všechny by dostaly datum 1. 1. 2027 kvůli klíči RSA o 2 048 bitech autority posledního razítka. Místo zkrácení data aplikace upozorňuje na slabý klíč (4.2, kapitola 7, 9.3).
+**Odchylka od OVR-6.4-07 a 6.4-08.** Norma žádá, aby se očekávaná doba trvání důkazu zakládala na odhadu vhodnosti kryptografických algoritmů, a doporučuje k tomu ETSI TS 119 312. AnEP ji počítá z certifikátů a dostupnosti revokačních informací a algoritmy do ní nezapočítává, a to záměrně: samo ověření na data za poslední aktualizací kryptografické sady reaguje jen varováním, takže zkrácené datum by tvrdilo konec ověřitelnosti, který v AnEP nenastane. Měřeno 5. 10. 2026 na sbírce 2 745 souborů s 1 564 prvky: zkrácení podle algoritmů by se týkalo 293 z 488 prvků s datem a všechny by dostaly datum 1. 1. 2027 kvůli klíči RSA o 2 048 bitech autority posledního razítka ==(podle tehdejší kryptografické sady; DSS 6.5.2 toto datum posunula na 1. 1. 2029)==. Místo zkrácení data aplikace upozorňuje na slabý klíč (4.2, kapitola 7, 9.3).
 
 ## 6 Úkony a podmínky jejich nabídky
 
@@ -231,7 +231,7 @@ Lhůta k úkonu je **konec ověřitelnosti dokumentu podle AnEP** — dokud je c
 **Nejlépe ihned.** Místo data aplikace radí jednat nejlépe ihned ve dvou případech:
 
 - dnešní kladný závěr stojí na revokačním údaji staženém on-line a doba, po kterou se na jeho dostupnost dalo spoléhat, už uplynula — že se ho podařilo stáhnout dnes, neříká nic o tom, zda půjde stáhnout i příště;
-- nejnovější časové razítko, které prvek kryje, je podepsané algoritmem, který podle kryptografické sady politiky ověřování přestane být spolehlivý dřív, než lhůta uplyne (dnes typicky klíč RSA o 2 048 bitech, 1. 1. 2027). Ověření v AnEP na to datum reaguje jen varováním, jiné validátory ale mohou takové razítko po něm odmítnout, a nové razítko se silnějším algoritmem proto musí přijít dřív.
+- nejnovější časové razítko, které prvek kryje, je podepsané algoritmem, který podle kryptografické sady politiky ověřování přestane být spolehlivý dřív, než lhůta uplyne (dnes typicky klíč RSA o 2 048 bitech, ==1. 1. 2029==). Ověření v AnEP na to datum reaguje jen varováním, jiné validátory ale mohou takové razítko po něm odmítnout, a nové razítko se silnějším algoritmem proto musí přijít dřív.
 
 **Uplynulá lhůta.** Je-li lhůta pryč, aplikace to řekne i s datem a doporučí jednat hned, protože podklady se dál spíš ztrácejí, než přibývají.
 
@@ -344,4 +344,4 @@ Z TS 119 512 AnEP odpovídá schématu F.4 se dvěma odchylkami uvedenými v 3.2
 | ==1.23== | ==21. 11. 2026== | ==beze změny obsahu; číslo verze sjednocené s verzí 1.23 politiky ověřování; platí pro AnEP 1.5.0== |
 | ==1.25== | ==26. 11. 2026== | ==beze změny obsahu; číslo verze sjednocené s verzí 1.25 politiky ověřování (verze 1.24 této politiky nebyla vydána); platí pro AnEP 1.5.0== |
 | ==1.26== | ==9. 12. 2026== | ==beze změny obsahu; číslo verze sjednocené s verzí 1.26 politiky ověřování; platí pro AnEP 1.6.0== |
-| ==připravuje se== | ==21. 12. 2026== | ==oddíl 6.3: kontrasignatura CAdES bez vlastního časového razítka dostane při uchování podpisové razítko před archivním razítkem hlavního podpisu; kontrasignatura, které je přidat nelze, se uvede v záznamu o úkonu jako výhrada; oddíl 9.1: datum ve jménu souboru nepřekročí konec ověřitelnosti takové kontrasignatury; platí od verze AnEP následující po 1.6.0== |
+| ==1.27== | ==27. 12. 2026== | ==oddíl 6.3: kontrasignatura CAdES bez vlastního časového razítka dostane při uchování podpisové razítko před archivním razítkem hlavního podpisu; kontrasignatura, které je přidat nelze, se uvede v záznamu o úkonu jako výhrada; oddíl 9.1: datum ve jménu souboru nepřekročí konec ověřitelnosti takové kontrasignatury; oddíl 4.2 a kapitola 7: datum u klíčů RSA o 2 048 bitech je podle DSS 6.5.2 nově 1. 1. 2029; platí pro AnEP 1.7.0== |

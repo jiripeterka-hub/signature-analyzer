@@ -1754,6 +1754,14 @@ public class MainView {
                 resetFileZones();
                 return;
             }
+            // DSS 6.5.2 odmítá kontejner s nejednoznačným obsahem; její anglická věta by čtenáři
+            // neřekla, co se stalo (27. 12. 2026).
+            if (cz.digitalnikontinuita.anep.core.AmbiguousContainer.isCause(ex)) {
+                setStatus(cz.digitalnikontinuita.anep.core.AmbiguousContainer.message(
+                        rejected.getName()));
+                resetFileZones();
+                return;
+            }
             setStatus("Chyba při ověřování " + sf.getName() + ": "
                     + (ex != null ? ex.getMessage() : "neznámá chyba"));
             resetFileZones();

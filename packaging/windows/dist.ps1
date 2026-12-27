@@ -534,7 +534,7 @@ if ($Installer) {
         # aplikace je a ze vysledky jsou bez zaruky. Do textu licence to napsat
         # nelze - ten se nemeni - a obrazovka se souhlasem je jedine misto, kde
         # uzivatel neco aktivne odklika. Totez je na zaverecne obrazovce
-        # (WIXUI_EXITDIALOGOPTIONALTEXT v main.wxs).
+        # (dialog AnepExitDlg v main.wxs).
         "--license-file",   $LicenseRtf,
         "--win-dir-chooser",
         "--win-menu",
@@ -543,8 +543,13 @@ if ($Installer) {
         # Pevne UUID je podminka toho, aby dalsi verze tu predchozi nahradila
         # misto toho, aby se nainstalovala vedle ni. Menit se nesmi.
         "--win-upgrade-uuid", "45849180-c894-4257-bfd4-b379f7180d88",
-        # Vlastni lokalizace WiX jen kvuli jedinemu atributu: Codepage="65001"
-        # misto vychozi 1252.
+        # Vlastni sablona, texty a lokalizace instalatoru (jpackage-resources).
+        #
+        # MsiInstallerStrings_cs.wxl ma Culture="cs-cz": jpackage ho zaradi pred en-us,
+        # a tim se zapnou i ceske texty dialogu WiX (od 1.7.0; do te doby byl pruvodce
+        # anglicky). overrides.wxi nese jazyk baliku 1029.
+        #
+        # Codepage="65001" misto vychozi 1252 maji lokalizace proto:
         #
         # WiX sazi retezce v kodove strance kultury, a en-us znamena 1252, ve ktere
         # ceske "r s hackem" neni. --vendor "Jiri Peterka" a --description

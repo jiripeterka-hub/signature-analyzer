@@ -37,7 +37,7 @@ class ReasonTextsTest {
     /** Zástupná slova, která aplikace umí doplnit. Cokoli jiného by ve větě zůstalo viset. */
     private static final Set<String> PLACEHOLDERS =
             Set.of("{autorita}", "{vydavatel}", "{certifikat}", "{konec}", "{po-pripnuti}",
-                    "{obal}");
+                    "{obal}", "{algoritmus}");
 
     private static final Pattern PLACEHOLDER = Pattern.compile("\\{[^}]*}");
 
@@ -65,13 +65,13 @@ class ReasonTextsTest {
     @DisplayName("každý důvod má oddíl, krátký popisek i větu o problému")
     void everyReasonIsComplete() {
         List<String> missing = new ArrayList<>();
-        for (int n = 1; n <= 36; n++) {
+        for (int n = 1; n <= 37; n++) {
             if (ReasonTexts.get(String.valueOf(n), "kratce") == null) missing.add(n + ".kratce");
             if (ReasonTexts.get(String.valueOf(n), "problem") == null) missing.add(n + ".problem");
         }
         assertEquals(List.of(), missing, "chybí v souboru texty/duvody.txt");
-        assertEquals(36, ResultView.REASONS.size());
-        assertEquals(36, ResultView.REASON_WORKING_LABELS.size());
+        assertEquals(37, ResultView.REASONS.size());
+        assertEquals(37, ResultView.REASON_WORKING_LABELS.size());
     }
 
     @Test
@@ -97,7 +97,7 @@ class ReasonTextsTest {
         assertNotNull(crlTip, "referenční znění rady o CRL chybí u důvodu 12");
 
         Set<String> expected = new LinkedHashSet<>();
-        for (int n = 1; n <= 36; n++) {
+        for (int n = 1; n <= 37; n++) {
             if (crlTip.equals(ReasonTexts.get(String.valueOf(n), "zkusenejsi"))) {
                 expected.add(String.valueOf(n));
             }
@@ -135,6 +135,7 @@ class ReasonTextsTest {
         List<String> missing = new ArrayList<>();
         require(missing, "2/bez-data", "problem");
         require(missing, "4/bez-data", "problem");
+        require(missing, "37/algoritmus", "problem");
         require(missing, "4/kryto", "problem");
         require(missing, "4/obal", "problem");
         require(missing, "22/kryto", "problem", "pomoc");
@@ -171,9 +172,10 @@ class ReasonTextsTest {
     @DisplayName("v souboru není oddíl, na který se nikdo neptá")
     void noStrandedSections() {
         Set<String> expected = new LinkedHashSet<>();
-        for (int n = 1; n <= 36; n++) expected.add(String.valueOf(n));
+        for (int n = 1; n <= 37; n++) expected.add(String.valueOf(n));
         expected.add("2/bez-data");
         expected.add("4/bez-data");
+        expected.add("37/algoritmus");
         expected.add("4/kryto");
         expected.add("4/obal");
         expected.add("22/kryto");

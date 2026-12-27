@@ -35,12 +35,12 @@ class TsaKeyWarningTest {
         String text = TsaManagerDialog.keyWarning(
                 profile(SignatureAlgorithm.RSA_SHA256, 2048, "2032-10-10T10:00:00Z"),
                 new AppSettings());
-        assertTrue(text != null && text.contains("1. 1. 2027"), String.valueOf(text));
+        assertTrue(text != null && text.contains("1. 1. 2029"), String.valueOf(text));
         assertTrue(text.contains("RSA, klíč 2 048 bitů"), text);
         assertTrue(text.contains("10. 10. 2032"), text);
         assertTrue(text.contains("jen varováním"), text);
         // Datum přisuzuje knihovně DSS, ne ETSI — to ho míní pro nové certifikáty TSA.
-        assertTrue(text.contains("Knihovna DSS, nad kterou AnEP ověřuje, ho od 1. 1. 2027"), text);
+        assertTrue(text.contains("Knihovna DSS, nad kterou AnEP ověřuje, ho od 1. 1. 2029"), text);
         assertTrue(!text.contains("ETSI"), text);
     }
 

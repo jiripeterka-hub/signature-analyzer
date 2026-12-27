@@ -287,7 +287,9 @@ final class LandRegistryDeed {
         return new Signature(displayName(s), s.getIndication(), legal, qualified,
                 certEmbedded(s, dd), ik, doc,
                 environmental(reasons, trustListsOffline),
-                AdvisorView.isReferenceFormat(s.getFormat()),
+                // Neurčená úroveň není nález, že formát referenční není (23. 12. 2026).
+                AdvisorView.isReferenceFormat(s.getFormat())
+                        || AdvisorView.isLevelUnknown(s.getFormat()),
                 concessions,
                 sha1Rejected(s.getIndication(), decisive, alternatives, reasons),
                 reasons != null && reasons.stream().anyMatch(REVOCATION_REASONS::contains),
