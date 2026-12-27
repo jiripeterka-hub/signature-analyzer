@@ -238,8 +238,11 @@ def kapitola_3(doc):
     odstavec(doc, '==Instalátor i spouštěč `AnEP.exe` nesou podpis kódu autora (Jiří Peterka, '
                   'certifikát Certum Code Signing 2021 CA) s časovým razítkem; Windows proto při '
                   'instalaci ukazuje ověřeného vydavatele a podpis lze ověřit ve vlastnostech '
-                  'souboru nebo v AnEP samotném (kapitola 8.9). Instalátor nové verze tu '
-                  'dosavadní sám odinstaluje, nastavení zůstane. Pro Linux (x64 i ARM64) se vydává '
+                  'souboru nebo v AnEP samotném (kapitola 8.9). Průvodce instalací je česky. Najde-li '
+                  'starší verzi, řekne, kterou a ve které složce, a před instalací ji odinstaluje; '
+                  'nastavení zůstane. Její složku předem nabídne a lze ji změnit. Na konci nabídne '
+                  'spuštění aplikace a odkazy na Příručku pro rychlý start, přehled toho, co AnEP umí, '
+                  'a příklady podepsaných dokumentů. Pro Linux (x64 i ARM64) se vydává '
                   'přenosný archiv se skriptem `pridat-do-nabidky.sh`, který aplikaci přidá do '
                   'nabídky přihlášeného uživatele. Zdrojový kód je veřejně na GitHubu '
                   '(`https://github.com/jiripeterka-hub/signature-analyzer`), takže si aplikaci '
@@ -510,7 +513,7 @@ def kapitola_7(doc):
     nadpis1(doc, '7', 'Důvody a doporučení')
     odstavec(doc, 'Když ověření nedopadne kladně, nestačí to oznámit. **Důvod** je výklad pro '
                   'čtenáře: co se stalo, co to znamená a co se s tím dá dělat. Důvody jsou '
-                  'očíslované a je jich **35**. Čísla se nemění a nepřečíslovávají — odkazuje '
+                  'očíslované a je jich ==**37**==. Čísla se nemění a nepřečíslovávají — odkazuje '
                   'na ně kód, protokoly i tento manuál —, takže odkaz „důvod 21“ ve starším '
                   'protokolu platí i po letech.')
     odstavec(doc, 'Jeden důvod přitom shrnuje i několik různých zjištění pod jedno vysvětlení '
@@ -1391,6 +1394,14 @@ def kapitola_17(doc):
              ['Stav platnosti zůstal neznámý u staršího podpisu',
               'Podívejte se do Analýzy na důvody a doporučení. Nejčastěji chybějí revokační '
               'informace — zkuste ústupky, vlastní úložiště CRL, nebo přijměte, že už to nejde.'],
+             ['==Aplikace nezná podpisový algoritmus==',
+              '==Nejde o vadu podpisu: typicky je vytvořen postkvantovým algoritmem (ML-DSA, '
+              'SLH-DSA), který tato verze ještě neumí. Žádné nastavení výsledek nezmění; pomoci '
+              'může novější verze AnEP nebo validátor, který algoritmus podporuje.=='],
+             ['==Kontejner nelze ověřit, jeho obsah není jednoznačný==',
+              '==Archiv obsahuje dvě položky téhož jména nebo si jeho soupisy souborů odporují, '
+              'takže různé programy z něj mohou přečíst různý obsah. Vyžádejte si kontejner '
+              'znovu od toho, kdo ho vytvořil.=='],
              ['Nedůvěryhodná kotva u českého komerčního certifikátu',
               'Vložte certifikáty komerčních autorit tlačítkem v pokročilém nastavení. Závěr '
               'pak ale stojí na kotvě, kterou jiný nástroj nemá — aplikace to u něj uvede.'],

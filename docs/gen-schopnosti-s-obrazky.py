@@ -420,7 +420,7 @@ def kapitola_5(doc):
     nadpis1(doc, '5', 'Důvody: popis problému a jeho řešení')
     odstavec(doc, 'Když ověření nedopadne kladně, nestačí to oznámit. **Důvod** je výklad pro '
                   'čtenáře: co se stalo, co to znamená a co se s tím dá dělat. Důvody jsou '
-                  'očíslované a je jich ==**35**==; jeden důvod přitom shrnuje i několik různých '
+                  'očíslované a je jich ==**37**==; jeden důvod přitom shrnuje i několik různých '
                   'zjištění pod jedno vysvětlení a jedno doporučení, protože čtenáře nezajímá '
                   'výčet nálezů, ale odpověď.')
     vysvetlivka(doc, 'Pozor na jmennou shodu',
@@ -488,7 +488,7 @@ def kapitola_5(doc):
     odstavec(doc, 'Úplný číselník důvodů se generuje **přímo ze zdrojového kódu aplikace** — '
                   'názvy, texty i vazby mezi důvody pocházejí z tříd, které o nich rozhodují, '
                   'takže list nemůže tvrdit něco jiného než aplikace. Dá se vytisknout '
-                  'a rozdávat. Seznam všech ==35== důvodů je v dodatku A.')
+                  'a rozdávat. Seznam všech ==37== důvodů je v dodatku A.')
 
 
 def kapitola_6(doc):
@@ -1057,6 +1057,9 @@ def kapitola_14(doc):
                   's vlastním běhovým prostředím — uživatel nemusí nic doinstalovávat. Start je '
                   'zrychlený předehřátím ověřovací cesty a mezipamětí důvěryhodných seznamů. '
                   '==Instalátor i spouštěč `AnEP.exe` nesou podpis kódu autora s časovým razítkem. '
+                  'Průvodce instalací je česky, ohlásí nalezenou starší verzi, nabídne její složku '
+                  '(lze ji změnit) a na konci nabídne spuštění aplikace a odkazy na příručku, '
+                  'přehled schopností a příklady. '
                   'Pro Linux (x64 i ARM64) se vydává přenosný archiv se skriptem, který aplikaci '
                   'přidá do nabídky. Ověřovacím jádrem je knihovna DSS 6.5.2.==')
 
@@ -1134,12 +1137,14 @@ DUVODY = [
     (33, 'chybí podepsaný soubor (externí podpis)'),
     (34, '==deklarovaný čas podpisu leží mimo platnost certifikátu=='),
     (35, '==hashovací funkce, kterou standardy nepřipouštějí (SHA3-224)=='),
+    (36, '==revokační informace starší než certifikát=='),
+    (37, '==podpisový algoritmus, který aplikace nezná=='),
 ]
 
 
 def dodatek_a(doc):
     nadpis1(doc, 'A', 'Dodatek: přehled důvodů')
-    odstavec(doc, 'Krátká jména všech ==35== důvodů. Každý z nich má v aplikaci popis problému '
+    odstavec(doc, 'Krátká jména všech ==37== důvodů. Každý z nich má v aplikaci popis problému '
                   'a jeho řešení v podobě podle kapitoly 5; úplné znění je v generovaném '
                   'číselníku.')
     tabulka(doc,

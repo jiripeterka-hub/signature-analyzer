@@ -87,7 +87,7 @@
 
 ## Důvody, situace a připomínky knihovny
 
-* <mark>**35 důvodů**</mark> — výklad pro čtenáře; jeden důvod shrnuje i několik různých zjištění pod jedno vysvětlení a jedno doporučení
+* <mark>**37 důvodů**</mark> — výklad pro čtenáře; jeden důvod shrnuje i několik různých zjištění pod jedno vysvětlení a jedno doporučení
 * každý důvod má stejnou stavbu a pořadí částí: **popis problému** (povinný), **Technicky** (nepovinný, pod odkazem „Podrobněji …“), **Co pomůže** (povinný), **Pro zkušenější** (nepovinný, typicky vlastní CRL seznam nebo vlastní kotva důvěry)
 * některé důvody mají **náhradní znění** vybíraná podle okolností — jinak zní věta o razítku, jehož autorita mezitím expirovala, a jinak o razítku, které neobstálo z jiné příčiny; údaje z dokumentu se do vět doplňují
 * **silnější nález ten slabší umlčí** — u podpisu s porušenou integritou se neradí povolit toleranci k revokačním údajům
@@ -176,7 +176,7 @@
 * **pokročilé nastavení** přidává jednotlivé ústupky, správu vlastních důvěryhodných certifikátů a vlastních CRL seznamů, zdroje časových razítek, ruční obnovu důvěryhodných seznamů EU, ověření k zadanému datu a času <mark>a připojení k internetu (proxy: podle nastavení systému, zadaná HTTP nebo SOCKS s výjimkami, nebo žádná); okno jde zmenšit na výšku, obsah se posouvá a tlačítka Uložit a Zrušit zůstávají dole</mark>
 * vše uživatelské leží v `%APPDATA%\SignatureAnalyzer`: nastavení, profily zdrojů razítek, vlastní úložiště CRL, vlastní důvěryhodné certifikáty a mezipaměť důvěryhodných seznamů; do systému aplikace jinak nezasahuje
 * <mark>**síť** — ověřovaný dokument se nikam neodesílá; po síti jdou jen důvěryhodné seznamy, revokační informace, chybějící certifikáty vydavatelů, žádosti o časové razítko (jen otisk dat) a kontrola nové verze na požádání. Protokoly DSS se zobrazí i bez připojení. Podrobně to popisuje dokument Přehled online komunikace AnEP</mark>
-* aplikace se šíří pod **EUPL verze 1.2** (má závazné české znění) a dodává se jako instalátor .msi i jako **přenosná verze**, obojí s vlastním běhovým prostředím<mark>; instalátor i spouštěč AnEP.exe nesou podpis kódu autora s časovým razítkem. Zdrojový kód je veřejně na GitHubu (https://github.com/jiripeterka-hub/signature-analyzer), takže si aplikaci může sestavit kdokoli sám</mark>
+* aplikace se šíří pod **EUPL verze 1.2** (má závazné české znění) a dodává se jako instalátor .msi i jako **přenosná verze**, obojí s vlastním běhovým prostředím<mark>; instalátor i spouštěč AnEP.exe nesou podpis kódu autora s časovým razítkem. Průvodce instalací je česky, ohlásí nalezenou starší verzi, nabídne její složku (lze ji změnit) a na konci nabídne spuštění aplikace a odkazy na příručku, přehled schopností a příklady. Zdrojový kód je veřejně na GitHubu (https://github.com/jiripeterka-hub/signature-analyzer), takže si aplikaci může sestavit kdokoli sám</mark>
 * start je zrychlen **předehřátím ověřovací cesty** a mezipamětí důvěryhodných seznamů, takže první ověření netrvá znatelně déle než druhé
 * licence použitých knihoven se dodávají s každou distribucí a jejich seznam se generuje z těch souborů, které se opravdu balí
 * aplikace běží na Windows; přeloží se a běží i na Linuxu a macOS<mark>; pro Linux (x64 i ARM64) se vydává přenosný archiv se skriptem, který aplikaci přidá do nabídky</mark>
